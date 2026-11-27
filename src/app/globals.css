@@ -2,46 +2,55 @@
 
 :root {
   --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
+  --apple-ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --background: #ffffff;
+  --foreground: #141416;
+  --ink: #141416;
+  --ink-soft: #42424a;
+  --muted: #71717a;
+  --hairline: rgba(20, 20, 22, 0.08);
+  --surface: #f6f6f7;
+  --surface-strong: #f0f0f2;
+  --brand: #0071e3;
+  --brand-deep: #0059b5;
 }
 
 @theme inline {
-  --color-background: #f9f9fb;
-  --color-foreground: #1d1d1f;
-  --color-surface: #f9f9fb;
+  --color-background: #ffffff;
+  --color-foreground: #141416;
+  --color-surface: #f6f6f7;
   --color-surface-dim: #d9dadc;
-  --color-surface-bright: #f9f9fb;
+  --color-surface-bright: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f3f3f5;
-  --color-surface-container: #eeeef0;
-  --color-surface-container-high: #e8e8ea;
-  --color-surface-container-highest: #e2e2e4;
-  --color-surface-variant: #e2e2e4;
-  --color-on-surface: #1a1c1d;
-  --color-on-surface-variant: #414753;
-  --color-inverse-surface: #2f3132;
-  --color-inverse-on-surface: #f0f0f2;
-  --color-outline: #717785;
-  --color-outline-variant: #c1c6d6;
-  --color-surface-tint: #005cbb;
+  --color-surface-container-low: #f7f7f8;
+  --color-surface-container: #f2f2f4;
+  --color-surface-container-high: #ebebee;
+  --color-surface-container-highest: #e5e5e8;
+  --color-surface-variant: #e5e5e8;
+  --color-on-surface: #141416;
+  --color-on-surface-variant: #42424a;
+  --color-inverse-surface: #1c1c1f;
+  --color-inverse-on-surface: #f7f7f8;
+  --color-outline: #71717a;
+  --color-outline-variant: #d7d7dc;
+  --color-surface-tint: #0071e3;
   --color-primary: #0059b5;
   --color-on-primary: #ffffff;
   --color-primary-container: #0071e3;
-  --color-on-primary-container: #fcfbff;
+  --color-on-primary-container: #ffffff;
   --color-inverse-primary: #abc7ff;
-  --color-primary-fixed: #d7e2ff;
+  --color-primary-fixed: #e8f1ff;
   --color-primary-fixed-dim: #abc7ff;
   --color-on-primary-fixed: #001b3f;
   --color-on-primary-fixed-variant: #00458f;
   --color-secondary: #5e5e63;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #e0dfe4;
-  --color-on-secondary-container: #626267;
-  --color-secondary-fixed: #e3e2e7;
-  --color-secondary-fixed-dim: #c7c6cb;
-  --color-on-secondary-fixed: #1a1b1f;
-  --color-on-secondary-fixed-variant: #46464b;
+  --color-secondary-container: #ececee;
+  --color-on-secondary-container: #42424a;
+  --color-secondary-fixed: #ececee;
+  --color-secondary-fixed-dim: #d7d7dc;
+  --color-on-secondary-fixed: #141416;
+  --color-on-secondary-fixed-variant: #42424a;
   --color-tertiary: #9b3f00;
   --color-on-tertiary: #ffffff;
   --color-tertiary-container: #c25100;
@@ -55,119 +64,314 @@
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
 
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-display: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace,
+    SFMono-Regular, monospace;
 }
 
 @layer base {
+  * {
+    border-color: var(--hairline);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
   html,
   body {
     margin: 0;
     padding: 0;
-    background-color: #f5f5f7;
-    color: #1d1d1f;
-    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #ffffff;
+    color: var(--ink);
+    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+    font-feature-settings: "ss01" on, "cv11" on;
   }
 
   body {
     overscroll-behavior: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #dcebff;
+    color: #001b3f;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(20, 20, 22, 0.16);
+    border-radius: 999px;
+    border: 3px solid #ffffff;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(20, 20, 22, 0.28);
   }
 }
 
-/* Typography helpers matching DESIGN.md */
-.text-display-hero {
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+/* ------------------------------------------------------------------ */
+/* Inter typography system                                             */
+/* ------------------------------------------------------------------ */
+.font-display {
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.text-headline-lg {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.2;
   letter-spacing: -0.025em;
 }
 
-.text-headline-md {
-  font-size: 1.5rem;
+/* Hero H1: 64px desktop, 40px mobile. */
+.text-hero-title {
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 600;
-  line-height: 2rem;
-  letter-spacing: -0.015em;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+/* Page H1: 48px desktop, 34px mobile. */
+.text-display-hero {
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: clamp(2.125rem, 3.75vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+/* Section H2: 36px desktop, 28px mobile. */
+.text-display-section {
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+/* H3: 24px desktop, 21px mobile. */
+.text-headline-lg {
+  font-size: clamp(1.3125rem, 1.67vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+/* Card title: 18px desktop, 17px mobile. */
+.text-headline-md {
+  font-size: clamp(1.0625rem, 1.25vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
 }
 
 .text-headline-sm {
-  font-size: 1.25rem;
+  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
   font-weight: 600;
-  line-height: 1.75rem;
-  letter-spacing: -0.01em;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
 }
 
-.text-body-lg {
-  font-size: 1.0625rem;
-  font-weight: 400;
-  line-height: 1.625rem;
-  letter-spacing: -0.005em;
-}
-
+/* Body: 16px desktop, 15px mobile. */
+.text-body-lg,
 .text-body-md {
-  font-size: 0.9375rem;
+  font-size: clamp(0.9375rem, 1.12vw, 1rem);
   font-weight: 400;
-  line-height: 1.375rem;
-  letter-spacing: -0.002em;
+  line-height: 1.65;
+  letter-spacing: -0.006em;
 }
 
+/* Secondary text: 14px desktop, 13px mobile. */
 .text-body-sm {
-  font-size: 0.8125rem;
+  font-size: clamp(0.8125rem, 0.98vw, 0.875rem);
   font-weight: 400;
-  line-height: 1.125rem;
+  line-height: 1.55;
   letter-spacing: 0;
 }
 
+/* Small labels: 12px. */
 .text-label-md {
   font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1rem;
-  letter-spacing: 0.01em;
+  line-height: 1.25rem;
+  letter-spacing: 0;
 }
 
 .text-label-caps {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  line-height: 0.875rem;
-  letter-spacing: 0.06em;
+  line-height: 1rem;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
 }
 
-/* Apple Precision Motion Curves & Transitions */
+/* ------------------------------------------------------------------ */
+/* Surfaces                                                            */
+/* ------------------------------------------------------------------ */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(20, 20, 22, 0.06);
+}
+
+.glass-strong {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  backdrop-filter: blur(34px) saturate(190%);
+  border: 1px solid rgba(20, 20, 22, 0.07);
+}
+
+.surface-soft {
+  background: var(--surface);
+}
+
+.hairline {
+  border-color: var(--hairline);
+}
+
+.ring-hairline {
+  box-shadow: inset 0 0 0 1px rgba(20, 20, 22, 0.06);
+}
+
+/* Subtle dot grid used behind editorial visuals. No colour wash. */
+.dot-grid {
+  background-image: radial-gradient(
+    rgba(20, 20, 22, 0.11) 1px,
+    transparent 1px
+  );
+  background-size: 18px 18px;
+}
+
+.line-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(20, 20, 22, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(20, 20, 22, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
 .apple-card-hover {
   transition:
-    transform 0.4s var(--apple-ease),
-    box-shadow 0.4s var(--apple-ease),
-    border-color 0.4s var(--apple-ease);
+    transform 0.45s var(--apple-ease),
+    box-shadow 0.45s var(--apple-ease),
+    border-color 0.45s var(--apple-ease),
+    background-color 0.45s var(--apple-ease);
+  will-change: transform;
 }
 
 .apple-card-hover:hover {
-  transform: translateY(-3px) scale(1.008);
+  transform: translateY(-4px);
   box-shadow:
-    0 16px 36px -8px rgba(0, 0, 0, 0.08),
-    0 4px 12px -2px rgba(0, 0, 0, 0.04);
+    0 24px 48px -20px rgba(20, 20, 22, 0.18),
+    0 6px 16px -8px rgba(20, 20, 22, 0.08);
+}
+
+.hover-lift {
+  transition:
+    transform 0.45s var(--apple-ease),
+    box-shadow 0.45s var(--apple-ease);
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -24px rgba(20, 20, 22, 0.22);
 }
 
 .apple-press {
   transition:
-    transform 0.2s var(--apple-ease),
+    transform 0.18s var(--apple-ease),
     background-color 0.2s var(--apple-ease),
-    opacity 0.2s var(--apple-ease);
+    border-color 0.2s var(--apple-ease),
+    color 0.2s var(--apple-ease),
+    opacity 0.2s var(--apple-ease),
+    box-shadow 0.2s var(--apple-ease);
 }
 
 .apple-press:active {
-  transform: scale(0.97);
+  transform: scale(0.975);
+}
+
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.9s var(--apple-ease),
+    transform 0.9s var(--apple-ease);
+}
+
+.js-enabled .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(22px);
+  will-change: opacity, transform;
+}
+
+.js-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+.page-enter {
+  animation: pageEnter 0.55s var(--apple-ease) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes appleFadeUp {
   0% {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
   100% {
     opacity: 1;
@@ -176,11 +380,54 @@
 }
 
 .animate-apple-fade-up {
-  animation: appleFadeUp 0.7s var(--apple-ease) forwards;
+  animation: appleFadeUp 0.75s var(--apple-ease) forwards;
+}
+
+@keyframes softFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 7s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .search-spotlight-active {
   box-shadow:
     0 0 0 2px #0071e3,
-    0 16px 40px -4px rgba(0, 113, 227, 0.16) !important;
+    0 20px 48px -8px rgba(0, 113, 227, 0.22) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

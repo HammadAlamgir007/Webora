@@ -1,8 +1,22 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, ArrowUpRight } from "lucide-react";
 import { CATEGORIES, WEBSITES } from "@/data/webora-data";
 import { CategoryIcon } from "@/components/CategoryIcon";
+
+export const metadata: Metadata = {
+  title: "All categories",
+  description:
+    "Browse every Webora category: AI, developer tools, design, productivity, media, documents, business, privacy, utilities, and learning.",
+  alternates: { canonical: "/categories" },
+  openGraph: {
+    title: "All categories · Webora",
+    description:
+      "Browse every Webora category, from AI and developer tools to privacy and learning.",
+    url: "/categories",
+  },
+};
 
 export default function CategoriesDirectoryPage() {
   return (

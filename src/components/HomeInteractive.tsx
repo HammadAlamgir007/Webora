@@ -4,21 +4,22 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  Search,
-  ChevronRight,
   ArrowUpRight,
   Bookmark,
-  BadgeCheck,
+  ChevronRight,
+  Search,
+  Sparkles,
 } from "lucide-react";
 import { WEBSITES, type WebsiteItem } from "@/data/webora-data";
+import { ToolLogo } from "./ToolLogo";
 
 const TRENDING_PILLS = [
-  { label: "Claude 3.5 Sonnet", query: "claude" },
-  { label: "Perplexity", query: "perplexity" },
-  { label: "Figma", query: "mobbin" },
-  { label: "Linear", query: "linear" },
-  { label: "Raycast", query: "raycast" },
-  { label: "Midjourney", query: "midjourney" },
+  { label: "Write", query: "writing" },
+  { label: "Focus", query: "focus" },
+  { label: "Design", query: "design" },
+  { label: "Code", query: "developer" },
+  { label: "Privacy", query: "privacy" },
+  { label: "Learn", query: "learning" },
 ];
 
 const FILTER_TABS = [
@@ -26,7 +27,7 @@ const FILTER_TABS = [
   "Free",
   "Freemium",
   "Open Source",
-  "Recently Trending",
+  "New",
 ] as const;
 
 export function HeroSearchBar() {
@@ -37,10 +38,10 @@ export function HeroSearchBar() {
   const suggestions = useMemo(() => {
     if (!query.trim()) {
       return [
-        WEBSITES.find((w) => w.slug === "linear")!,
-        WEBSITES.find((w) => w.slug === "perplexity")!,
-        WEBSITES.find((w) => w.slug === "raycast")!,
-      ].filter(Boolean);
+        WEBSITES.find((w) => w.slug === "linear"),
+        WEBSITES.find((w) => w.slug === "perplexity"),
+        WEBSITES.find((w) => w.slug === "raycast"),
+      ].filter((w): w is WebsiteItem => Boolean(w));
     }
     const q = query.trim().toLowerCase();
     return WEBSITES.filter(
@@ -55,87 +56,88 @@ export function HeroSearchBar() {
     e.preventDefault();
     const target = query.trim()
       ? `/search?q=${encodeURIComponent(query.trim())}`
-      : "/search?q=compress+pdf";
+      : "/search";
     router.push(target);
   };
 
   return (
-    <div className="w-full flex flex-col items-center">
-      <div className="relative w-full max-w-2xl mx-auto mt-8 z-20">
+    <div className="w-full">
+      <div className="relative w-full max-w-xl z-20">
         <form
           onSubmit={handleSearch}
-          className={`relative bg-white/95 backdrop-blur-xl rounded-full p-2 pl-4 flex items-center gap-2 border border-black/[0.08] shadow-[0_8px_32px_rgba(0,0,0,0.06)] hover:shadow-[0_12px_42px_rgba(0,0,0,0.09)] transition-all duration-300 ${
+          className={`relative bg-white rounded-full p-1.5 pl-4 flex items-center gap-2 border border-black/[0.09] shadow-[0_12px_36px_-12px_rgba(20,20,22,0.18)] transition-all duration-300 ${
             focused ? "search-spotlight-active" : ""
           }`}
         >
           <Search
-            className="w-5 h-5 text-[#0071E3] flex-shrink-0"
-            strokeWidth={1.8}
+            className="w-4.5 h-4.5 text-[#0071E3] flex-shrink-0"
+            strokeWidth={2}
           />
           <input
             type="text"
             autoComplete="off"
             value={query}
             onFocus={() => setFocused(true)}
-            onBlur={() => setTimeout(() => setFocused(false), 180)}
+            onBlur={() => setTimeout(() => setFocused(false), 160)}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="What are you looking for? (e.g. compress PDF, AI models, markdown...)"
-            className="w-full bg-transparent text-[#1D1D1F] text-body-md placeholder:text-neutral-400 focus:outline-none"
+            placeholder="What do you need to do?"
+            aria-label="Search Webora by task, name, or category"
+            className="w-full bg-transparent text-[#141416] text-[14px] placeholder:text-[#a1a1aa] focus:outline-none py-2"
           />
-          <div className="hidden sm:flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-500 font-mono text-[11px] tracking-tight border border-black/[0.05] mr-1">
+          <div className="hidden sm:flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-black/[0.04] text-[#a1a1aa] font-mono text-[10px] mr-1">
             <span>⌘</span>
             <span>K</span>
           </div>
           <button
             type="submit"
-            className="apple-press px-4 py-2.5 rounded-full bg-[#0071E3] text-white text-label-md tracking-tight hover:bg-[#005bb5] transition-all flex items-center gap-1.5 shadow-sm cursor-pointer flex-shrink-0"
+            className="apple-press px-4 py-2.5 rounded-full bg-[#141416] text-white text-[12px] font-semibold hover:bg-black flex items-center gap-1.5 shadow-sm cursor-pointer flex-shrink-0"
           >
-            <span>Explore</span>
-            <ChevronRight className="w-3.5 h-3.5" strokeWidth={2.2} />
+            <span className="hidden sm:inline">Search</span>
+            <ChevronRight className="w-3.5 h-3.5" strokeWidth={2.4} />
           </button>
         </form>
 
         {focused && (
-          <div className="absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_48px_rgba(0,0,0,0.12)] border border-black/[0.08] p-2 flex flex-col gap-1 text-left z-30">
-            <div className="px-3 py-1 text-label-caps uppercase tracking-wider text-neutral-400">
-              Suggested Direct Launches
+          <div className="absolute top-full left-0 right-0 mt-2 glass-strong rounded-2xl shadow-[0_24px_56px_-16px_rgba(20,20,22,0.22)] p-2 text-left z-30 animate-apple-fade-up">
+            <div className="px-3 py-1.5 text-label-caps text-[#a1a1aa]">
+              {query.trim() ? "Matches" : "Suggested launches"}
             </div>
             {suggestions.map((site) => (
               <Link
                 key={site.slug}
                 href={`/website/${site.slug}`}
-                className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-neutral-50 transition-colors"
+                className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-black/[0.04] transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div
-                    className={`w-7 h-7 rounded-lg ${site.iconBg} ${site.iconTextColor ?? "text-white"} flex items-center justify-center text-[11px] font-bold shadow-sm flex-shrink-0`}
-                  >
-                    {site.iconText}
-                  </div>
-                  <span className="text-body-md font-medium text-[#1D1D1F] truncate">
+                  <ToolLogo site={site} size="xs" />
+                  <span className="text-[13px] font-medium text-[#141416] truncate">
                     {site.name}
                   </span>
-                  <span className="text-label-md text-neutral-400 truncate hidden sm:inline">
+                  <span className="text-[10px] text-[#a1a1aa] truncate hidden sm:inline">
                     {site.subcategory}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[#0071E3] font-medium flex items-center gap-0.5 flex-shrink-0">
-                  Jump <ArrowUpRight className="w-3 h-3" />
+                <span className="text-[10px] font-medium text-[#0071E3] flex items-center gap-0.5 flex-shrink-0">
+                  Open <ArrowUpRight className="w-3 h-3" />
                 </span>
               </Link>
             ))}
+            {suggestions.length === 0 && (
+              <p className="px-3 py-3 text-[12px] text-[#71717a]">
+                No matches yet. Press Enter to search the full index.
+              </p>
+            )}
           </div>
         )}
       </div>
 
-      {/* Popular Pill Tags */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 mt-4 max-w-2xl mx-auto">
-        <span className="text-label-md text-neutral-500 mr-1">Trending:</span>
+      <div className="flex flex-wrap items-center gap-1.5 mt-4 max-w-xl">
+        <span className="text-[11px] text-[#a1a1aa] mr-1">Try:</span>
         {TRENDING_PILLS.map((pill) => (
           <Link
             key={pill.label}
             href={`/search?q=${encodeURIComponent(pill.query)}`}
-            className="apple-press px-3 py-1 rounded-full bg-white text-neutral-700 text-label-md hover:text-[#1D1D1F] hover:bg-neutral-100/80 border border-black/[0.06] shadow-[0_1px_3px_rgba(0,0,0,0.02)] transition-all"
+            className="apple-press px-2.5 py-1 rounded-full bg-[#f6f6f7] text-[11px] font-medium text-[#55555e] hover:bg-[#ececee] hover:text-[#141416] border border-black/[0.04] transition-colors"
           >
             {pill.label}
           </Link>
@@ -145,7 +147,11 @@ export function HeroSearchBar() {
   );
 }
 
-export function TrendingToolsGrid({ initialTools }: { initialTools: WebsiteItem[] }) {
+export function TrendingToolsGrid({
+  initialTools,
+}: {
+  initialTools: WebsiteItem[];
+}) {
   const [activeTab, setActiveTab] =
     useState<(typeof FILTER_TABS)[number]>("All");
   const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
@@ -173,14 +179,12 @@ export function TrendingToolsGrid({ initialTools }: { initialTools: WebsiteItem[
   };
 
   return (
-    <section className="w-full max-w-7xl mx-auto px-5 md:px-8 py-12">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+    <section className="w-full max-w-7xl mx-auto px-5 md:px-8 py-12 md:py-16 border-t border-black/[0.06]">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <p className="text-label-caps uppercase tracking-wider text-neutral-500 mb-1">
-            Live Spotlight
-          </p>
-          <h2 className="text-headline-lg text-[#1D1D1F] tracking-tight">
-            Trending across the index
+          <p className="text-label-caps text-[#a1a1aa] mb-2">Trending now</p>
+          <h2 className="text-display-section text-[#141416]">
+            What people are opening.
           </h2>
         </div>
 
@@ -192,10 +196,10 @@ export function TrendingToolsGrid({ initialTools }: { initialTools: WebsiteItem[
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
-                className={`apple-press px-3.5 py-1.5 rounded-full text-label-md transition-all cursor-pointer ${
+                className={`apple-press px-3 py-1.5 rounded-full text-[11px] font-medium transition-all cursor-pointer ${
                   active
-                    ? "bg-[#1D1D1F] text-white shadow-sm"
-                    : "bg-white text-neutral-600 border border-black/[0.06] hover:text-[#1D1D1F]"
+                    ? "bg-[#141416] text-white shadow-sm"
+                    : "bg-white text-[#55555e] border border-black/[0.07] hover:text-[#141416] hover:bg-[#fafafa]"
                 }`}
               >
                 {tab}
@@ -205,88 +209,90 @@ export function TrendingToolsGrid({ initialTools }: { initialTools: WebsiteItem[
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
         {filteredTools.map((tool) => {
           const isSaved = savedSlugs.includes(tool.slug);
           return (
             <div
               key={tool.slug}
-              className="apple-card-hover bg-white rounded-[24px] p-6 border border-[#E5E5EA] flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
+              className="group flex flex-col rounded-[24px] border border-black/[0.06] bg-white overflow-hidden hover-lift"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <Link
-                    href={`/website/${tool.slug}`}
-                    className="flex items-center gap-3 group"
-                  >
-                    <div
-                      className={`w-11 h-11 rounded-2xl ${tool.iconBg} ${tool.iconTextColor ?? "text-white"} flex items-center justify-center font-semibold text-sm shadow-sm flex-shrink-0`}
-                    >
-                      {tool.iconText}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="text-headline-sm text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
-                          {tool.name}
-                        </h3>
-                        {tool.isVerified && (
-                          <BadgeCheck className="w-4 h-4 text-[#0071E3] flex-shrink-0" />
-                        )}
-                      </div>
-                      <p className="text-body-sm text-neutral-400 font-mono">
-                        {tool.domain}
-                      </p>
-                    </div>
-                  </Link>
-
+              <div className="relative h-24 bg-[#f6f6f7] overflow-hidden">
+                <div className="absolute inset-0 dot-grid opacity-60" />
+                <span className="absolute -right-4 -bottom-7 font-display text-[7rem] leading-none text-black/[0.045] select-none">
+                  {tool.name.charAt(0)}
+                </span>
+                <div className="absolute top-3 left-3 flex items-center gap-2">
+                  <ToolLogo site={tool} size="sm" verified={tool.isVerified} />
+                  <div>
+                    <p className="text-[13px] font-semibold text-[#141416] leading-tight">
+                      {tool.name}
+                    </p>
+                    <p className="text-[10px] text-[#a1a1aa] font-mono">
+                      {tool.domain}
+                    </p>
+                  </div>
+                </div>
+                <div className="absolute top-3 right-3 flex items-center gap-1.5">
+                  <span className="px-2 py-0.5 rounded-full bg-white/80 backdrop-blur-md text-[9px] font-semibold text-[#55555e]">
+                    {tool.pricingBadge}
+                  </span>
                   <button
                     type="button"
                     onClick={() => toggleSave(tool.slug)}
                     aria-label={`Save ${tool.name}`}
-                    className={`p-2 rounded-full border transition-colors cursor-pointer ${
+                    className={`p-1.5 rounded-full border transition-colors cursor-pointer ${
                       isSaved
-                        ? "bg-[#0071E3]/10 border-[#0071E3]/30 text-[#0071E3]"
-                        : "bg-transparent border-black/[0.06] text-neutral-400 hover:text-[#1D1D1F]"
+                        ? "bg-[#0071E3] border-[#0071E3] text-white"
+                        : "bg-white/80 backdrop-blur-md border-black/[0.06] text-[#71717a] hover:text-[#141416]"
                     }`}
                   >
                     <Bookmark
-                      className="w-4 h-4"
+                      className="w-3.5 h-3.5"
                       fill={isSaved ? "currentColor" : "none"}
                     />
                   </button>
                 </div>
+                <div className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/80 backdrop-blur-md text-[9px] font-medium text-[#55555e]">
+                  <Sparkles className="w-2.5 h-2.5 text-[#0071E3]" />
+                  {tool.footerNote}
+                </div>
+              </div>
 
-                <p className="text-body-md text-[#414753] leading-relaxed line-clamp-3 mb-5">
+              <div className="p-4 flex flex-col flex-1">
+                <p className="text-[12px] text-[#55555e] leading-relaxed line-clamp-2 mb-3">
                   {tool.tagline}
                 </p>
 
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {tool.tags.slice(0, 3).map((tag, idx) => (
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {tool.tags.slice(0, 2).map((tag, idx) => (
                     <span
                       key={tag}
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
+                      className={`px-2 py-0.5 rounded-full text-[9px] font-medium ${
                         idx === 0
-                          ? "bg-[#0071E3]/10 text-[#0059b5]"
-                          : "bg-[#F5F5F7] text-[#414753]"
+                          ? "bg-[#f0f5ff] text-[#0059b5]"
+                          : "bg-[#f6f6f7] text-[#55555e]"
                       }`}
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
-              </div>
 
-              <div className="pt-4 border-t border-black/[0.05] flex items-center justify-between">
-                <span className="text-label-md text-neutral-400">
-                  {tool.footerNote}
-                </span>
-                <Link
-                  href={`/website/${tool.slug}`}
-                  className="apple-press inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8EA] text-label-md font-medium text-[#1D1D1F] transition-colors"
-                >
-                  <span>Visit Website</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </Link>
+                <div className="mt-auto pt-3 border-t border-black/[0.05] flex items-center justify-between">
+                  <span className="inline-flex items-baseline gap-1">
+                    <span className="text-[15px] font-semibold text-[#141416]">
+                      {tool.curatorScore.toFixed(1)}
+                    </span>
+                    <span className="text-[9px] text-[#a1a1aa]">/ 10</span>
+                  </span>
+                  <Link
+                    href={`/website/${tool.slug}`}
+                    className="apple-press inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#f6f6f7] hover:bg-[#ececee] text-[10px] font-semibold text-[#141416] transition-colors"
+                  >
+                    View <ChevronRight className="w-3 h-3" />
+                  </Link>
+                </div>
               </div>
             </div>
           );

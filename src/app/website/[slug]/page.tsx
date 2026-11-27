@@ -1,4 +1,6 @@
 import React from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -18,6 +20,31 @@ export function generateStaticParams() {
   return WEBSITES.map((w) => ({ slug: w.slug }));
 }
 
+export async function generateMetadata({
+  params,
+}: PageProps<"/website/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const site = getWebsiteBySlug(slug);
+  if (!site) return { title: "Website not found" };
+
+  return {
+    title: `${site.name} — ${site.subcategory}`,
+    description: site.tagline,
+    alternates: { canonical: `/website/${site.slug}` },
+    openGraph: {
+      title: `${site.name} · Webora`,
+      description: site.tagline,
+      url: `/website/${site.slug}`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${site.name} · Webora`,
+      description: site.tagline,
+    },
+  };
+}
+
 export default async function WebsiteDetailPage({
   params,
 }: PageProps<"/website/[slug]">) {
@@ -29,8 +56,58 @@ export default async function WebsiteDetailPage({
     .map((altSlug) => getWebsiteBySlug(altSlug))
     .filter((w): w is NonNullable<typeof w> => Boolean(w));
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Explore", item: "/" },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Categories",
+            item: "/categories",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: site.categoryName,
+            item: `/categories/${site.categorySlug}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: site.name,
+            item: `/website/${site.slug}`,
+          },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: site.name,
+        url: site.url,
+        description: site.tagline,
+        applicationCategory: site.categoryName,
+        operatingSystem: site.platforms.join(", "),
+        isAccessibleForFree:
+          site.pricingModel === "Free" || site.pricingModel === "Open Source",
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: site.curatorScore,
+          bestRating: 10,
+          ratingCount: 1,
+        },
+      },
+    ],
+  };
+
   return (
-    <div className="w-full bg-[#F5F5F7]">
+    <div className="w-full bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       {/* Breadcrumb + index id */}
       <section className="max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-4">
         <nav className="flex flex-wrap items-center justify-between gap-3">
@@ -77,7 +154,7 @@ export default async function WebsiteDetailPage({
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <h1 className="text-headline-lg text-[#1D1D1F] tracking-tight">
+                  <h1 className="text-display-hero text-[#1D1D1F] tracking-tight">
                     {site.name}
                   </h1>
                   {site.isVerified && (
@@ -207,11 +284,13 @@ export default async function WebsiteDetailPage({
                   Curator capture
                 </span>
               </div>
-              <div className="relative rounded-2xl overflow-hidden border border-black/[0.06] bg-[#F5F5F7]">
-                <img
+              <div className="relative h-72 md:h-[420px] rounded-2xl overflow-hidden border border-black/[0.06] bg-[#F5F5F7]">
+                <Image
                   src={site.previewImage}
                   alt={`${site.name} interface preview`}
-                  className="w-full h-72 md:h-[420px] object-cover"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 800px"
+                  className="object-cover"
                 />
                 {site.previewCaption && (
                   <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 via-black/10 to-transparent">
@@ -316,7 +395,7 @@ export default async function WebsiteDetailPage({
                     key={f.title}
                     className="p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.03]"
                   >
-                    <h3 className="text-body-md font-semibold text-[#1D1D1F] mb-1.5">
+                    <h3 className="text-headline-md text-[#1D1D1F] mb-1.5">
                       {f.title}
                     </h3>
                     <p className="text-body-sm text-[#414753] leading-relaxed">
@@ -500,7 +579,7 @@ export default async function WebsiteDetailPage({
             <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
               <div className="flex items-center gap-2 mb-4">
                 <ShieldCheck className="w-5 h-5 text-[#0071E3]" />
-                <h3 className="text-body-md font-semibold text-[#1D1D1F]">
+                <h3 className="text-headline-md text-[#1D1D1F]">
                   Curator Trust Audit
                 </h3>
               </div>

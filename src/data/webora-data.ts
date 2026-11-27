@@ -1,3 +1,5 @@
+import { EXPANSION_WEBSITES } from "./webora-expansion";
+
 export type PricingModel =
   | "Free"
   | "Freemium"
@@ -112,32 +114,6 @@ export interface StackItem {
   category: "Developer Stacks" | "AI Workbenches" | "Privacy & Offline" | "Student & Academic";
   toolSlugs: string[];
   tags: string[];
-}
-
-export interface AdminSubmission {
-  id: string;
-  name: string;
-  domain: string;
-  url: string;
-  tagline: string;
-  status: "Ready to Publish" | "Under Review" | "Community Verified" | "Auto-Flagged";
-  statusTone: "emerald" | "amber" | "slate" | "red";
-  checkBadge: string;
-  category: string;
-  tags: string[];
-  submitter: string;
-  submittedAgo: string;
-  iconBg: string;
-  iconText: string;
-  httpStatus: string;
-  sslStatus: string;
-  ttfb: string;
-  zeroTrackingScore: number;
-  trackersDetected: number;
-  rating: number;
-  flaggedReason?: string;
-  flaggedBy?: string;
-  previewImage: string;
 }
 
 export const CATEGORIES: CategoryItem[] = [
@@ -529,9 +505,63 @@ export const CATEGORIES: CategoryItem[] = [
     ],
     faqs: [],
   },
+  {
+    slug: "education-learning",
+    name: "Education & Learning",
+    shortDesc:
+      "Spaced repetition, mentored coding practice, and ad-free structured self-study.",
+    longDesc:
+      "Independent learning tools that respect attention: mastery-based curricula, offline memory systems, and human feedback loops without surveillance-based engagement metrics.",
+    toolCount: 214,
+    icon: "pen",
+    accentBg: "bg-emerald-50",
+    accentText: "text-emerald-800",
+    volumeLabel: "INDEX REPOSITORY • VOL. 11",
+    benchmarkPassRate: "92.6%",
+    benchmarkDelta: "+2.8% this quarter",
+    updatedAgo: "Updated 1 hour ago",
+    curator: "Aiko Kimura",
+    subcategories: [
+      "All Learning Tools",
+      "Spaced Repetition",
+      "Coding Practice",
+      "STEM & Science",
+      "Languages",
+      "Test Prep",
+    ],
+    evaluationCriteria: [
+      {
+        title: "1. Attention Respect",
+        description:
+          "No streak coercion, gambling-style notifications, or ad interruptions inside a learning session.",
+      },
+      {
+        title: "2. Durable Progress",
+        description:
+          "Learners must be able to export notes, decks, or completed work in a portable format.",
+      },
+      {
+        title: "3. Verified Instruction",
+        description:
+          "Curriculum claims are checked against published syllabi and independent educator review.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Are free learning platforms actually free?",
+        answer:
+          "We distinguish donation-supported nonprofits from freemium products with paywalled progress. Each entry states exactly what the free tier includes and what requires payment.",
+      },
+      {
+        question: "Why include spaced repetition software?",
+        answer:
+          "Retention is the bottleneck in self-study. Tools with transparent scheduling models and portable decks consistently outperform engagement-optimised quiz apps in our reviews.",
+      },
+    ],
+  },
 ];
 
-export const WEBSITES: WebsiteItem[] = [
+const CORE_WEBSITES: WebsiteItem[] = [
   {
     slug: "linear",
     name: "Linear",
@@ -561,7 +591,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-[#1D1D1F]",
     iconText: "L",
     iconTextColor: "text-white",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     previewCaption:
       "Linear's minimalist desktop view: Zero-latency filtering, dark mode contrast, and contextual status tags.",
     lastChecked: "Yesterday 16:42 UTC",
@@ -702,7 +732,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-cyan-950",
     iconText: "P",
     iconTextColor: "text-cyan-300",
-    previewImage: "/images/studio-desk.png",
+    previewImage: "/images/studio-desk.webp",
     previewCaption: "Pro Search: Deep Research v3 • Lat: 180ms • Multi-engine synthesis",
     lastChecked: "Today 09:15 UTC",
     evaluatedBy: "Elena Rostova (Lead Curator)",
@@ -784,7 +814,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-[#1D1D1F]",
     iconText: "▲0",
     iconTextColor: "text-white",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "2 days ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-AI-0209",
@@ -844,7 +874,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-amber-950",
     iconText: "M",
     iconTextColor: "text-amber-200",
-    previewImage: "/images/ipad-design.png",
+    previewImage: "/images/ipad-design.webp",
     lastChecked: "3 days ago",
     evaluatedBy: "Aria Vance",
     indexedId: "WBR-DS-0041",
@@ -901,7 +931,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-[#E63946]",
     iconText: "R",
     iconTextColor: "text-white",
-    previewImage: "/images/studio-desk.png",
+    previewImage: "/images/studio-desk.webp",
     lastChecked: "Today 06:10 UTC",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-PR-0012",
@@ -957,7 +987,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-[#0071E3]",
     iconText: "CS",
     iconTextColor: "text-white",
-    previewImage: "/images/ipad-design.png",
+    previewImage: "/images/ipad-design.webp",
     lastChecked: "4 days ago",
     evaluatedBy: "Aria Vance",
     indexedId: "WBR-MD-0088",
@@ -1015,7 +1045,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-zinc-900",
     iconText: "C",
     iconTextColor: "text-white",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     previewCaption: "Composer Context: Full Monorepo • Sync: Sub-50ms",
     lastChecked: "Today 11:00 UTC",
     evaluatedBy: "Marcus Thorne",
@@ -1072,7 +1102,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-orange-100",
     iconText: "C",
     iconTextColor: "text-orange-900",
-    previewImage: "/images/studio-desk.png",
+    previewImage: "/images/studio-desk.webp",
     lastChecked: "Today 08:30 UTC",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-AI-0103",
@@ -1130,7 +1160,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-zinc-900",
     iconText: "OL",
     iconTextColor: "text-white",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "Yesterday",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-AI-0104",
@@ -1184,7 +1214,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-sky-50",
     iconText: "⚡",
     iconTextColor: "text-[#0071E3]",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "Yesterday",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-AI-0105",
@@ -1240,7 +1270,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-indigo-950",
     iconText: "MJ",
     iconTextColor: "text-white",
-    previewImage: "/images/ipad-design.png",
+    previewImage: "/images/ipad-design.webp",
     lastChecked: "3 days ago",
     evaluatedBy: "Aria Vance",
     indexedId: "WBR-AI-0106",
@@ -1298,7 +1328,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-sky-50",
     iconText: "W",
     iconTextColor: "text-[#0071E3]",
-    previewImage: "/images/studio-desk.png",
+    previewImage: "/images/studio-desk.webp",
     lastChecked: "Yesterday",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-AI-0107",
@@ -1351,7 +1381,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-slate-100",
     iconText: "Ph",
     iconTextColor: "text-slate-900",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "5 days ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-AI-0108",
@@ -1407,7 +1437,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-zinc-100",
     iconText: "II",
     iconTextColor: "text-zinc-900",
-    previewImage: "/images/studio-desk.png",
+    previewImage: "/images/studio-desk.webp",
     lastChecked: "3 days ago",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-AI-0109",
@@ -1465,7 +1495,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-indigo-50",
     iconText: "LM",
     iconTextColor: "text-indigo-700",
-    previewImage: "/images/studio-desk.png",
+    previewImage: "/images/studio-desk.webp",
     lastChecked: "2 days ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-AI-0110",
@@ -1521,7 +1551,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-blue-50",
     iconText: "PDF",
     iconTextColor: "text-[#0071E3]",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "Feb 2025",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-DC-0011",
@@ -1589,7 +1619,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-rose-50",
     iconText: "⚡",
     iconTextColor: "text-rose-600",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "1 week ago",
     evaluatedBy: "Kevin Lin",
     indexedId: "WBR-DC-0012",
@@ -1641,7 +1671,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-sky-50",
     iconText: "PG",
     iconTextColor: "text-[#0071E3]",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "3 days ago",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-DC-0013",
@@ -1692,7 +1722,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-red-50",
     iconText: "♥",
     iconTextColor: "text-red-600",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "Today",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-DC-0014",
@@ -1748,7 +1778,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-zinc-900",
     iconText: "G_",
     iconTextColor: "text-white",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "14 mins ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-DV-0301",
@@ -1800,7 +1830,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-blue-950",
     iconText: "Z",
     iconTextColor: "text-blue-300",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "2 days ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-DV-0302",
@@ -1851,7 +1881,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-emerald-950",
     iconText: "S",
     iconTextColor: "text-emerald-400",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "3 days ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-DV-0303",
@@ -1906,7 +1936,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-teal-900",
     iconText: "Tp",
     iconTextColor: "text-teal-100",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "Today",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-DC-0015",
@@ -1959,7 +1989,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-violet-50",
     iconText: "Ex",
     iconTextColor: "text-violet-700",
-    previewImage: "/images/ipad-design.png",
+    previewImage: "/images/ipad-design.webp",
     lastChecked: "2 days ago",
     evaluatedBy: "Aria Vance",
     indexedId: "WBR-DS-0042",
@@ -2012,7 +2042,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-amber-50",
     iconText: "Br",
     iconTextColor: "text-amber-700",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "4 days ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-DV-0304",
@@ -2065,7 +2095,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-purple-950",
     iconText: "Ob",
     iconTextColor: "text-purple-200",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "Today",
     evaluatedBy: "Kevin Lin",
     indexedId: "WBR-PR-0015",
@@ -2121,7 +2151,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-[#1D1D1F]",
     iconText: "iA",
     iconTextColor: "text-white",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "3 days ago",
     evaluatedBy: "Kevin Lin",
     indexedId: "WBR-PR-0016",
@@ -2172,7 +2202,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-amber-400",
     iconText: "Rr",
     iconTextColor: "text-amber-950",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "2 days ago",
     evaluatedBy: "Kevin Lin",
     indexedId: "WBR-PR-0017",
@@ -2225,7 +2255,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-sky-600",
     iconText: "Hb",
     iconTextColor: "text-white",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "4 days ago",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-PR-0018",
@@ -2277,7 +2307,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-amber-100",
     iconText: "K",
     iconTextColor: "text-amber-900",
-    previewImage: "/images/studio-desk.png",
+    previewImage: "/images/studio-desk.webp",
     lastChecked: "Today",
     evaluatedBy: "Elena Rostova",
     indexedId: "WBR-PV-0001",
@@ -2332,7 +2362,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-indigo-600",
     iconText: "T",
     iconTextColor: "text-white",
-    previewImage: "/images/reading-workspace.png",
+    previewImage: "/images/reading-workspace.webp",
     lastChecked: "5 hours ago",
     evaluatedBy: "Aria Vance",
     indexedId: "WBR-PR-0022",
@@ -2387,7 +2417,7 @@ export const WEBSITES: WebsiteItem[] = [
     iconBg: "bg-zinc-900",
     iconText: "S",
     iconTextColor: "text-white",
-    previewImage: "/images/pro-display-dev.png",
+    previewImage: "/images/pro-display-dev.webp",
     lastChecked: "2 days ago",
     evaluatedBy: "Marcus Thorne",
     indexedId: "WBR-UT-0091",
@@ -2414,6 +2444,11 @@ export const WEBSITES: WebsiteItem[] = [
   },
 ];
 
+export const WEBSITES: WebsiteItem[] = [
+  ...CORE_WEBSITES,
+  ...EXPANSION_WEBSITES,
+];
+
 export const CURATED_STACKS: StackItem[] = [
   {
     slug: "free-ai-everyday-research",
@@ -2425,7 +2460,7 @@ export const CURATED_STACKS: StackItem[] = [
     toolCount: 12,
     savesLabel: "Updated this week",
     updatedLabel: "Updated this week",
-    image: "/images/studio-desk.png",
+    image: "/images/studio-desk.webp",
     category: "AI Workbenches",
     toolSlugs: ["perplexity", "claude", "ollama", "phind"],
     tags: ["Perplexity", "Claude", "Ollama", "Phind"],
@@ -2440,7 +2475,7 @@ export const CURATED_STACKS: StackItem[] = [
     toolCount: 18,
     savesLabel: "19.4k saves",
     updatedLabel: "Updated 4 days ago",
-    image: "/images/pro-display-dev.png",
+    image: "/images/pro-display-dev.webp",
     category: "Developer Stacks",
     toolSlugs: ["raycast", "linear", "supabase", "cursor"],
     tags: ["Raycast", "Linear", "Supabase", "Cursor"],
@@ -2455,7 +2490,7 @@ export const CURATED_STACKS: StackItem[] = [
     toolCount: 9,
     savesLabel: "Privacy vetted",
     updatedLabel: "Updated 1 week ago",
-    image: "/images/reading-workspace.png",
+    image: "/images/reading-workspace.webp",
     category: "Privacy & Offline",
     toolSlugs: ["stirling-pdf", "tinywow", "pdfgear", "typst"],
     tags: ["Stirling-PDF", "TinyWow", "PDFgear", "Typst"],
@@ -2470,7 +2505,7 @@ export const CURATED_STACKS: StackItem[] = [
     toolCount: 15,
     savesLabel: "Campus favorite",
     updatedLabel: "Updated 5 days ago",
-    image: "/images/ipad-design.png",
+    image: "/images/ipad-design.webp",
     category: "Student & Academic",
     toolSlugs: ["typst", "obsidian", "readwise-reader", "perplexity"],
     tags: ["Typst", "Obsidian", "Readwise", "Perplexity"],
@@ -2485,7 +2520,7 @@ export const CURATED_STACKS: StackItem[] = [
     toolCount: 15,
     savesLabel: "14.2k",
     updatedLabel: "Updated 2 days ago",
-    image: "/images/studio-desk.png",
+    image: "/images/studio-desk.webp",
     category: "AI Workbenches",
     toolSlugs: ["ollama", "whisper-cpp", "lm-studio"],
     tags: ["Ollama", "Whisper.cpp", "LM Studio"],
@@ -2500,10 +2535,25 @@ export const CURATED_STACKS: StackItem[] = [
     toolCount: 4,
     savesLabel: "11.4k",
     updatedLabel: "Updated 3 days ago",
-    image: "/images/reading-workspace.png",
+    image: "/images/reading-workspace.webp",
     category: "Privacy & Offline",
     toolSlugs: ["obsidian", "ia-writer", "readwise-reader", "heptabase"],
     tags: ["Obsidian", "iA Writer", "Readwise Reader", "Heptabase"],
+  },
+  {
+    slug: "independent-learning-deep-work",
+    title: "Independent Learning & Deep Work",
+    subtitle:
+      "Anki, Exercism, Khan Academy, and Obsidian assembled into a self-directed study system with no ads and portable progress.",
+    badge: "4 Tools",
+    badgeTone: "blue",
+    toolCount: 4,
+    savesLabel: "New this phase",
+    updatedLabel: "Updated 2 days ago",
+    image: "/images/ipad-design.webp",
+    category: "Student & Academic",
+    toolSlugs: ["anki", "exercism", "khan-academy", "obsidian"],
+    tags: ["Anki", "Exercism", "Khan Academy", "Obsidian"],
   },
 ];
 
@@ -2537,108 +2587,6 @@ export const EDITOR_DISPATCHES = [
     iconBg: "bg-slate-100",
     iconText: "⏱",
     iconColor: "text-slate-700",
-  },
-];
-
-export const ADMIN_SUBMISSIONS: AdminSubmission[] = [
-  {
-    id: "SUB-9428",
-    name: "Ghostty",
-    domain: "ghostty.org",
-    url: "https://ghostty.org",
-    tagline:
-      "GPU accelerated terminal emulator with native tabs, rich font rendering, and sovereign native packaging for macOS and Linux.",
-    status: "Ready to Publish",
-    statusTone: "emerald",
-    checkBadge: "Passed All Automated Checks",
-    category: "Developer Tools > Terminals & CLI",
-    tags: ["Developer Tooling", "Zig / C++", "MIT License"],
-    submitter: "@mitchellh",
-    submittedAgo: "Submitted 3 hours ago • Awaiting sign-off",
-    iconBg: "bg-[#1D1D1F]",
-    iconText: "G_",
-    httpStatus: "200 OK",
-    sslStatus: "Valid (312d)",
-    ttfb: "42ms",
-    zeroTrackingScore: 100,
-    trackersDetected: 0,
-    rating: 4.9,
-    previewImage: "/images/pro-display-dev.png",
-  },
-  {
-    id: "SUB-9429",
-    name: "Kagi Search",
-    domain: "kagi.com",
-    url: "https://kagi.com",
-    tagline:
-      "User-centric, privacy-first search engine supported strictly by user subscriptions with customized lenses and zero commercial tracking.",
-    status: "Under Review",
-    statusTone: "amber",
-    checkBadge: "Pending Verification",
-    category: "Privacy & Encryption > Private Search",
-    tags: ["Search & Discovery", "Paid / Ad-Free"],
-    submitter: "@vladimir_k",
-    submittedAgo: "Submitted 6 hours ago • In queue",
-    iconBg: "bg-sky-50",
-    iconText: "K",
-    httpStatus: "200 OK",
-    sslStatus: "Valid (280d)",
-    ttfb: "58ms",
-    zeroTrackingScore: 100,
-    trackersDetected: 0,
-    rating: 4.8,
-    previewImage: "/images/studio-desk.png",
-  },
-  {
-    id: "SUB-9430",
-    name: "Excalidraw",
-    domain: "excalidraw.com",
-    url: "https://excalidraw.com",
-    tagline:
-      "Virtual collaborative whiteboard tool that lets you easily sketch diagrams that have a hand-drawn feel, with end-to-end encryption.",
-    status: "Community Verified",
-    statusTone: "slate",
-    checkBadge: "Security Passed",
-    category: "Design & Typography > Whiteboards",
-    tags: ["Design & Typography", "MIT License"],
-    submitter: "@dwelle",
-    submittedAgo: "Submitted 1 day ago • Verified",
-    iconBg: "bg-amber-50",
-    iconText: "Ex",
-    httpStatus: "200 OK",
-    sslStatus: "Valid (194d)",
-    ttfb: "35ms",
-    zeroTrackingScore: 98,
-    trackersDetected: 0,
-    rating: 4.9,
-    previewImage: "/images/ipad-design.png",
-  },
-  {
-    id: "SUB-9431",
-    name: "KeywordNinja Ultra Ranker",
-    domain: "rankfast-affiliate-domain.xyz",
-    url: "https://rankfast-affiliate-domain.xyz",
-    tagline:
-      "Automated SEO keyword stuffing and affiliate link cloaking portal.",
-    status: "Auto-Flagged",
-    statusTone: "red",
-    checkBadge: "Policy Violation",
-    category: "Rejected / Spam",
-    tags: ["Auto-Flagged", "Policy Violation"],
-    submitter: "@seo_bot_99",
-    submittedAgo: "Submitted 2 hours ago • Blocked",
-    iconBg: "bg-red-50",
-    iconText: "!",
-    httpStatus: "302 Redirect (14 hops)",
-    sslStatus: "Self-Signed",
-    ttfb: "890ms",
-    zeroTrackingScore: 12,
-    trackersDetected: 19,
-    rating: 1.0,
-    flaggedReason:
-      "Failed Human Criteria: Detected programmatic affiliate spam, zero sovereign utility, 14 redirect hops, and invasive cookie walls.",
-    flaggedBy: "Logged by Automated Guardian Bot #04",
-    previewImage: "/images/reading-workspace.png",
   },
 ];
 

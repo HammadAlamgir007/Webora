@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   CheckCircle2,
@@ -265,10 +266,12 @@ export function CategoryView({
                   </div>
 
                   <div className="relative rounded-2xl overflow-hidden border border-black/[0.06] h-44 mb-4">
-                    <img
+                    <Image
                       src={tool.previewImage}
-                      alt={tool.name}
-                      className="w-full h-full object-cover"
+                      alt={`${tool.name} preview`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover"
                     />
                   </div>
 
@@ -393,7 +396,7 @@ export function CategoryView({
                 key={crit.title}
                 className="p-5 rounded-2xl bg-[#F9F9FB] border border-black/[0.04]"
               >
-                <h3 className="text-body-md font-semibold text-[#1D1D1F] mb-2">
+                <h3 className="text-headline-md text-[#1D1D1F] mb-2">
                   {crit.title}
                 </h3>
                 <p className="text-body-sm text-[#414753] leading-relaxed">
