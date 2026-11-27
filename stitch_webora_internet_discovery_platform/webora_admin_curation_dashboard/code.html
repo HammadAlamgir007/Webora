@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    :root {
+      --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apple-press {
+      transition: transform 0.2s var(--apple-ease), background-color 0.2s var(--apple-ease), opacity 0.2s var(--apple-ease);
+    }
+    .apple-press:active {
+      transform: scale(0.97);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-highest": "#e2e2e4",
+          "on-surface-variant": "#414753",
+          "on-secondary-fixed": "#1a1b1f",
+          "on-error": "#ffffff",
+          "on-surface": "#1a1c1d",
+          "error": "#ba1a1a",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#fcfbff",
+          "primary": "#0059b5",
+          "primary-fixed-dim": "#abc7ff",
+          "tertiary-fixed": "#ffdbcb",
+          "secondary": "#5e5e63",
+          "outline": "#717785",
+          "on-secondary-fixed-variant": "#46464b",
+          "surface-container-low": "#f3f3f5",
+          "background": "#f9f9fb",
+          "surface-dim": "#d9dadc",
+          "on-primary-fixed-variant": "#00458f",
+          "tertiary-fixed-dim": "#ffb693",
+          "on-secondary-container": "#626267",
+          "on-secondary": "#ffffff",
+          "surface-container": "#eeeef0",
+          "surface-bright": "#f9f9fb",
+          "on-tertiary": "#ffffff",
+          "primary-container": "#0071e3",
+          "on-tertiary-container": "#fffaf9",
+          "tertiary-container": "#c25100",
+          "on-tertiary-fixed-variant": "#7a3000",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#c7c6cb",
+          "on-background": "#1a1c1d",
+          "on-primary-fixed": "#001b3f",
+          "surface-container-high": "#e8e8ea",
+          "on-error-container": "#93000a",
+          "inverse-primary": "#abc7ff",
+          "tertiary": "#9b3f00",
+          "surface-tint": "#005cbb",
+          "inverse-on-surface": "#f0f0f2",
+          "surface-variant": "#e2e2e4",
+          "primary-fixed": "#d7e2ff",
+          "surface": "#f9f9fb",
+          "inverse-surface": "#2f3132",
+          "secondary-fixed": "#e3e2e7",
+          "on-tertiary-fixed": "#341000",
+          "secondary-container": "#e0dfe4",
+          "outline-variant": "#c1c6d6",
+          "surface-container-lowest": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "margin": "1.25rem",
+          "gutter-desktop": "2rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "margin-desktop": "3rem"
+        },
+        "fontFamily": {
+          "headline-sm": ["Inter"],
+          "label-md": ["Inter"],
+          "headline-lg": ["Inter"],
+          "body-sm": ["Inter"],
+          "label-caps": ["Inter"],
+          "display-hero-mobile": ["Inter"],
+          "display-hero": ["Inter"],
+          "headline-lg-mobile": ["Inter"],
+          "body-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "headline-md": ["Inter"]
+        },
+        "fontSize": {
+          "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+          "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+          "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "body-md": ["15px", {"lineHeight": "22px", "letterSpacing": "-0.002em", "fontWeight": "400"}],
+          "body-lg": ["17px", {"lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600"}]
+        }
+      }
+    }
+  };
+  </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex flex-col">
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 transition-all duration-300">
+<div class="h-16 max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-space-md">
+<a class="flex items-center gap-space-sm group text-inherit no-underline" data-path="explore" href="#">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">all_inclusive</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-semibold">Webora</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps">Phase 1</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-semibold relative after:content-[''] after:absolute after:-bottom-[19px] after:left-0 after:right-0 after:h-[2px] after:bg-primary-container">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="explore" href="#">Explore</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="categories" href="#">Categories</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="collections" href="#">Collections</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="about" href="#">About</a>
+</nav>
+<div class="flex items-center gap-space-sm">
+<button class="apple-press flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface transition-all border border-outline-variant/40" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">search</span>
+<span class="font-body-sm text-body-sm hidden sm:inline-block pr-space-xs text-on-surface-variant">Search</span>
+<kbd class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 shadow-xs">⌘K</kbd>
+</button>
+<a class="apple-press hidden sm:inline-flex items-center gap-1.5 justify-center px-4 py-1.5 rounded-full bg-on-surface text-surface-container-lowest font-label-md text-label-md tracking-tight hover:bg-black transition-all shadow-xs" data-path="submit-website" href="#">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>Submit a Website</span>
+</a>
+<a class="apple-press flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 transition-colors" data-path="admin-portal" href="#" title="Curator &amp; Admin Portal">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center font-label-caps text-[10px] font-bold tracking-normal">
+            AD
+          </div>
+<span class="hidden lg:inline-block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">Curator</span>
+</a>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-background flex-grow">
+<div class="flex flex-col w-full">
+<!-- Subtle Ambient Glow -->
+<div class="relative w-full max-w-[1440px] mx-auto px-margin md:px-margin-desktop py-space-md">
+<!-- Editorial Atmosphere Visual Accents (Contained) -->
+<div class="absolute -top-12 right-20 w-96 h-96 bg-primary-fixed/30 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-48 left-10 w-72 h-72 bg-surface-container-high/60 rounded-full blur-2xl pointer-events-none -z-10"></div>
+<!-- Curator Console Top Context Bar -->
+<section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-caps text-label-caps tracking-widest uppercase">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary-container/10 text-primary font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+            Curator Console
+          </span>
+<span>/</span>
+<span>Editorial Review Queue</span>
+<span>/</span>
+<span class="text-on-surface">Queue Active</span>
+</div>
+<div class="flex items-baseline gap-space-sm mt-1">
+<h1 class="font-headline-lg text-headline-lg tracking-tight text-on-surface font-semibold">Editorial Review Stream</h1>
+<span class="font-label-caps text-label-caps text-on-surface-variant/70 tracking-widest font-mono">V1.4.9-PROD</span>
+</div>
+</div>
+<!-- Curator Badge & Active Session -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest p-2 pl-3 rounded-full shadow-sm">
+<div class="flex items-center gap-space-xs">
+<div class="relative w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Intimate clean portrait of Elena Rostova, lead female editorial curator with modern tortoiseshell round glasses, soft daylight studio lighting, warm minimal aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_1ZN8icJtdD3oOiauePMutlDGok9fJou8apfe8Z8E3IkGCGwrK80wwBotBKOJrX6z5laD5H16VMT9vJF8eIWGYFbiupy9FZPkrzPIqcOzh6_4S4Vw0G1Glmv0dSwdlX3vOetQ07wemIXl7gSZtXPYcZuoRYgJLSvhFV0o-XfsPq0vkHNfcmE4AYp3R3DcwSxyYEm5YRL0SACx3scQKFigddJae3Exz2dVvSXYqkE"/>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex flex-col pr-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface leading-tight">Elena Rostova</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-wider uppercase">Lead Curator</span>
+</div>
+</div>
+<div class="h-6 w-px bg-surface-container"></div>
+<button class="apple-press px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center gap-1 text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span class="hidden sm:inline">Preferences</span>
+</button>
+</div>
+</section>
+<!-- Live Telemetry / Metric Chips Strip -->
+<section class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm mb-space-lg">
+<!-- Metric 1: Pending -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Pending Review</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface">18</span>
+<span class="font-label-md text-label-md text-tertiary-container flex items-center font-medium">
+<span class="material-symbols-outlined text-[14px]">hourglass_top</span>
+              +4 incoming
+            </span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed/40 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+</div>
+</div>
+<!-- Metric 2: Approved Today -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Approved Today</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface">34</span>
+<span class="font-label-md text-label-md text-emerald-600 flex items-center font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              +12% pace
+            </span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<!-- Metric 3: Reported Links -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Reported Anomalies</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface">2</span>
+<span class="font-label-md text-label-md text-error flex items-center font-medium">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+              Critical
+            </span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-error-container/40 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">report</span>
+</div>
+</div>
+<!-- Metric 4: Total Live Index -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-sm flex items-center justify-between group hover:shadow-md transition-shadow">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Total Live Index</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-md text-headline-md font-semibold text-on-surface">4,820</span>
+<span class="font-label-md text-label-md text-primary flex items-center font-medium">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+              99.8% up
+            </span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">public</span>
+</div>
+</div>
+</section>
+<!-- Segmented Tab Navigation -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-2 mb-space-lg no-scrollbar">
+<button class="apple-press px-4 py-2 rounded-full bg-on-surface text-surface-container-lowest font-label-md text-label-md font-medium shadow-xs flex items-center gap-2 whitespace-nowrap">
+<span>Submissions Queue</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest/20 text-surface-container-lowest font-label-caps text-[10px]">18</span>
+</button>
+<button class="apple-press px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium whitespace-nowrap transition-colors flex items-center gap-1.5">
+<span>Live Directory</span>
+<span class="font-mono text-xs opacity-60">4,820</span>
+</button>
+<button class="apple-press px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium whitespace-nowrap transition-colors">
+        Categories &amp; Tags
+      </button>
+<button class="apple-press px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium whitespace-nowrap transition-colors">
+        Collections Manager
+      </button>
+<button class="apple-press px-4 py-2 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-label-md text-label-md font-medium whitespace-nowrap transition-colors flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">monitoring</span>
+<span>Curation Standards &amp; Telemetry</span>
+</button>
+</div>
+<!-- Workspace Controls / Search & Filters -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-md shadow-sm mb-space-lg flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-lg">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-low text-on-surface font-body-sm text-body-sm border-0 focus:ring-2 focus:ring-primary placeholder:text-on-surface-variant/60 transition-all" placeholder="Filter submissions by title, domain, or contributor..." type="text"/>
+</div>
+<!-- Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 md:pb-0">
+<button class="apple-press px-3 py-1.5 rounded-full bg-on-surface text-surface-container-lowest font-label-caps text-label-caps font-semibold whitespace-nowrap">
+          All (18)
+        </button>
+<button class="apple-press px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps font-semibold whitespace-nowrap transition-colors">
+          Developer Tools (7)
+        </button>
+<button class="apple-press px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps font-semibold whitespace-nowrap transition-colors">
+          AI &amp; Utilities (5)
+        </button>
+<button class="apple-press px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-caps text-label-caps font-semibold whitespace-nowrap transition-colors">
+          Productivity (4)
+        </button>
+<button class="apple-press px-3 py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-error font-label-caps text-label-caps font-semibold whitespace-nowrap transition-colors flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+          Needs Verification (2)
+        </button>
+</div>
+</div>
+<!-- Main Asymmetric Workspace Layout: Review Stream (Left 7 cols) + Selected Inspection Drawer (Right 5 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Stream: Submissions Queue (7 Columns) -->
+<div class="lg:col-span-7 flex flex-col gap-space-md">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Submissions Awaiting Action</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-semibold">Priority Order</span>
+</div>
+<button class="text-primary hover:text-primary-container font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">swap_vert</span>
+<span>Sorted: Oldest first</span>
+</button>
+</div>
+<!-- Row 1: Selected / Ghostty -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-lg shadow-md ring-2 ring-primary/40 relative overflow-hidden transition-all">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex flex-col gap-space-sm pl-space-xs">
+<!-- Row Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-DEFAULT bg-on-surface text-surface-container-lowest flex items-center justify-center font-mono font-bold text-headline-sm">
+                  G_
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Ghostty</h2>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps font-semibold">Ready to Publish</span>
+</div>
+<a class="font-body-sm text-body-sm text-primary hover:underline flex items-center gap-1" href="https://ghostty.org" target="_blank">
+<span>ghostty.org</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Status Flag -->
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                Passed All Automated Checks
+              </div>
+</div>
+<!-- Notes & Summary -->
+<p class="font-body-md text-body-md text-on-surface-variant">
+              "GPU accelerated terminal emulator with native tabs, rich font rendering, and sovereign native packaging for macOS and Linux."
+            </p>
+<!-- Metadata Pills -->
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant">
+                Developer Tooling
+              </span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-mono">
+                Zig / C++
+              </span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant">
+                MIT License
+              </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant/70 pl-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">person</span>
+                via @mitchellh
+              </span>
+</div>
+<!-- Inline Review Actions -->
+<div class="flex items-center justify-between pt-space-sm border-t border-outline-variant/30 mt-space-xs">
+<div class="flex items-center gap-2">
+<button class="apple-press px-4 py-1.5 rounded-full bg-primary-container text-white font-label-md text-label-md font-medium hover:bg-primary shadow-xs flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Quick Approve</span>
+</button>
+<button class="apple-press px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Edit &amp; Refine</span>
+</button>
+</div>
+<button class="apple-press p-2 rounded-full hover:bg-error-container/40 text-error transition-colors" title="Reject Submission">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 2: Kagi Search -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-lg shadow-sm hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-DEFAULT bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-headline-sm">
+<span class="material-symbols-outlined text-primary text-[22px]">travel_explore</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Kagi Search</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps font-semibold">Under Review</span>
+</div>
+<a class="font-body-sm text-body-sm text-primary hover:underline flex items-center gap-1" href="https://kagi.com" target="_blank">
+<span>kagi.com</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-tertiary-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                Pending Verification
+              </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              User-centric, privacy-first search engine supported strictly by user subscriptions with customized lenses and zero commercial tracking.
+            </p>
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant">
+                Search &amp; Discovery
+              </span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant">
+                Paid / Ad-Free
+              </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant/70 pl-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">person</span>
+                via @vladimir_k
+              </span>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-outline-variant/30 mt-space-xs">
+<div class="flex items-center gap-2">
+<button class="apple-press px-4 py-1.5 rounded-full bg-surface-container hover:bg-primary-container hover:text-white text-on-surface font-label-md text-label-md font-medium transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Quick Approve</span>
+</button>
+<button class="apple-press px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Edit &amp; Refine</span>
+</button>
+</div>
+<button class="apple-press p-2 rounded-full hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 3: Excalidraw -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-lg shadow-sm hover:shadow-md transition-all">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-DEFAULT bg-amber-100 text-amber-900 flex items-center justify-center font-bold text-headline-sm">
+<span class="material-symbols-outlined text-[22px]">draw</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Excalidraw</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps font-semibold">Community Verified</span>
+</div>
+<a class="font-body-sm text-body-sm text-primary hover:underline flex items-center gap-1" href="https://excalidraw.com" target="_blank">
+<span>excalidraw.com</span>
+<span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</a>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Security Passed
+              </div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Virtual collaborative whiteboard tool that lets you easily sketch diagrams that have a hand-drawn feel, with end-to-end encryption.
+            </p>
+<div class="flex flex-wrap items-center gap-space-xs pt-1">
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant">
+                Design &amp; Typography
+              </span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant">
+                MIT License
+              </span>
+<span class="font-label-caps text-label-caps text-on-surface-variant/70 pl-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">person</span>
+                via @dwelle
+              </span>
+</div>
+<div class="flex items-center justify-between pt-space-sm border-t border-outline-variant/30 mt-space-xs">
+<div class="flex items-center gap-2">
+<button class="apple-press px-4 py-1.5 rounded-full bg-surface-container hover:bg-primary-container hover:text-white text-on-surface font-label-md text-label-md font-medium transition-all flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Quick Approve</span>
+</button>
+<button class="apple-press px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Edit &amp; Refine</span>
+</button>
+</div>
+<button class="apple-press p-2 rounded-full hover:bg-error-container/40 text-on-surface-variant hover:text-error transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 4: Flagged SEO Submission (Negative Case) -->
+<div class="bg-surface-container-low/70 rounded-DEFAULT p-space-lg shadow-xs opacity-85 hover:opacity-100 transition-opacity">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-DEFAULT bg-error-container/50 text-error flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">block</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm font-semibold text-on-surface line-through decoration-error">KeywordNinja Ultra Ranker</h2>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-label-caps font-semibold">Auto-Flagged</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono text-xs">rankfast-affiliate-domain.xyz</span>
+</div>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Policy Violation
+              </div>
+</div>
+<div class="p-space-sm rounded-DEFAULT bg-surface-container text-on-surface-variant font-body-sm text-body-sm flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[18px] shrink-0 mt-0.5">flag</span>
+<span><strong>Failed Human Criteria:</strong> Detected programmatic affiliate spam, zero sovereign utility, 14 redirect hops, and invasive cookie walls.</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs mt-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Logged by Automated Guardian Bot #04</span>
+<button class="apple-press px-4 py-1.5 rounded-full bg-error text-on-error font-label-md text-label-md font-medium shadow-xs hover:bg-error/90 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">delete_forever</span>
+<span>Confirm Purge &amp; Ban Domain</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Detailed Submission Inspection Drawer (5 Columns) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md sticky top-20">
+<div class="bg-surface-container-lowest rounded-DEFAULT p-space-lg shadow-md flex flex-col gap-space-lg">
+<!-- Inspection Header -->
+<div class="flex items-start justify-between pb-space-sm border-b border-outline-variant/30">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary font-semibold">Inspection Mode</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">ID: SUB-9428</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Ghostty</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Submitted 3 hours ago • Awaiting sign-off</p>
+</div>
+<button class="apple-press p-2 rounded-full hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+</div>
+<!-- Visual Snapshot Card -->
+<div class="rounded-DEFAULT overflow-hidden bg-surface-container-high relative group">
+<div class="h-44 w-full bg-cover bg-center" data-alt="Refined crisp screenshot of the Ghostty modern minimalist terminal window open on macOS with vibrant typography, glowing code, clean tabs, and sleek translucent background blur" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBw2CHhX461WKTp4kdbLCtYhzdyBcssMxqzFFFiwp7iRpfKqjnPiNTU8NCctp2F1OOtyTCqMjDJ9BZmgpiLxC6bxTte7N6bdKjvLrV0QOhgmkytlxQURwnlDkCJjh64zmfsIFY0VVnQhY1XtbTcfGYidi2JEhnj4u61MlIpasrlSkt7F1E7u1NEZfhF1VsJTRLIxJzNn8CD4SH8lz_au7fyUFon4TodH538LNxVX68')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent flex items-end p-space-md">
+<div class="flex items-center justify-between w-full text-white">
+<span class="font-label-caps text-label-caps font-mono tracking-wider">Automated DOM Capture (4K Render)</span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-black/40 backdrop-blur-md">Responsive OK</span>
+</div>
+</div>
+</div>
+<!-- Automated Link & Performance Telemetry -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Edge Telemetry &amp; Link Health</span>
+<div class="grid grid-cols-3 gap-2">
+<div class="p-2.5 rounded-DEFAULT bg-surface-container-low flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase font-mono">HTTP Status</span>
+<span class="font-label-md text-label-md font-semibold text-emerald-600 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span>
+                  200 OK
+                </span>
+</div>
+<div class="p-2.5 rounded-DEFAULT bg-surface-container-low flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase font-mono">SSL Cert</span>
+<span class="font-label-md text-label-md font-semibold text-emerald-600 mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                  Valid (312d)
+                </span>
+</div>
+<div class="p-2.5 rounded-DEFAULT bg-surface-container-low flex flex-col">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase font-mono">Response TTFB</span>
+<span class="font-label-md text-label-md font-semibold text-on-surface mt-1 font-mono">
+                  42ms
+                </span>
+</div>
+</div>
+</div>
+<!-- Privacy & Security Radar Score -->
+<div class="p-space-md rounded-DEFAULT bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">shield_with_heart</span>
+                Zero-Tracking Compliance
+              </span>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">100 / 100</span>
+</div>
+<div class="flex flex-col gap-1.5 pt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center justify-between text-xs">
+<span>Third-party tracking scripts</span>
+<span class="font-mono text-emerald-600 font-semibold">0 detected</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full w-full"></div>
+</div>
+<div class="flex items-center justify-between text-xs pt-1">
+<span>Ad networks &amp; telemetry pixels</span>
+<span class="font-mono text-emerald-600 font-semibold">Clean (0)</span>
+</div>
+</div>
+</div>
+<!-- Editorial Taxonomy Configuration -->
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-semibold">Taxonomy Assignment</span>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-medium">Primary Section</label>
+<select class="w-full py-2 px-3 rounded-full bg-surface-container-low text-on-surface font-body-sm text-body-sm border-0 focus:ring-2 focus:ring-primary">
+<option selected="">Developer Tools &gt; Terminals &amp; CLI</option>
+<option>Operating Environments &gt; Shell Utilities</option>
+<option>Open Source Frontiers &gt; Systems</option>
+</select>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<label class="font-label-md text-label-md text-on-surface font-medium">Curator Editorial Rating</label>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-label-caps text-label-caps font-bold text-on-surface">4.9 / 5.0 (Editorial Benchmark)</span>
+</div>
+</div>
+</div>
+<!-- Primary Final Decision Actions -->
+<div class="flex flex-col gap-space-xs pt-space-sm border-t border-outline-variant/30">
+<button class="apple-press w-full py-2.5 px-4 rounded-full bg-primary-container text-white font-label-md text-label-md font-semibold hover:bg-primary transition-all shadow-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>Publish to Live Index</span>
+</button>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="apple-press py-2 px-3 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md font-medium text-center transition-colors">
+                Request Changes
+              </button>
+<button class="apple-press py-2 px-3 rounded-full bg-surface-container hover:bg-error-container/60 hover:text-error text-on-surface-variant font-label-md text-label-md font-medium text-center transition-colors">
+                Reject with Reason
+              </button>
+</div>
+</div>
+</div>
+<!-- Curator Audit Footnote -->
+<div class="px-space-md py-space-sm rounded-DEFAULT bg-surface-container-low flex items-center justify-between text-on-surface-variant">
+<span class="font-label-caps text-[10px] tracking-wider uppercase font-mono">Session Signature: E-ROSTOVA-SEC-89</span>
+<span class="font-label-caps text-[10px] font-mono">Sync: Cloudflare Workers OK</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full bg-surface-container-low pt-space-xl pb-space-lg border-t border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-gutter-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-space-xl">
+<div class="flex flex-col gap-space-sm lg:col-span-1">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">all_inclusive</span>
+</div>
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-semibold">Webora</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The curated global index of exceptional digital craftsmanship, tools, and sovereign web frontiers.</p>
+<div class="pt-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider font-semibold">Phase 1 Discovery</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Human-evaluated utilities, software design systems, and indie web artifacts.</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Discover</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="explore" href="#">Explore</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="categories" href="#">Categories</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="search" href="#">Search Index</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="trending" href="#">Trending</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Curations</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="collections" href="#">Editor's Picks</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="sovereign-stack" href="#">Sovereign Stack</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="collections" href="#">Collections</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Platform</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="about" href="#">About Webora</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="submit-website" href="#">Submit a Website</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="curation-standards" href="#">Curation Standards</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="admin-portal" href="#">Admin Portal</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Legal &amp; Trust</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="privacy" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="terms-of-service" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="zero-tracking-policy" href="#">Zero Tracking Policy</a>
+</div>
+</div>
+<div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm border-t border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Copyright © 2025 Webora Inc. All rights reserved.</p>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-caps text-label-caps border border-outline-variant/40 shadow-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+<span class="font-medium">All Systems Operational</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

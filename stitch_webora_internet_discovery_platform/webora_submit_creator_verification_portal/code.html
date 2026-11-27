@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    :root {
+      --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apple-press {
+      transition: transform 0.2s var(--apple-ease), background-color 0.2s var(--apple-ease), opacity 0.2s var(--apple-ease);
+    }
+    .apple-press:active {
+      transform: scale(0.97);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-highest": "#e2e2e4",
+          "on-surface-variant": "#414753",
+          "on-secondary-fixed": "#1a1b1f",
+          "on-error": "#ffffff",
+          "on-surface": "#1a1c1d",
+          "error": "#ba1a1a",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#fcfbff",
+          "primary": "#0059b5",
+          "primary-fixed-dim": "#abc7ff",
+          "tertiary-fixed": "#ffdbcb",
+          "secondary": "#5e5e63",
+          "outline": "#717785",
+          "on-secondary-fixed-variant": "#46464b",
+          "surface-container-low": "#f3f3f5",
+          "background": "#f9f9fb",
+          "surface-dim": "#d9dadc",
+          "on-primary-fixed-variant": "#00458f",
+          "tertiary-fixed-dim": "#ffb693",
+          "on-secondary-container": "#626267",
+          "on-secondary": "#ffffff",
+          "surface-container": "#eeeef0",
+          "surface-bright": "#f9f9fb",
+          "on-tertiary": "#ffffff",
+          "primary-container": "#0071e3",
+          "on-tertiary-container": "#fffaf9",
+          "tertiary-container": "#c25100",
+          "on-tertiary-fixed-variant": "#7a3000",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#c7c6cb",
+          "on-background": "#1a1c1d",
+          "on-primary-fixed": "#001b3f",
+          "surface-container-high": "#e8e8ea",
+          "on-error-container": "#93000a",
+          "inverse-primary": "#abc7ff",
+          "tertiary": "#9b3f00",
+          "surface-tint": "#005cbb",
+          "inverse-on-surface": "#f0f0f2",
+          "surface-variant": "#e2e2e4",
+          "primary-fixed": "#d7e2ff",
+          "surface": "#f9f9fb",
+          "inverse-surface": "#2f3132",
+          "secondary-fixed": "#e3e2e7",
+          "on-tertiary-fixed": "#341000",
+          "secondary-container": "#e0dfe4",
+          "outline-variant": "#c1c6d6",
+          "surface-container-lowest": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "margin": "1.25rem",
+          "gutter-desktop": "2rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "margin-desktop": "3rem"
+        },
+        "fontFamily": {
+          "headline-sm": ["Inter"],
+          "label-md": ["Inter"],
+          "headline-lg": ["Inter"],
+          "body-sm": ["Inter"],
+          "label-caps": ["Inter"],
+          "display-hero-mobile": ["Inter"],
+          "display-hero": ["Inter"],
+          "headline-lg-mobile": ["Inter"],
+          "body-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "headline-md": ["Inter"]
+        },
+        "fontSize": {
+          "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+          "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+          "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "body-md": ["15px", {"lineHeight": "22px", "letterSpacing": "-0.002em", "fontWeight": "400"}],
+          "body-lg": ["17px", {"lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600"}]
+        }
+      }
+    }
+  };
+  </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex flex-col">
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 transition-all duration-300">
+<div class="h-16 max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-space-md">
+<a class="flex items-center gap-space-sm group text-inherit no-underline" data-path="explore" href="#">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">all_inclusive</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-semibold">Webora</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps">Phase 1</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-semibold relative after:content-[''] after:absolute after:-bottom-[19px] after:left-0 after:right-0 after:h-[2px] after:bg-primary-container">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="explore" href="#">Explore</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="categories" href="#">Categories</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="collections" href="#">Collections</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="about" href="#">About</a>
+</nav>
+<div class="flex items-center gap-space-sm">
+<button class="apple-press flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface transition-all border border-outline-variant/40" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">search</span>
+<span class="font-body-sm text-body-sm hidden sm:inline-block pr-space-xs text-on-surface-variant">Search</span>
+<kbd class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 shadow-xs">⌘K</kbd>
+</button>
+<a class="apple-press hidden sm:inline-flex items-center gap-1.5 justify-center px-4 py-1.5 rounded-full bg-on-surface text-surface-container-lowest font-label-md text-label-md tracking-tight hover:bg-black transition-all shadow-xs" data-path="submit-website" href="#">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>Submit a Website</span>
+</a>
+<a class="apple-press flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 transition-colors" data-path="admin-portal" href="#" title="Curator &amp; Admin Portal">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center font-label-caps text-[10px] font-bold tracking-normal">
+            AD
+          </div>
+<span class="hidden lg:inline-block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">Curator</span>
+</a>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-background flex-grow"><div class="flex flex-col w-full">
+<!-- Dynamic Ambient Backdrop Glows -->
+<div class="relative w-full max-w-7xl mx-auto px-gutter-desktop py-space-xl">
+<div class="absolute top-12 left-1/2 -translate-x-1/2 w-[720px] h-[340px] bg-gradient-to-b from-primary-fixed/30 via-surface-container/20 to-transparent blur-3xl pointer-events-none -z-10 rounded-full"></div>
+<!-- Breadcrumb & Phase 3 Pillar Tag -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-lg">
+<nav class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="hover:text-on-surface cursor-pointer transition-colors">Webora Platform</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="hover:text-on-surface cursor-pointer transition-colors">Submit &amp; Verify</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-on-surface font-semibold">Portal</span>
+</nav>
+<div class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-caps text-label-caps shadow-xs">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span>Phase 3 Discovery · Verified Ecosystem</span>
+</div>
+</div>
+<!-- Hero Section -->
+<div class="max-w-3xl mb-space-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold mb-space-xs">
+        Submit an exceptional website to the Webora Index
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+        Join over 4,800 human-audited web utilities and sovereign software projects. Every entry undergoes strict privacy telemetry, UX inspection, and editorial verification.
+      </p>
+</div>
+<!-- Main Dual-Column Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left 8 Columns: Track Toggle & Intake Form -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Dual Submission Track Selector Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm">
+<div class="flex flex-col sm:flex-row items-stretch gap-space-md">
+<!-- Track 1: Standard Free -->
+<label class="relative flex-1 p-space-md rounded bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer group flex flex-col justify-between">
+<input checked="" class="sr-only peer" id="track-free" name="submission_track" type="radio" value="standard"/>
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">public</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Standard</span>
+</div>
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest peer-checked:bg-primary flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-white text-[14px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs mb-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Free</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ permanent</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Human curation queue within 72 hours. Standard category taxonomy, independent algorithmic ranking, and zero affiliate injections.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-1.5 font-label-caps text-label-caps text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span>Average queue time: ~48-72h</span>
+</div>
+</label>
+<!-- Track 2: Fast-Track Sovereign -->
+<label class="relative flex-1 p-space-md rounded bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer group flex flex-col justify-between">
+<input class="sr-only peer" id="track-partner" name="submission_track" type="radio" value="fasttrack"/>
+<div class="flex items-start justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary-container text-[22px]">verified</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Fast-Track</span>
+</div>
+<div class="w-5 h-5 rounded-full bg-surface-container-lowest peer-checked:bg-primary flex items-center justify-center transition-all">
+<span class="material-symbols-outlined text-white text-[14px] opacity-0 peer-checked:opacity-100">check</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs mb-1">
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">$49</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">one-time review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Guaranteed 24-hr deep UX/code review, official ‘Verified Sovereign’ badge, category spotlight, do-follow index link, and telemetry analytics dashboard.
+                </p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-1.5 font-label-caps text-label-caps text-primary font-semibold">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>Prioritized queue • Direct reviewer notes</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Submission Form Container -->
+<form class="bg-surface-container-lowest rounded-lg p-space-lg md:p-space-xl shadow-sm flex flex-col gap-space-xl" id="submissionForm">
+<!-- STEP 1: Website Basics -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-label-caps text-label-caps font-semibold">01</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Website Basics</h2>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Identity &amp; URL</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="web_name">Product or Tool Name</label>
+<input class="w-full px-4 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="web_name" placeholder="e.g. Ghostty, Raycast, Linear" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="web_url">Canonical URL</label>
+<span class="inline-flex items-center gap-1 font-label-caps text-label-caps text-secondary" id="sslStatus">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>Ready to check</span>
+</span>
+</div>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 material-symbols-outlined text-[18px] text-outline pointer-events-none">link</span>
+<input class="w-full pl-10 pr-24 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="web_url" placeholder="https://domain.tld" required="" type="url"/>
+<span class="absolute right-3 px-2 py-0.5 rounded bg-surface-container text-[11px] font-mono text-on-surface-variant">HTTPS</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="tagline">Tagline / One-liner</label>
+<span class="font-label-caps text-label-caps text-on-surface-variant" id="charCount">0 / 120</span>
+</div>
+<input class="w-full px-4 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="tagline" maxlength="120" placeholder="A blazingly fast, sovereign terminal emulator with native GPU rendering..." required="" type="text"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Write a clear, non-hyperbolic proposition. Avoid marketing buzzwords like “revolutionary AI-powered disruptor”.</p>
+</div>
+</section>
+<!-- STEP 2: Taxonomy & Ecosystem -->
+<section class="flex flex-col gap-space-md pt-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-label-caps text-label-caps font-semibold">02</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Taxonomy &amp; Ecosystem</h2>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Classification</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="primary_cat">Primary Category</label>
+<div class="relative">
+<select class="w-full appearance-none px-4 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="primary_cat" required="">
+<option disabled="" selected="" value="">Select category...</option>
+<option value="devtools">Developer Tools &amp; Compilers</option>
+<option value="ai">Machine Intelligence &amp; Local Models</option>
+<option value="design">Design Systems &amp; Visual Tools</option>
+<option value="productivity">Sovereign Productivity &amp; Notes</option>
+<option value="utilities">Minimalist Utilities &amp; File Ops</option>
+<option value="privacy">Security &amp; Privacy Infrastructure</option>
+<option value="audio">Audio, Media &amp; Canvas</option>
+</select>
+<span class="absolute right-3.5 top-1/2 -translate-y-1/2 material-symbols-outlined text-[18px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="subcategory">Subcategory / Domain Focus</label>
+<input class="w-full px-4 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="subcategory" placeholder="e.g. Local LLM Runner, Vector Graphics, SQL Client" required="" type="text"/>
+</div>
+</div>
+<!-- Platform Multi-select Chips -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface">Supported Platforms (Select all applicable)</label>
+<div class="flex flex-wrap gap-space-xs" id="platformGroup">
+<button class="platform-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-all" data-value="web" type="button">Web Browser</button>
+<button class="platform-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-all" data-value="macos" type="button">macOS</button>
+<button class="platform-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-all" data-value="linux" type="button">Linux</button>
+<button class="platform-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-all" data-value="windows" type="button">Windows</button>
+<button class="platform-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-all" data-value="docker" type="button">Self-Hosted Docker</button>
+<button class="platform-chip px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm transition-all" data-value="wasm" type="button">Wasm / Client-Only</button>
+</div>
+</div>
+</section>
+<!-- STEP 3: Sovereign Telemetry & Privacy Standards -->
+<section class="flex flex-col gap-space-md pt-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-label-caps text-label-caps font-semibold">03</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Sovereign Telemetry &amp; Privacy</h2>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Inspection Criteria</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant -mt-2">
+              Transparency checklist verified during editorial sandbox sandbox run. Accurate disclosures fast-track index approval.
+            </p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+<label class="flex items-start gap-space-sm p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="mt-0.5 rounded text-primary-container focus:ring-0" name="telemetry_client_exec" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Client-Side Execution</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Runs offline, WASM or keeps computations local in-browser.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-primary-container focus:ring-0" name="telemetry_no_ads" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Zero 3rd-Party Trackers</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">No ad-tech surveillance, fingerprinters, or hidden pixels.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input checked="" class="mt-0.5 rounded text-primary-container focus:ring-0" name="telemetry_pricing_clarity" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Explicit Pricing Clarity</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Clear pricing page; no stealth paywalls or bait-and-switch.</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+<input class="mt-0.5 rounded text-primary-container focus:ring-0" name="telemetry_opensource" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Open Source / Source-Available</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Public repository inspectable by community developers.</span>
+</div>
+</label>
+</div>
+</section>
+<!-- STEP 4: Pricing Model & Licensing -->
+<section class="flex flex-col gap-space-md pt-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-label-caps text-label-caps font-semibold">04</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Pricing Model &amp; Licensing</h2>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Commercial Transparency</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-space-xs">
+<label class="flex flex-col items-center justify-center p-3 rounded bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer text-center group">
+<input checked="" class="sr-only peer" name="pricing_model" type="radio" value="free"/>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant peer-checked:text-primary mb-1">sentiment_satisfied</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface peer-checked:text-primary">100% Free</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant mt-0.5">No monetization</span>
+</label>
+<label class="flex flex-col items-center justify-center p-3 rounded bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer text-center group">
+<input class="sr-only peer" name="pricing_model" type="radio" value="freemium"/>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant peer-checked:text-primary mb-1">splitscreen</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface peer-checked:text-primary">Freemium</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant mt-0.5">Generous base tier</span>
+</label>
+<label class="flex flex-col items-center justify-center p-3 rounded bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer text-center group">
+<input class="sr-only peer" name="pricing_model" type="radio" value="opensource"/>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant peer-checked:text-primary mb-1">code</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface peer-checked:text-primary">Open Source</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant mt-0.5">MIT, GPL, Apache</span>
+</label>
+<label class="flex flex-col items-center justify-center p-3 rounded bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer text-center group">
+<input class="sr-only peer" name="pricing_model" type="radio" value="onetime"/>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant peer-checked:text-primary mb-1">shopping_bag</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface peer-checked:text-primary">One-time Buy</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant mt-0.5">Pay once, own it</span>
+</label>
+<label class="flex flex-col items-center justify-center p-3 rounded bg-surface-container-low hover:bg-surface-container transition-all cursor-pointer text-center group">
+<input class="sr-only peer" name="pricing_model" type="radio" value="paid"/>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant peer-checked:text-primary mb-1">credit_card</span>
+<span class="font-body-sm text-body-sm font-semibold text-on-surface peer-checked:text-primary">Commercial</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant mt-0.5">Free trial available</span>
+</label>
+</div>
+</section>
+<!-- STEP 5: Maker / Submitter Info -->
+<section class="flex flex-col gap-space-md pt-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="w-6 h-6 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-label-caps text-label-caps font-semibold">05</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Maker &amp; Submitter Credentials</h2>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Accountability</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="maker_name">Maker / Team Name</label>
+<input class="w-full px-4 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="maker_name" placeholder="Mitchell Hashimoto" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="maker_email">Notification Email</label>
+<input class="w-full px-4 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="maker_email" placeholder="maker@domain.tld" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="maker_handle">GitHub or X Handle</label>
+<div class="relative flex items-center">
+<span class="absolute left-3.5 font-mono text-[14px] text-outline">@</span>
+<input class="w-full pl-8 pr-4 py-2.5 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest shadow-xs transition-all" id="maker_handle" placeholder="mitchellh" type="text"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Submission Action Bar -->
+<div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-emerald-600">verified_user</span>
+<span>Encrypted submission · No public display of email</span>
+</div>
+<div class="flex items-center gap-space-sm w-full sm:w-auto">
+<button class="apple-press w-full sm:w-auto px-5 py-2.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-body-md text-body-md font-medium transition-all" type="button">
+                Save Draft
+              </button>
+<button class="apple-press w-full sm:w-auto px-7 py-2.5 rounded-full bg-primary-container hover:bg-primary text-on-primary font-body-md text-body-md font-semibold transition-all shadow-sm flex items-center justify-center gap-space-xs" id="submitBtn" type="submit">
+<span>Submit to Editorial Board</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</form>
+</div>
+<!-- Right 4 Columns: Editorial Vetting, Telemetry & Sponsorship Policy -->
+<aside class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Live Queue Telemetry Card -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider font-semibold">Live Queue Telemetry</span>
+<span class="flex items-center gap-1 font-label-caps text-label-caps text-emerald-600 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              Live Node
+            </span>
+</div>
+<!-- Dynamic SVG Sparkline & Stats -->
+<div class="grid grid-cols-2 gap-space-sm mb-space-md">
+<div class="p-space-sm rounded bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface-variant block mb-1">Avg Turnaround</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">18.4h</span>
+<span class="font-label-caps text-label-caps text-emerald-600 block mt-0.5">−4.2h vs standard</span>
+</div>
+<div class="p-space-sm rounded bg-surface-container-low">
+<span class="font-body-sm text-body-sm text-on-surface-variant block mb-1">Acceptance Rate</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight">31.2%</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant block mt-0.5">Strict quality gate</span>
+</div>
+</div>
+<!-- Inline SVG Activity Chart -->
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-space-xs mb-space-md">
+<div class="flex items-center justify-between text-[11px] font-label-caps text-on-surface-variant">
+<span>Submissions Passed (Last 7 Days)</span>
+<span class="text-on-surface font-semibold">142 verified</span>
+</div>
+<svg class="w-full h-12 text-primary" fill="none" viewbox="0 0 280 48">
+<path d="M0 36 C 40 36, 40 22, 80 22 C 120 22, 120 30, 160 16 C 200 2, 200 18, 240 10 C 260 6, 270 4, 280 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0 36 C 40 36, 40 22, 80 22 C 120 22, 120 30, 160 16 C 200 2, 200 18, 240 10 C 260 6, 270 4, 280 2 L 280 48 L 0 48 Z" fill="currentColor" fill-opacity="0.08"></path>
+</svg>
+</div>
+<!-- Recently Admitted Website Snippet -->
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Recently Admitted</span>
+<div class="flex items-center gap-space-sm p-space-xs rounded bg-surface-container-low hover:bg-surface-container transition-colors">
+<img class="w-10 h-10 rounded object-cover shadow-xs" data-alt="A clean, hyper-minimalist screenshot preview of a modern developer CLI terminal app on an off-white background with subtle glassmorphic UI elements and typography in cobalt and charcoal accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAW75u4fVoYdvuaUjSSjlxnkPwdptLyxquRKLfBjeVE5RsVsh6_ayhN04atr8SM1pJU3PAxqV8OTcZ_vV12PWc7g1pw742vPfUzXWebYsG_SF4w3JtYveKUbzghFYJjuPagqvYfr4hn0KWMzhMpJqEemL0CFa0oDVJAv_uSmhaBvmqEd5PSvRlfcK_hOunFubgTV9JKu00rmKRQQN3hiovqHRoA6jYtc5Enrl1Q3F0"/>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-1">
+<span class="font-body-md text-body-md font-semibold text-on-surface truncate">Ghostty</span>
+<span class="material-symbols-outlined text-[14px] text-primary-container">verified</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Fast native GPU terminal for macOS</span>
+</div>
+<span class="font-label-caps text-label-caps px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">14m ago</span>
+</div>
+</div>
+</div>
+<!-- Webora Editorial Standards & Vetting Charter -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm">
+<div class="flex items-center gap-space-xs mb-space-sm">
+<span class="material-symbols-outlined text-[20px] text-tertiary">gavel</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider font-semibold">Editorial Standards Charter</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+            We preserve high signal across the index. Submissions are rejected without refund under these failure conditions:
+          </p>
+<ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface">
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">cancel</span>
+<span><strong>SEO Keyword Farms:</strong> Content written exclusively for search rankings without unique craft.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">cancel</span>
+<span><strong>Affiliate Link Cloaking:</strong> Aggregator shells wrapping Amazon, SaaS, or casino redirects.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">cancel</span>
+<span><strong>Hostile Cookie Banners:</strong> Obstructive GDPR dark patterns or impossible opt-out flows.</span>
+</li>
+<li class="flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-error shrink-0 mt-0.5">cancel</span>
+<span><strong>Unusable Bloatware:</strong> Pages heavier than 15MB or requiring login just to view basic tools.</span>
+</li>
+</ul>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<a class="font-body-sm text-body-sm text-primary hover:underline font-medium inline-flex items-center gap-1" href="#">
+<span>Read Full Evaluation Guidelines</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+</div>
+<!-- Creator Monetization & Ethical Sponsorship Disclosure -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">handshake</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider font-semibold">Creator Monetization Model</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Webora operates under a <strong>Zero-Ad-Network Policy</strong>. We do not sell tracking data, inject tracking pixels, or run programmatic banners.
+          </p>
+<div class="p-space-sm rounded bg-surface-container-low flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface font-body-sm text-body-sm font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary-container">shield_with_heart</span>
+<span>Our 3 Sponsorship Pledges</span>
+</div>
+<ol class="list-decimal list-inside font-body-sm text-body-sm text-on-surface-variant space-y-1 pl-1">
+<li><strong>Always Labeled:</strong> Fast-Track and Sponsored slots are visibly tagged.</li>
+<li><strong>Editorial Immunity:</strong> Fast-track payment never forces a passing grade.</li>
+<li><strong>Direct Value:</strong> 70% of fees subsidize human curator bounties.</li>
+</ol>
+</div>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors inline-flex items-center gap-1" href="#">
+<span>Learn about creator affiliate policies</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
+</aside>
+</div>
+</div>
+</div>
+<script>
+  (function initWeboraSubmit() {
+    // Platform chip toggle behavior
+    const platformChips = document.querySelectorAll('.platform-chip');
+    platformChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('bg-on-surface');
+        chip.classList.toggle('text-white');
+        chip.classList.toggle('bg-surface-container');
+        chip.classList.toggle('text-on-surface');
+      });
+    });
+
+    // Tagline character counter
+    const taglineInput = document.getElementById('tagline');
+    const charCounter = document.getElementById('charCount');
+    if (taglineInput && charCounter) {
+      taglineInput.addEventListener('input', (e) => {
+        const len = e.target.value.length;
+        charCounter.textContent = `${len} / 120`;
+        if (len >= 110) {
+          charCounter.classList.add('text-error');
+        } else {
+          charCounter.classList.remove('text-error');
+        }
+      });
+    }
+
+    // Live URL SSL verification indicator simulation
+    const urlInput = document.getElementById('web_url');
+    const sslStatus = document.getElementById('sslStatus');
+    if (urlInput && sslStatus) {
+      urlInput.addEventListener('blur', () => {
+        const val = urlInput.value.trim();
+        if (val.startsWith('https://') && val.length > 10) {
+          sslStatus.innerHTML = `
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span class="text-emerald-700 font-semibold">SSL Validated</span>
+          `;
+        } else if (val.length > 0) {
+          sslStatus.innerHTML = `
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            <span class="text-tertiary">Requires HTTPS</span>
+          `;
+        }
+      });
+    }
+
+    // Dynamic Track Selector Button Text Adjuster
+    const trackFree = document.getElementById('track-free');
+    const trackPartner = document.getElementById('track-partner');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function updateSubmitText() {
+      if (trackPartner && trackPartner.checked) {
+        submitBtn.innerHTML = `
+          <span>Proceed to Verified Fast-Track ($49)</span>
+          <span class="material-symbols-outlined text-[18px]">bolt</span>
+        `;
+      } else {
+        submitBtn.innerHTML = `
+          <span>Submit to Editorial Board</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        `;
+      }
+    }
+
+    if (trackFree && trackPartner) {
+      trackFree.addEventListener('change', updateSubmitText);
+      trackPartner.addEventListener('change', updateSubmitText);
+    }
+  })();
+</script></main>
+<footer class="w-full bg-surface-container-low pt-space-xl pb-space-lg border-t border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-gutter-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-space-xl">
+<div class="flex flex-col gap-space-sm lg:col-span-1">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">all_inclusive</span>
+</div>
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-semibold">Webora</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The curated global index of exceptional digital craftsmanship, tools, and sovereign web frontiers.</p>
+<div class="pt-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider font-semibold">Phase 1 Discovery</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Human-evaluated utilities, software design systems, and indie web artifacts.</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Discover</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="explore" href="#">Explore</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="categories" href="#">Categories</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="search" href="#">Search Index</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="trending" href="#">Trending</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Curations</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="collections" href="#">Editor's Picks</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="sovereign-stack" href="#">Sovereign Stack</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="collections" href="#">Collections</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Platform</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="about" href="#">About Webora</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="submit-website" href="#">Submit a Website</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="curation-standards" href="#">Curation Standards</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="admin-portal" href="#">Admin Portal</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Legal &amp; Trust</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="privacy" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="terms-of-service" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="zero-tracking-policy" href="#">Zero Tracking Policy</a>
+</div>
+</div>
+<div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm border-t border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Copyright © 2025 Webora Inc. All rights reserved.</p>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-caps text-label-caps border border-outline-variant/40 shadow-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+<span class="font-medium">All Systems Operational</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+    :root {
+      --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .apple-press {
+      transition: transform 0.2s var(--apple-ease), background-color 0.2s var(--apple-ease), opacity 0.2s var(--apple-ease);
+    }
+    .apple-press:active {
+      transform: scale(0.97);
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-container-highest": "#e2e2e4",
+          "on-surface-variant": "#414753",
+          "on-secondary-fixed": "#1a1b1f",
+          "on-error": "#ffffff",
+          "on-surface": "#1a1c1d",
+          "error": "#ba1a1a",
+          "on-primary": "#ffffff",
+          "on-primary-container": "#fcfbff",
+          "primary": "#0059b5",
+          "primary-fixed-dim": "#abc7ff",
+          "tertiary-fixed": "#ffdbcb",
+          "secondary": "#5e5e63",
+          "outline": "#717785",
+          "on-secondary-fixed-variant": "#46464b",
+          "surface-container-low": "#f3f3f5",
+          "background": "#f9f9fb",
+          "surface-dim": "#d9dadc",
+          "on-primary-fixed-variant": "#00458f",
+          "tertiary-fixed-dim": "#ffb693",
+          "on-secondary-container": "#626267",
+          "on-secondary": "#ffffff",
+          "surface-container": "#eeeef0",
+          "surface-bright": "#f9f9fb",
+          "on-tertiary": "#ffffff",
+          "primary-container": "#0071e3",
+          "on-tertiary-container": "#fffaf9",
+          "tertiary-container": "#c25100",
+          "on-tertiary-fixed-variant": "#7a3000",
+          "error-container": "#ffdad6",
+          "secondary-fixed-dim": "#c7c6cb",
+          "on-background": "#1a1c1d",
+          "on-primary-fixed": "#001b3f",
+          "surface-container-high": "#e8e8ea",
+          "on-error-container": "#93000a",
+          "inverse-primary": "#abc7ff",
+          "tertiary": "#9b3f00",
+          "surface-tint": "#005cbb",
+          "inverse-on-surface": "#f0f0f2",
+          "surface-variant": "#e2e2e4",
+          "primary-fixed": "#d7e2ff",
+          "surface": "#f9f9fb",
+          "inverse-surface": "#2f3132",
+          "secondary-fixed": "#e3e2e7",
+          "on-tertiary-fixed": "#341000",
+          "secondary-container": "#e0dfe4",
+          "outline-variant": "#c1c6d6",
+          "surface-container-lowest": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.25rem",
+          "space-xl": "2.5rem",
+          "margin": "1.25rem",
+          "gutter-desktop": "2rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.5rem",
+          "space-md": "1rem",
+          "gutter": "1.25rem",
+          "margin-desktop": "3rem"
+        },
+        "fontFamily": {
+          "headline-sm": ["Inter"],
+          "label-md": ["Inter"],
+          "headline-lg": ["Inter"],
+          "body-sm": ["Inter"],
+          "label-caps": ["Inter"],
+          "display-hero-mobile": ["Inter"],
+          "display-hero": ["Inter"],
+          "headline-lg-mobile": ["Inter"],
+          "body-md": ["Inter"],
+          "body-lg": ["Inter"],
+          "headline-md": ["Inter"]
+        },
+        "fontSize": {
+          "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+          "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+          "display-hero": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "body-md": ["15px", {"lineHeight": "22px", "letterSpacing": "-0.002em", "fontWeight": "400"}],
+          "body-lg": ["17px", {"lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+          "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600"}]
+        }
+      }
+    }
+  };
+  </script>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex flex-col">
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-outline-variant/30 transition-all duration-300">
+<div class="h-16 max-w-7xl mx-auto px-gutter-desktop flex items-center justify-between gap-space-md">
+<a class="flex items-center gap-space-sm group text-inherit no-underline" data-path="explore" href="#">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[18px]">all_inclusive</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-semibold">Webora</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps">Phase 1</span>
+</div>
+</a>
+<nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-semibold relative after:content-[''] after:absolute after:-bottom-[19px] after:left-0 after:right-0 after:h-[2px] after:bg-primary-container">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="explore" href="#">Explore</a>
+<a aria-current="page" class="transition-colors py-1 text-on-surface font-semibold relative after:content-[''] after:absolute after:-bottom-[19px] after:left-0 after:right-0 after:h-[2px] after:bg-primary-container" data-path="categories" href="#">Categories</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="collections" href="#">Collections</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors py-1" data-path="about" href="#">About</a>
+</nav>
+<div class="flex items-center gap-space-sm">
+<button class="apple-press flex items-center gap-space-xs px-3 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface transition-all border border-outline-variant/40" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">search</span>
+<span class="font-body-sm text-body-sm hidden sm:inline-block pr-space-xs text-on-surface-variant">Search</span>
+<kbd class="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant/40 shadow-xs">⌘K</kbd>
+</button>
+<a class="apple-press hidden sm:inline-flex items-center gap-1.5 justify-center px-4 py-1.5 rounded-full bg-on-surface text-surface-container-lowest font-label-md text-label-md tracking-tight hover:bg-black transition-all shadow-xs" data-path="submit-website" href="#">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>Submit a Website</span>
+</a>
+<a class="apple-press flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-surface-container-low hover:bg-surface-container border border-outline-variant/40 transition-colors" data-path="admin-portal" href="#" title="Curator &amp; Admin Portal">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center font-label-caps text-[10px] font-bold tracking-normal">
+            AD
+          </div>
+<span class="hidden lg:inline-block font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider font-semibold">Curator</span>
+</a>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-background flex-grow">
+<div class="flex flex-col w-full">
+<!-- Top Category Banner with Subtle Atmosphere -->
+<div class="relative w-full bg-surface-container-low/70 overflow-hidden pb-space-xl">
+<!-- Atmospheric Ambient Glow Rings -->
+<div class="absolute -top-32 right-12 w-96 h-96 rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none"></div>
+<div class="absolute top-1/2 left-[-100px] w-80 h-80 rounded-full bg-secondary-fixed/40 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-margin sm:px-gutter-desktop pt-space-lg">
+<!-- Breadcrumb Navigation -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-on-surface-variant mb-space-md">
+<a class="font-body-sm text-body-sm hover:text-on-surface transition-colors" href="#">Explore</a>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<a class="font-body-sm text-body-sm hover:text-on-surface transition-colors" href="#">Categories</a>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold">AI &amp; Machine Intelligence</span>
+</nav>
+<!-- Category Hero Header Block -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="max-w-3xl flex flex-col gap-space-sm">
+<div class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container-lowest text-primary font-label-caps text-label-caps shadow-xs w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+<span>INDEX REPOSITORY • VOL. 08</span>
+</div>
+<h1 class="font-display-hero text-display-hero tracking-tight text-on-surface">
+            AI &amp; Machine Intelligence
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+            Foundational LLMs, autonomous coding agents, neural audio synthesis, and local offline inference systems vetted strictly for runtime speed, verifiable benchmarks, and sovereign privacy standards.
+          </p>
+<!-- Metadata Chips Bar -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] text-primary">verified</span>
+              412 Vetted Tools
+            </span>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px] text-secondary">update</span>
+              Updated 20 mins ago
+            </span>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">
+<span class="w-4 h-4 rounded-full bg-on-secondary-fixed text-surface-container-lowest flex items-center justify-center font-label-caps text-[9px] font-bold">ER</span>
+<span>Curated by <strong class="font-medium text-on-surface">Elena Rostova</strong></span>
+</div>
+</div>
+</div>
+<!-- Quick Stats Telemetry Visual -->
+<div class="hidden xl:flex items-center gap-space-md p-space-md bg-surface-container-lowest rounded-lg shadow-sm">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Benchmark Pass Rate</span>
+<span class="font-headline-md text-headline-md text-on-surface">94.8%</span>
+<span class="font-body-sm text-body-sm text-primary flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">arrow_upward</span> +3.2% this quarter
+            </span>
+</div>
+<!-- Sparkline SVG -->
+<div class="w-24 h-12 flex items-center">
+<svg class="w-full h-10 text-primary overflow-visible" fill="none" viewbox="0 0 100 40">
+<path d="M0 32 Q 20 28, 35 22 T 65 14 T 85 8 T 100 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M0 32 Q 20 28, 35 22 T 65 14 T 85 8 T 100 5 L 100 40 L 0 40 Z" fill="currentColor" fill-opacity="0.08"></path>
+<circle class="fill-primary" cx="100" cy="5" r="3.5"></circle>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Subcategory Filtering Tabs & Controls -->
+<div class="w-full bg-surface-container-lowest/90 backdrop-blur-xl sticky top-16 z-30 shadow-xs py-space-sm">
+<div class="max-w-7xl mx-auto px-margin sm:px-gutter-desktop flex flex-col gap-space-sm">
+<!-- Horizontal Scrollable Category Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-on-surface text-surface-container-lowest font-label-md text-label-md whitespace-nowrap shadow-xs" type="button">
+          All AI Tools
+        </button>
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">
+          Conversational &amp; Search
+        </button>
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">
+          Coding &amp; Agents
+        </button>
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">
+          Image &amp; Generative Art
+        </button>
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">
+          Voice &amp; Audio
+        </button>
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">
+          Local &amp; Offline LLMs
+        </button>
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">
+          Document Intelligence
+        </button>
+<button class="subcat-btn apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface font-label-md text-label-md whitespace-nowrap transition-colors" type="button">
+          Prompt Engineering
+        </button>
+</div>
+<!-- Secondary Filter & View Controls -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs text-on-surface-variant">
+<span class="font-label-caps text-label-caps uppercase tracking-wider pl-1 pr-2">License:</span>
+<button class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-md text-label-md font-medium" type="button">All Models</button>
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">Free</button>
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">Freemium</button>
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">Open Weights</button>
+<button class="px-3 py-1 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">Commercial</button>
+</div>
+<div class="flex items-center gap-space-sm ml-auto">
+<!-- Sort Selector Pill -->
+<div class="relative flex items-center bg-surface-container rounded-full px-3 py-1">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mr-1">Sort:</span>
+<select class="bg-transparent text-on-surface font-label-md text-label-md font-medium border-0 p-0 pr-5 focus:ring-0 cursor-pointer appearance-none">
+<option>Editorial Pick</option>
+<option>Most Bookmarked</option>
+<option>Inference Speed</option>
+<option>Recently Added</option>
+</select>
+<span class="material-symbols-outlined text-[14px] absolute right-2 text-on-surface-variant pointer-events-none">expand_more</span>
+</div>
+<!-- View Switcher -->
+<div class="flex items-center bg-surface-container rounded-full p-0.5" id="view-mode-toggle">
+<button class="w-7 h-7 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center shadow-xs transition-all" id="btn-grid-view" title="Card Grid" type="button">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+</button>
+<button class="w-7 h-7 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-all" id="btn-list-view" title="Compact Directory" type="button">
+<span class="material-symbols-outlined text-[16px]">view_agenda</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Body Content Canvas -->
+<div class="max-w-7xl mx-auto px-margin sm:px-gutter-desktop py-space-xl flex flex-col gap-space-xl">
+<!-- FEATURED EDITORIAL SPOTLIGHT: DUAL CARDS -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">stars</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Curator's Vanguard Spotlight</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Issue #42 Selection</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Spotlight Card 1: Perplexity AI -->
+<article class="relative flex flex-col justify-between bg-surface-container-lowest rounded-lg p-space-lg sm:p-space-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+<div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-primary-fixed/20 blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+<div class="flex flex-col gap-space-md relative z-10">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-primary shadow-xs">
+<span class="material-symbols-outlined text-[28px]">search_insights</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Perplexity AI</h2>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-caps text-label-caps">Rank 01</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">perplexity.ai • Multi-engine synthesis</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">Freemium</span>
+</div>
+<!-- Visual Snapshot Mockup Preview -->
+<div class="w-full h-44 rounded bg-surface-container-low overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimal modern workspace featuring an iPad displaying algorithmic generative graphics on an oak desk with wireless peripheral devices and warm morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-R8OCBnpM2VhSch0mdwmxyXZM1VGxvG76U3r1Wp5lkTJ3wYSwm68p8nhrLLDJjfVCia35KBINWkEh4UJVcOVeIh67NfgpBCnFbM0pfkSUVqS4gszB_1yrlEmYFXwQqdZAB3aFmMzZIkmbwOL5bXwR-k-Cv7MpKoHPV-4TBl7kUU5ijj1MzEbjxqcl7q7_axQwbAG8N59Tlikzsmm53KKRAsVY4NcYxHrTBDeht5s"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-surface font-label-caps text-label-caps">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-2 py-1 rounded-full">Pro Search: Deep Research v3</span>
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-2 py-1 rounded-full font-mono">Lat: 180ms</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              “Replaces the conventional blue search links with verifiable live source synthesis, instant academic citation graphs, and multi-turn analytical reasoning.”
+            </p>
+<div class="grid grid-cols-3 gap-space-xs py-space-xs bg-surface-container-low/50 rounded-DEFAULT p-3">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Citation Accuracy</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">98.4%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Active Models</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">6 LLMs</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Offline Support</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-semibold">No</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md relative z-10">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary">workspace_premium</span>
+<span>Webora Editor's Pick 2025</span>
+</div>
+<a class="apple-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-xs hover:bg-primary transition-all" href="#">
+<span>Inspect Profile</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Spotlight Card 2: Cursor Editor -->
+<article class="relative flex flex-col justify-between bg-surface-container-lowest rounded-lg p-space-lg sm:p-space-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
+<div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-secondary-fixed/40 blur-2xl group-hover:scale-125 transition-transform duration-500"></div>
+<div class="flex flex-col gap-space-md relative z-10">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded bg-surface-container-high flex items-center justify-center text-on-surface shadow-xs">
+<span class="material-symbols-outlined text-[28px]">terminal</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Cursor Editor</h2>
+<span class="px-2 py-0.5 rounded-full bg-on-secondary-fixed text-surface-container-lowest font-label-caps text-label-caps">Rank 02</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">cursor.com • Forked VS Code core</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-md text-label-md">Freemium</span>
+</div>
+<!-- Visual Snapshot Mockup Preview -->
+<div class="w-full h-44 rounded bg-surface-container-low overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Refined designer desk in an architectural studio with a digital screen showing clean code editor syntax and creative workflow notes under soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUFw-QSqMDuA9q62m68xa2GgbhnvPATCfz2ASUaC9UP92pp7poNPuX9f1O8KpI4Ths1WRmryn4mQYDv0QsmN2YcYNfvUFAerkXeoDGcieG2uyP-pqLFGvUSRWRlDXm6A1iGjQ4kfElGMao6G_7YbIlZezaiwiBI1urpspWYrHnXxY_xJC-EWrNryzeLHcQh9Lt06uEjLH9lSYQ5zQYVq5t3ekTY3FXkeSWG2wkFts"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/90 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-on-surface font-label-caps text-label-caps">
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-2 py-1 rounded-full">Composer Context: Full Monorepo</span>
+<span class="bg-surface-container-lowest/90 backdrop-blur-md px-2 py-1 rounded-full font-mono">Sync: Sub-50ms</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              “The definitive AI-augmented code editor. Its multi-file Composer engine edits vast application architectures with context awareness unmatched by simple chat plugins.”
+            </p>
+<div class="grid grid-cols-3 gap-space-xs py-space-xs bg-surface-container-low/50 rounded-DEFAULT p-3">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Context Window</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">200k+</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Agentic Edits</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Multi-file</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Privacy Mode</span>
+<span class="font-headline-sm text-headline-sm text-primary font-semibold">SOC-2</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md relative z-10">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary">bolt</span>
+<span>Developer Choice 2025</span>
+</div>
+<a class="apple-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-xs hover:bg-primary transition-all" href="#">
+<span>Inspect Profile</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</section>
+<!-- COMPREHENSIVE VETTED TOOL DIRECTORY (3-COLUMN BENTO GRID) -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-space-xs">
+<div>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-wider font-semibold">Evaluated Directory</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Curated Systems (9 of 412)</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">
+          Tested against the Webora Sovereign Integrity Benchmark for zero telemetry leakage and verifiable response output.
+        </p>
+</div>
+<!-- Bento Grid Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg" id="tools-grid-container">
+<!-- Tool 1: Claude 3.5 Sonnet -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-semibold text-headline-sm">
+                C
+              </div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">Freemium</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Claude 3.5 Sonnet</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Anthropic • Frontier Reasoning</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Industry benchmark leader in nuanced prose, multi-layered code synthesis, and architectural system diagrams with interactive Artifacts execution.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between border-t-0 text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">psychology</span> 200k Context
+            </span>
+<span class="font-mono text-body-sm">v3.5</span>
+</div>
+</div>
+<!-- Tool 2: Ollama (Highlighted as Local/Offline) -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed/20 rounded-bl-full pointer-events-none"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-on-surface text-surface-container-lowest flex items-center justify-center font-semibold text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">memory</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps font-semibold">Free • Open Source</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Ollama</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Local LLM Engine • macOS, Linux, Windows</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Run Llama 3, Mistral, and DeepSeek directly on local silicon with a single terminal command. Zero cloud transmission and hardware-accelerated GGUF quantization.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[14px] text-primary">security</span> 100% Offline
+            </span>
+<span class="font-mono text-body-sm">MIT License</span>
+</div>
+</div>
+<!-- Tool 3: Bolt.new -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary font-semibold text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">electric_bolt</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">Free Tier</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Bolt.new</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">StackBlitz • In-Browser Node.js</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Prompt, build, run, and deploy fullstack web applications right inside the browser leveraging WebContainers with zero container spinup overhead.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cloud_sync</span> Instant Live Preview
+            </span>
+<span class="font-mono text-body-sm">Fullstack</span>
+</div>
+</div>
+<!-- Tool 4: Midjourney v6.1 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-on-surface font-semibold text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">Commercial</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Midjourney</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Generative Synthesis • Art &amp; Design</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Unmatched artistic cohesion, coherent text rendering, and cinematic lighting simulation for concept design, 3D assets, and photographic exploration.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">tune</span> Web &amp; Discord UI
+            </span>
+<span class="font-mono text-body-sm">v6.1</span>
+</div>
+</div>
+<!-- Tool 5: Whisper.cpp -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary font-semibold text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps font-semibold">Free MIT</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Whisper.cpp</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Georgi Gerganov • C/C++ Port</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              High-performance inference of OpenAI's Whisper speech recognition model with zero dependencies. Runs natively on Apple Silicon using Metal shaders.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">speed</span> 3x Realtime
+            </span>
+<span class="font-mono text-body-sm">Metal / CUDA</span>
+</div>
+</div>
+<!-- Tool 6: v0 by Vercel -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-on-surface text-surface-container-lowest flex items-center justify-center font-semibold text-headline-sm">
+                ▲
+              </div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">Freemium</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">v0 by Vercel</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Vercel • Generative UI</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Generates production-grade React components using Tailwind CSS and Radix UI primitives from natural language prompts, instantly exportable via CLI.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code_blocks</span> React / Tailwind
+            </span>
+<span class="font-mono text-body-sm">Shadcn</span>
+</div>
+</div>
+<!-- Tool 7: Phind -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary font-semibold text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">manage_search</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">Freemium</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Phind</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Phind Inc. • Developer Search</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Intelligent answer engine optimized specifically for software engineers. Summarizes complex documentation and provides step-by-step code solutions.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">terminal</span> Code Interpreter
+            </span>
+<span class="font-mono text-body-sm">Phind-70B</span>
+</div>
+</div>
+<!-- Tool 8: ElevenLabs -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-on-surface font-semibold text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">graphic_eq</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">Freemium</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">ElevenLabs</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Neural Audio • Voice Generation</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Hyper-realistic voice synthesis across 29 languages with human-level cadence, dynamic emotional pacing, and zero-shot voice cloning capabilities.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">surround_sound</span> 29 Languages
+            </span>
+<span class="font-mono text-body-sm">Turbo v2.5</span>
+</div>
+</div>
+<!-- Tool 9: LM Studio -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start justify-between">
+<div class="w-10 h-10 rounded bg-surface-container-high flex items-center justify-center text-primary font-semibold text-headline-sm">
+<span class="material-symbols-outlined text-[20px]">desktop_windows</span>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container font-label-caps text-label-caps text-on-surface">Free</span>
+</div>
+<div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">LM Studio</h3>
+<span class="material-symbols-outlined text-[16px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">arrow_outward</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Element Labs • Desktop UI</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+              Discover, download, and experiment with local LLMs via an elegant native desktop app with an embedded local OpenAI-compatible HTTP server endpoint.
+            </p>
+</div>
+<div class="pt-space-md flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span class="inline-flex items-center gap-1 text-primary">
+<span class="material-symbols-outlined text-[14px]">dns</span> Local API Server
+            </span>
+<span class="font-mono text-body-sm">GUI Client</span>
+</div>
+</div>
+</div>
+<!-- Pagination & Load More Command -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-lg">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Showing <strong class="text-on-surface">1–9</strong> of <strong class="text-on-surface">412</strong> evaluated tools
+        </span>
+<div class="flex items-center gap-space-xs">
+<button class="apple-press px-4 py-2 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors disabled:opacity-50" disabled="" type="button">
+            Previous
+          </button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-full bg-on-surface text-surface-container-lowest font-label-md text-label-md" type="button">1</button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface font-label-md text-label-md" type="button">2</button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface font-label-md text-label-md" type="button">3</button>
+<span class="px-1 text-on-surface-variant">...</span>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container text-on-surface font-label-md text-label-md" type="button">46</button>
+</div>
+<button class="apple-press px-4 py-2 rounded-full bg-surface-container text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">
+            Next
+          </button>
+</div>
+</div>
+</section>
+<!-- DEEP-DIVE CATEGORY MONOGRAPH & EVALUATION CRITERIA -->
+<section class="bg-surface-container-lowest rounded-lg p-space-lg sm:p-space-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary font-label-caps text-label-caps uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Webora Editorial Charter</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Evaluation Criteria for AI &amp; Machine Intelligence</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Unlike automated scrapers, every system listed on Webora undergoes direct empirical testing by human curators prior to inclusion. Our scoring methodology rests on three immutable pillars.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg pt-space-xs">
+<div class="flex flex-col gap-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">1. Hallucination Thresholds</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Tools claiming factual search or scientific analysis must meet an 85%+ verified provenance score across 250 test prompts containing edge-case citations and recent domain events.
+          </p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">2. Sovereign Data Retention</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            We explicitly flag whether user prompts and uploaded documents are funneled into model fine-tuning. Priority ranking is given to local runtime execution or documented zero-retention APIs.
+          </p>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[20px]">timer</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">3. Latency &amp; Honest Pricing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            We reject tools masquerading standard API wrappers behind aggressive lock-in subscriptions. Evaluation accounts for time-to-first-token (TTFT) and token pricing clarity.
+          </p>
+</div>
+</div>
+<!-- Expandable FAQ Accordion Block -->
+<div class="flex flex-col gap-space-sm pt-space-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Frequently Inquired</span>
+<div class="flex flex-col gap-space-xs">
+<details class="group bg-surface-container-low rounded-DEFAULT p-space-md transition-all cursor-pointer">
+<summary class="flex items-center justify-between font-headline-sm text-headline-sm text-on-surface list-none">
+<span>How are local offline models ranked against commercial cloud models?</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant pt-space-sm leading-relaxed">
+              We segregate benchmark categories between parameters-to-watt efficiency for local engines (such as Ollama or Whisper.cpp running on quantized weights) and raw frontier reasoning capability for large server clusters. Both are evaluated independently so sovereign tools receive fair recognition.
+            </p>
+</details>
+<details class="group bg-surface-container-low rounded-DEFAULT p-space-md transition-all cursor-pointer">
+<summary class="flex items-center justify-between font-headline-sm text-headline-sm text-on-surface list-none">
+<span>Can tool creators pay to rank higher in this category?</span>
+<span class="material-symbols-outlined text-outline group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="font-body-md text-body-md text-on-surface-variant pt-space-sm leading-relaxed">
+              Never. Webora is fully independent. The “Curator's Vanguard Spotlight” is awarded strictly based on consensus benchmark metrics, sovereign privacy compliance, and human editorial testing.
+            </p>
+</details>
+</div>
+</div>
+</section>
+<!-- Category Contribution CTA Footer Banner -->
+<div class="w-full bg-surface-container-high rounded-lg p-space-lg sm:p-space-xl flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-primary uppercase font-semibold">Community Submissions</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Building a novel AI architecture or tool?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+          Submit your application or model repository for consideration in the Webora AI Index. Human review completed within 72 hours.
+        </p>
+</div>
+<a class="apple-press inline-flex items-center gap-space-xs px-6 py-3 rounded-full bg-on-surface text-surface-container-lowest font-label-md text-label-md font-medium shadow-md hover:bg-black transition-all whitespace-nowrap" href="#">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Submit Tool to Index</span>
+</a>
+</div>
+</div>
+<!-- Interactive View Switcher & Filter Logic Script -->
+<script>
+    (function() {
+      const gridBtn = document.getElementById('btn-grid-view');
+      const listBtn = document.getElementById('btn-list-view');
+      const container = document.getElementById('tools-grid-container');
+
+      if (gridBtn && listBtn && container) {
+        gridBtn.addEventListener('click', function() {
+          gridBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
+          gridBtn.classList.remove('text-on-surface-variant');
+          listBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
+          listBtn.classList.add('text-on-surface-variant');
+
+          container.classList.remove('grid-cols-1');
+          container.classList.add('md:grid-cols-2', 'lg:grid-cols-3');
+        });
+
+        listBtn.addEventListener('click', function() {
+          listBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
+          listBtn.classList.remove('text-on-surface-variant');
+          gridBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-xs');
+          gridBtn.classList.add('text-on-surface-variant');
+
+          container.classList.remove('md:grid-cols-2', 'lg:grid-cols-3');
+          container.classList.add('grid-cols-1');
+        });
+      }
+
+      // Horizontal Subcategory Active Toggle Interaction
+      const subcatButtons = document.querySelectorAll('.subcat-btn');
+      subcatButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          subcatButtons.forEach(b => {
+            b.classList.remove('bg-on-surface', 'text-surface-container-lowest', 'shadow-xs');
+            b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          });
+          this.classList.add('bg-on-surface', 'text-surface-container-lowest', 'shadow-xs');
+          this.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        });
+      });
+    })();
+  </script>
+</div>
+</main>
+<footer class="w-full bg-surface-container-low pt-space-xl pb-space-lg border-t border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-gutter-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-xl pb-space-xl">
+<div class="flex flex-col gap-space-sm lg:col-span-1">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">all_inclusive</span>
+</div>
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-semibold">Webora</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">The curated global index of exceptional digital craftsmanship, tools, and sovereign web frontiers.</p>
+<div class="pt-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider font-semibold">Phase 1 Discovery</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Human-evaluated utilities, software design systems, and indie web artifacts.</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Discover</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="explore" href="#">Explore</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="categories" href="#">Categories</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="search" href="#">Search Index</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="trending" href="#">Trending</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Curations</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="collections" href="#">Editor's Picks</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="sovereign-stack" href="#">Sovereign Stack</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="collections" href="#">Collections</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Platform</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="about" href="#">About Webora</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="submit-website" href="#">Submit a Website</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="curation-standards" href="#">Curation Standards</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="admin-portal" href="#">Admin Portal</a>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface uppercase tracking-wider mb-space-xs font-semibold">Legal &amp; Trust</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="privacy" href="#">Privacy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="terms-of-service" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors py-0.5" data-path="zero-tracking-policy" href="#">Zero Tracking Policy</a>
+</div>
+</div>
+<div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-space-sm border-t border-outline-variant/30">
+<p class="font-body-sm text-body-sm text-on-surface-variant">Copyright © 2025 Webora Inc. All rights reserved.</p>
+<div class="flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-caps text-label-caps border border-outline-variant/40 shadow-xs">
+<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+<span class="font-medium">All Systems Operational</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
