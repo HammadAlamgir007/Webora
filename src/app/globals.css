@@ -270,13 +270,21 @@
   box-shadow: inset 0 0 0 1px rgba(20, 20, 22, 0.06);
 }
 
-/* Subtle dot grid used behind editorial visuals. No colour wash. */
-.dot-grid {
-  background-image: radial-gradient(
-    rgba(20, 20, 22, 0.11) 1px,
-    transparent 1px
-  );
-  background-size: 18px 18px;
+/* Fades a background image into the white page below it. */
+.backdrop-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
+  mask-image: linear-gradient(to bottom, #000 50%, transparent);
+}
+
+/* ------------------------------------------------------------------ */
+/* Landing hero                                                        */
+/* ------------------------------------------------------------------ */
+/* The one large size in the hero; everything else there is 16px. */
+.text-hero-wonder {
+  font-size: clamp(2rem, 4vw + 1.25rem, 5.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
 }
 
 .line-grid {
@@ -430,4 +438,5 @@
     opacity: 1;
     transform: none;
   }
+
 }

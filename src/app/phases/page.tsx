@@ -35,7 +35,6 @@ export default function PhasesPage() {
     <div className="w-full">
       {/* Hero */}
       <section className="relative w-full pt-12 pb-10 px-5 md:px-8 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[320px] bg-gradient-to-b from-[#d7e2ff]/40 via-transparent to-transparent blur-3xl pointer-events-none -z-10" />
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <nav className="flex items-center gap-2 text-label-caps uppercase tracking-wider text-neutral-500">

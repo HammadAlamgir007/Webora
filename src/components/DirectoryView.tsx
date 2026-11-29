@@ -8,7 +8,6 @@ import {
   List,
   Search,
   SlidersHorizontal,
-  Sparkles,
 } from "lucide-react";
 import {
   CATEGORIES,
@@ -86,29 +85,15 @@ export function DirectoryView() {
     <div className="w-full">
       {/* Hero */}
       <section className="relative w-full pt-10 pb-6 px-5 md:px-8 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[300px] bg-gradient-to-b from-[#d7e2ff]/35 via-transparent to-transparent blur-3xl pointer-events-none -z-10" />
         <div className="max-w-7xl mx-auto">
-          <nav className="flex items-center gap-2 text-label-caps uppercase tracking-wider text-neutral-500 mb-4">
-            <Link href="/" className="hover:text-[#1D1D1F]">
-              Index
-            </Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-[#1D1D1F]">Directory</span>
-          </nav>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <h1 className="text-display-hero text-[#1D1D1F] tracking-tight mb-3">
                 The complete A–Z index.
               </h1>
               <p className="text-body-lg text-[#414753] leading-relaxed">
-                Every verified entry in the registry, in one alphabetical
-                surface. Filter by category, jump to a letter, or sort by
-                curator score.
+                Filter by category, jump to a letter, or sort by score.
               </p>
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-black/[0.06] text-[11px] text-[#414753] shadow-sm self-start">
-              <Sparkles className="w-3.5 h-3.5 text-[#0071E3]" />
-              {WEBSITES.length} entries · {CATEGORIES.length} categories
             </div>
           </div>
         </div>

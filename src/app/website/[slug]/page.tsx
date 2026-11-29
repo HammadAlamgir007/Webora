@@ -1,18 +1,13 @@
 import React from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowUpRight,
-  Bookmark,
-  Share2,
   CheckCircle2,
   MinusCircle,
   ShieldCheck,
-  Lock,
   ExternalLink,
-  ChevronRight,
 } from "lucide-react";
 import { WEBSITES, getWebsiteBySlug } from "@/data/webora-data";
 
@@ -103,43 +98,19 @@ export default async function WebsiteDetailPage({
   };
 
   return (
-    <div className="w-full bg-white">
+    <div className="w-full">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      {/* Breadcrumb + index id */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-4">
-        <nav className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-label-md text-neutral-500">
-            <Link href="/" className="hover:text-[#1D1D1F] transition-colors">
-              Explore
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-            <Link
-              href="/categories"
-              className="hover:text-[#1D1D1F] transition-colors"
-            >
-              Categories
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-            <Link
-              href={`/categories/${site.categorySlug}`}
-              className="hover:text-[#1D1D1F] transition-colors"
-            >
-              {site.categoryName}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-neutral-400" />
-            <span className="text-[#1D1D1F] font-medium">{site.name}</span>
-          </div>
-          <div className="inline-flex items-center gap-2 text-[11px] text-neutral-500">
-            <span className="uppercase tracking-wider">Indexed ID</span>
-            <code className="font-mono px-2 py-0.5 rounded-full bg-white border border-black/[0.06] text-[#1D1D1F]">
-              {site.indexedId}
-            </code>
-          </div>
-        </nav>
-      </section>
+      <nav className="max-w-7xl mx-auto px-5 md:px-8 pt-8 pb-4">
+        <Link
+          href={`/categories/${site.categorySlug}`}
+          className="text-label-md text-neutral-500 hover:text-[#1D1D1F]"
+        >
+          ‹ {site.categoryName}
+        </Link>
+      </nav>
 
       {/* Hero identity card */}
       <section className="max-w-7xl mx-auto px-5 md:px-8 pb-8">
@@ -163,11 +134,6 @@ export default async function WebsiteDetailPage({
                       Verified
                     </span>
                   )}
-                  {site.version && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] font-medium text-neutral-500">
-                      {site.version}
-                    </span>
-                  )}
                 </div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-body-sm text-neutral-500 mb-3">
                   <a
@@ -178,21 +144,6 @@ export default async function WebsiteDetailPage({
                   >
                     {site.domain} <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
-                  {site.location && (
-                    <>
-                      <span className="text-neutral-300">•</span>
-                      <span>{site.location}</span>
-                    </>
-                  )}
-                  {site.uptime && (
-                    <>
-                      <span className="text-neutral-300">•</span>
-                      <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        {site.uptime}
-                      </span>
-                    </>
-                  )}
                 </div>
                 <p className="text-body-lg text-[#414753] leading-relaxed max-w-3xl">
                   {site.tagline}
@@ -209,23 +160,10 @@ export default async function WebsiteDetailPage({
               >
                 Visit Official Website <ExternalLink className="w-4 h-4" />
               </a>
-              <button
-                type="button"
-                className="apple-press inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8EA] text-[#1D1D1F] text-label-md font-medium"
-              >
-                <Bookmark className="w-4 h-4" /> Save
-              </button>
-              <button
-                type="button"
-                aria-label="Share"
-                className="apple-press p-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8EA] text-[#1D1D1F]"
-              >
-                <Share2 className="w-4 h-4" />
-              </button>
             </div>
           </div>
 
-          <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-3 mt-6 pt-5 border-t border-black/[0.06]">
+          <div className="relative z-10 grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-black/[0.06]">
             <div className="p-3 rounded-xl bg-[#F9F9FB]">
               <p className="text-label-caps uppercase text-neutral-400 mb-0.5">
                 Curator Score
@@ -236,22 +174,6 @@ export default async function WebsiteDetailPage({
                   {" "}
                   / 10
                 </span>
-              </p>
-            </div>
-            <div className="p-3 rounded-xl bg-[#F9F9FB]">
-              <p className="text-label-caps uppercase text-neutral-400 mb-0.5">
-                Category
-              </p>
-              <p className="text-body-md font-semibold text-[#1D1D1F]">
-                {site.categoryName}
-              </p>
-            </div>
-            <div className="p-3 rounded-xl bg-[#F9F9FB]">
-              <p className="text-label-caps uppercase text-neutral-400 mb-0.5">
-                Pricing Model
-              </p>
-              <p className="text-body-md font-semibold text-[#1D1D1F]">
-                {site.pricingBadge}
               </p>
             </div>
             <div className="p-3 rounded-xl bg-[#F9F9FB]">
@@ -273,50 +195,6 @@ export default async function WebsiteDetailPage({
       <section className="max-w-7xl mx-auto px-5 md:px-8 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-8 flex flex-col gap-6">
-            {/* Preview */}
-            <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2 text-label-caps uppercase tracking-wider text-[#1D1D1F] font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-[#0071E3]" />
-                  Interface Preview &amp; Workspace
-                </div>
-                <span className="text-[11px] text-neutral-400">
-                  Curator capture
-                </span>
-              </div>
-              <div className="relative h-72 md:h-[420px] rounded-2xl overflow-hidden border border-black/[0.06] bg-[#F5F5F7]">
-                <Image
-                  src={site.previewImage}
-                  alt={`${site.name} interface preview`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 800px"
-                  className="object-cover"
-                />
-                {site.previewCaption && (
-                  <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/60 via-black/10 to-transparent">
-                    <p className="text-body-sm text-white/95">
-                      {site.previewCaption}
-                    </p>
-                  </div>
-                )}
-              </div>
-              <div className="grid grid-cols-3 gap-2 mt-3">
-                {site.specs.slice(0, 3).map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="p-3 rounded-xl bg-[#F9F9FB] text-center"
-                  >
-                    <p className="text-[11px] text-neutral-400 uppercase tracking-wider">
-                      {spec.label}
-                    </p>
-                    <p className="text-body-sm font-semibold text-[#1D1D1F] mt-0.5">
-                      {spec.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
             {/* Why it matters */}
             <div className="bg-white rounded-[24px] p-6 md:p-8 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
               <div className="flex items-center gap-2 mb-4">
@@ -566,91 +444,8 @@ export default async function WebsiteDetailPage({
                   </div>
                 ))}
               </div>
-              <a
-                href={site.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="apple-press mt-4 w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8EA] text-[#1D1D1F] text-label-md font-medium"
-              >
-                View Pricing / Access <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
             </div>
 
-            <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-              <div className="flex items-center gap-2 mb-4">
-                <ShieldCheck className="w-5 h-5 text-[#0071E3]" />
-                <h3 className="text-headline-md text-[#1D1D1F]">
-                  Curator Trust Audit
-                </h3>
-              </div>
-              <div className="space-y-2 text-body-sm">
-                <div className="flex justify-between gap-3 p-2.5 rounded-xl bg-[#F9F9FB]">
-                  <span className="text-neutral-500">Evaluated By</span>
-                  <span className="text-[#1D1D1F] font-medium text-right">
-                    {site.evaluatedBy}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-3 p-2.5 rounded-xl bg-[#F9F9FB]">
-                  <span className="text-neutral-500">Security &amp; SSL</span>
-                  <span className="text-emerald-700 font-medium inline-flex items-center gap-1">
-                    <Lock className="w-3.5 h-3.5" /> TLS Validated
-                  </span>
-                </div>
-                <div className="flex justify-between gap-3 p-2.5 rounded-xl bg-[#F9F9FB]">
-                  <span className="text-neutral-500">Affiliate Cloaking</span>
-                  <span className="text-[#1D1D1F] font-medium">
-                    None (Clean Direct URL)
-                  </span>
-                </div>
-                <div className="flex justify-between gap-3 p-2.5 rounded-xl bg-[#F9F9FB]">
-                  <span className="text-neutral-500">Last Checked</span>
-                  <span className="font-mono text-[12px] text-[#1D1D1F]">
-                    {site.lastChecked}
-                  </span>
-                </div>
-              </div>
-              <div className="mt-4 p-3 rounded-xl bg-[#F5F5F7] text-center">
-                <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold">
-                  Webora Independence Guarantee
-                </p>
-                <p className="text-[12px] text-neutral-500 mt-1">
-                  Webora accepts zero sponsorship fees for editorial placement
-                  or score ratings.
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-              <p className="text-label-caps uppercase tracking-wider text-neutral-400 font-semibold mb-3">
-                Index Metadata
-              </p>
-              <div className="space-y-2 text-body-sm">
-                <div className="flex justify-between gap-3 py-1.5 border-b border-black/[0.04]">
-                  <span className="text-neutral-500">First Indexed</span>
-                  <span className="text-[#1D1D1F] font-medium">
-                    {site.indexMetadata.firstIndexed}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-3 py-1.5 border-b border-black/[0.04]">
-                  <span className="text-neutral-500">Primary Tech</span>
-                  <span className="text-[#1D1D1F] font-medium text-right">
-                    {site.indexMetadata.primaryTech}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-3 py-1.5 border-b border-black/[0.04]">
-                  <span className="text-neutral-500">Hosting Infra</span>
-                  <span className="text-[#1D1D1F] font-medium text-right">
-                    {site.indexMetadata.hostingInfra}
-                  </span>
-                </div>
-                <div className="flex justify-between gap-3 py-1.5">
-                  <span className="text-neutral-500">Category Path</span>
-                  <span className="font-mono text-[11px] text-[#1D1D1F]">
-                    {site.indexMetadata.categoryPath}
-                  </span>
-                </div>
-              </div>
-            </div>
           </aside>
         </div>
       </section>

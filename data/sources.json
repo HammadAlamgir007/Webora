@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Wikidata",
+    "file": "data/raw/wikidata/websites.json",
+    "url": "https://query.wikidata.org/sparql",
+    "license": "CC0-1.0",
+    "creditRequired": false,
+    "bytes": 499593,
+    "sha256": "1835b715f507e0e6b9ff1c0da72ce68645a8591301c048602d9458f197bca519",
+    "fetched": "2026-11-29T19:01:35.623Z"
+  },
+  {
+    "name": "Majestic Million",
+    "file": "data/raw/majestic/majestic_million.csv",
+    "url": "https://downloads.majestic.com/majestic_million.csv",
+    "license": "CC-BY-3.0",
+    "creditRequired": true,
+    "bytes": 80253706,
+    "sha256": "7dd3756bf6ce986ecdd9ea923913d28e07d06b220a04b558bab1819d9ef03632",
+    "fetched": "2026-11-29T18:51:28.245Z"
+  },
+  {
+    "name": "Curlie",
+    "file": "data/raw/curlie/curlie-rdf-all.tar.gz",
+    "url": "https://curlie.org/directory-dl",
+    "license": "CC-BY-3.0",
+    "creditRequired": true,
+    "bytes": 177289960,
+    "sha256": "696098a50485445886e763c70f330a32e9214036316b0d66e67dbd54a71b0e04",
+    "fetched": "2026-11-29T18:52:58.242Z"
+  }
+]

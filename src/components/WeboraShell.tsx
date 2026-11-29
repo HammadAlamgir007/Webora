@@ -5,45 +5,45 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
-  Command,
-  FolderOpen,
-  Layers,
   Menu,
   Plus,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { WeboraLogo } from "./WeboraLogo";
 import { PageTransition } from "./PageTransition";
 import { ToolLogo } from "./ToolLogo";
-import { CATEGORIES, CURATED_STACKS, searchWebsites } from "@/data/webora-data";
+import { Backdrop } from "./Backdrop";
+import { backdropForPath } from "@/data/backdrops";
+import { getActivity } from "@/data/activities";
+import { parseIntent } from "@/lib/intent";
+import { searchWebsites } from "@/data/webora-data";
 
 const NAV_LINKS = [
-  { href: "/", label: "Explore", match: (p: string) => p === "/" },
   {
-    href: "/categories",
-    label: "Categories",
-    match: (p: string) => p.startsWith("/categories"),
+    href: "/do",
+    label: "Activities",
+    match: (p: string) => p === "/do" || p.startsWith("/do/"),
+  },
+  {
+    href: "/countries",
+    label: "Countries",
+    match: (p: string) => p.startsWith("/countries"),
   },
   {
     href: "/collections",
     label: "Collections",
     match: (p: string) => p.startsWith("/collections"),
   },
-  {
-    href: "/compare",
-    label: "Compare",
-    match: (p: string) => p.startsWith("/compare"),
-  },
-  { href: "/about", label: "About", match: (p: string) => p.startsWith("/about") },
 ];
 
-const MOBILE_EXTRA = [
+/** Pages reached from the footer only, so nothing in the header repeats here. */
+const FOOTER_LINKS = [
+  { href: "/categories", label: "Categories" },
   { href: "/directory", label: "A–Z Directory" },
-  { href: "/utilities", label: "Quick Utilities" },
-  { href: "/phases", label: "Phase Roadmap" },
-  { href: "/submit", label: "Submit a Website" },
+  { href: "/compare", label: "Compare" },
+  { href: "/utilities", label: "Quick utilities" },
+  { href: "/about", label: "About" },
 ];
 
 export function WeboraShell({ children }: { children: React.ReactNode }) {
@@ -85,15 +85,6 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
   const results = useMemo(() => {
     if (!query.trim()) return searchWebsites("").slice(0, 6);
     return searchWebsites(query).slice(0, 7);
-  }, [query]);
-
-  const matchingCategories = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return CATEGORIES.slice(0, 3);
-    return CATEGORIES.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) || c.shortDesc.toLowerCase().includes(q)
-    ).slice(0, 3);
   }, [query]);
 
   const handleSubmitSearch = (e: React.FormEvent) => {
@@ -147,20 +138,6 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setCommandOpen(true)}
-              className="apple-press group flex items-center gap-2 h-9 pl-3 pr-2.5 rounded-full bg-white/70 hover:bg-white border border-black/[0.07] text-[#141416] shadow-[0_1px_2px_rgba(0,0,0,0.03)] cursor-pointer"
-              aria-label="Search Webora"
-            >
-              <Search className="w-4 h-4 text-[#71717a] group-hover:text-[#0071E3] transition-colors" strokeWidth={1.9} />
-              <span className="hidden sm:inline text-[12px] font-medium text-[#55555e]">
-                Search
-              </span>
-              <span className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-black/[0.045] text-[10px] font-mono text-[#71717a]">
-                <Command className="w-2.5 h-2.5" />K
-              </span>
-            </button>
 
             <Link
               href="/submit"
@@ -184,189 +161,60 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden fixed inset-x-0 top-20 bottom-0 z-50 glass-strong border-t border-black/[0.06] overflow-y-auto animate-apple-fade-up">
-            <div className="px-5 py-6 flex flex-col gap-6">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setCommandOpen(true);
-                }}
-                className="flex items-center gap-3 w-full px-4 py-3 rounded-2xl bg-white border border-black/[0.07] text-left"
-              >
-                <Search className="w-4 h-4 text-[#0071E3]" />
-                <span className="text-[14px] text-[#71717a]">Search the index</span>
-                <span className="ml-auto font-mono text-[10px] text-[#a1a1aa]">⌘K</span>
-              </button>
-
-              <div>
-                <p className="text-label-caps text-[#a1a1aa] mb-2 px-1">Browse</p>
-                <div className="grid grid-cols-2 gap-2">
-                  {NAV_LINKS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`px-4 py-3 rounded-2xl text-[14px] font-medium ${
-                        item.match(pathname)
-                          ? "bg-[#141416] text-white"
-                          : "bg-white border border-black/[0.06] text-[#141416]"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                  {MOBILE_EXTRA.slice(0, 2).map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className="px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416]"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <p className="text-label-caps text-[#a1a1aa] mb-2 px-1">Top categories</p>
-                <div className="flex flex-col divide-y divide-black/[0.05] rounded-2xl bg-white border border-black/[0.06] overflow-hidden">
-                  {CATEGORIES.slice(0, 5).map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={`/categories/${cat.slug}`}
-                      className="flex items-center justify-between px-4 py-3 text-[14px] text-[#141416]"
-                    >
-                      <span>{cat.name}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#a1a1aa]" />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                {MOBILE_EXTRA.slice(2).map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416]"
-                  >
-                    {item.label}
-                    <ArrowUpRight className="w-4 h-4 text-[#a1a1aa]" />
-                  </Link>
-                ))}
-              </div>
-
+          <nav
+            aria-label="Mobile"
+            className="md:hidden fixed inset-x-0 top-20 bottom-0 z-50 glass-strong overflow-y-auto px-5 py-6 flex flex-col gap-2 animate-apple-fade-up"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setCommandOpen(true);
+              }}
+              className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-black/[0.07] text-left text-[14px] text-[#71717a]"
+            >
+              <Search className="w-4 h-4 text-[#0071E3]" /> Search
+            </button>
+            {NAV_LINKS.map((item) => (
               <Link
-                href="/submit"
-                className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-[#141416] text-white text-[14px] font-semibold"
+                key={item.href}
+                href={item.href}
+                className="px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416]"
               >
-                <Plus className="w-4 h-4" /> Submit a website
+                {item.label}
               </Link>
-            </div>
-          </div>
+            ))}
+            <Link
+              href="/submit"
+              className="flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#141416] text-white text-[14px] font-semibold"
+            >
+              <Plus className="w-4 h-4" /> Submit a website
+            </Link>
+          </nav>
         )}
       </header>
 
-      <main id="main-content" className="w-full pt-20 flex-1 bg-white">
+      <main id="main-content" className="relative isolate w-full pt-20 flex-1 bg-white">
+        <Backdrop
+          name={backdropForPath(pathname)}
+          className="inset-x-0 top-0 h-[640px] bg-top backdrop-fade"
+        />
         <PageTransition>{children}</PageTransition>
       </main>
 
-      <footer className="w-full bg-white border-t border-black/[0.07] pt-14 pb-8 px-5 md:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-12 gap-8 pb-12 border-b border-black/[0.06]">
-            <div className="col-span-2 md:col-span-4 pr-0 md:pr-10">
-              <Link href="/" className="inline-flex items-center group mb-4" aria-label="Webora home">
-                <WeboraLogo size="md" />
+      <footer className="w-full bg-white border-t border-black/[0.07] py-10 px-5 md:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <Link href="/" className="inline-flex items-center group" aria-label="Webora home">
+            <WeboraLogo size="md" />
+          </Link>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#55555e]">
+            {FOOTER_LINKS.map((item) => (
+              <Link key={item.href} href={item.href} className="hover:text-[#141416]">
+                {item.label}
               </Link>
-              <p className="text-body-sm text-[#55555e] max-w-xs leading-relaxed mb-5">
-                A quiet, hand-checked index of the useful internet. No paid
-                placement. No noise.
-              </p>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f6f6f7] border border-black/[0.04] text-[11px] font-medium text-[#55555e]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                All systems operational
-              </div>
-            </div>
-
-            <div className="md:col-span-2">
-              <h3 className="text-label-caps text-[#a1a1aa] mb-3">Discover</h3>
-              <ul className="space-y-2.5 text-[13px] text-[#55555e]">
-                {[
-                  { href: "/", label: "Explore" },
-                  { href: "/categories", label: "Categories" },
-                  { href: "/directory", label: "A–Z Directory" },
-                  { href: "/search", label: "Search" },
-                ].map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className="hover:text-[#141416] transition-colors">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="md:col-span-2">
-              <h3 className="text-label-caps text-[#a1a1aa] mb-3">Workbench</h3>
-              <ul className="space-y-2.5 text-[13px] text-[#55555e]">
-                {[
-                  { href: "/collections", label: "Curated stacks" },
-                  { href: "/compare", label: "Compare tools" },
-                  { href: "/utilities", label: "Quick utilities" },
-                  { href: "/phases", label: "Phase roadmap" },
-                ].map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className="hover:text-[#141416] transition-colors">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="md:col-span-2">
-              <h3 className="text-label-caps text-[#a1a1aa] mb-3">About</h3>
-              <ul className="space-y-2.5 text-[13px] text-[#55555e]">
-                {[
-                  { href: "/about", label: "Our standards" },
-                  { href: "/submit", label: "Submit a site" },
-                  { href: "/about", label: "Editorial team" },
-                  { href: "/about", label: "Privacy" },
-                ].map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className="hover:text-[#141416] transition-colors">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="md:col-span-2">
-              <h3 className="text-label-caps text-[#a1a1aa] mb-3">Follow</h3>
-              <ul className="space-y-2.5 text-[13px] text-[#55555e]">
-                {[
-                  { href: "/about", label: "Editorial notes" },
-                  { href: "/phases", label: "What&rsquo;s next" },
-                  { href: "/collections", label: "Weekly stack" },
-                ].map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className="hover:text-[#141416] transition-colors">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#a1a1aa]">
-            <p>© 2026 Webora. Curated with care.</p>
-            <p className="inline-flex items-center gap-1.5">
-              <Sparkles className="w-3 h-3 text-[#0071E3]" />
-              Independent, reader-supported, and ad-free.
-            </p>
-          </div>
+            ))}
+          </nav>
+          <p className="text-[12px] text-[#71717a]">© 2026 Webora</p>
         </div>
       </footer>
 
@@ -406,6 +254,20 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
             </form>
 
             <div className="max-h-[62vh] overflow-y-auto p-2.5">
+              {parseIntent(query).activities.length > 0 && (
+                <div className="flex flex-wrap gap-2 px-3 py-2">
+                  {parseIntent(query).activities.map((slug) => (
+                    <Link
+                      key={slug}
+                      href={`/do/${slug}`}
+                      onClick={() => setCommandOpen(false)}
+                      className="px-3 py-1.5 rounded-full bg-[#eef4ff] text-[12px] font-semibold text-[#0059b5] hover:underline"
+                    >
+                      {getActivity(slug)?.title} websites →
+                    </Link>
+                  ))}
+                </div>
+              )}
               <div>
                 <p className="px-3 py-1.5 text-label-caps text-[#a1a1aa]">
                   {query.trim() ? "Matching websites" : "Suggested launches"}
@@ -447,56 +309,8 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 mt-2 border-t border-black/[0.06]">
-                <div>
-                  <p className="px-3 py-1.5 text-label-caps text-[#a1a1aa] flex items-center gap-1.5">
-                    <FolderOpen className="w-3 h-3" /> Categories
-                  </p>
-                  {matchingCategories.map((cat) => (
-                    <Link
-                      key={cat.slug}
-                      href={`/categories/${cat.slug}`}
-                      onClick={() => setCommandOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-black/[0.04] text-[12px] text-[#141416]"
-                    >
-                      <span>{cat.name}</span>
-                      <span className="text-[10px] text-[#a1a1aa]">
-                        {cat.toolCount} tools
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-                <div>
-                  <p className="px-3 py-1.5 text-label-caps text-[#a1a1aa] flex items-center gap-1.5">
-                    <Layers className="w-3 h-3" /> Stacks
-                  </p>
-                  {CURATED_STACKS.slice(0, 3).map((stack) => (
-                    <Link
-                      key={stack.slug}
-                      href="/collections"
-                      onClick={() => setCommandOpen(false)}
-                      className="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-black/[0.04] text-[12px] text-[#141416]"
-                    >
-                      <span className="truncate pr-2">{stack.title}</span>
-                      <span className="text-[10px] text-[#a1a1aa] flex-shrink-0">
-                        {stack.badge}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
             </div>
 
-            <div className="px-5 py-3 bg-white/60 border-t border-black/[0.06] flex items-center justify-between text-[11px] text-[#71717a]">
-              <span>Press Enter for the full search page</span>
-              <button
-                type="button"
-                onClick={handleSubmitSearch}
-                className="text-[#0071E3] font-medium hover:underline"
-              >
-                Open search →
-              </button>
-            </div>
           </div>
         </div>
       )}

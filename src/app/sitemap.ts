@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES, WEBSITES } from "@/data/webora-data";
+import { ACTIVITIES, COUNTRIES } from "@/data/activities";
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://webora.app";
@@ -34,5 +35,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...websiteRoutes];
+  const discoveryRoutes: MetadataRoute.Sitemap = [
+    "/do",
+    "/countries",
+    ...ACTIVITIES.map((activity) => `/do/${activity.slug}`),
+    ...COUNTRIES.map((country) => `/countries/${country.code}`),
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...discoveryRoutes, ...categoryRoutes, ...websiteRoutes];
 }

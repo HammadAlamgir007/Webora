@@ -8,16 +8,14 @@ import {
   ShieldCheck,
   ArrowUpRight,
   Info,
-  CheckCircle2,
   SlidersHorizontal,
-  Sparkles,
-  BookOpen,
 } from "lucide-react";
 import {
-  CURATED_STACKS,
   searchWebsites,
   type WebsiteItem,
 } from "@/data/webora-data";
+import { findPlaces, parseIntent } from "@/lib/intent";
+import { IntentResults } from "./IntentResults";
 
 const FILTERS = [
   "All",
@@ -28,13 +26,6 @@ const FILTERS = [
 ] as const;
 
 type Filter = (typeof FILTERS)[number];
-
-const SUGGESTED_INTENTS = [
-  { label: "Client-side only (private)", query: "client side" },
-  { label: "Batch compression", query: "compress" },
-  { label: "Local AI models", query: "local ai" },
-  { label: "Free open-source", query: "open source" },
-];
 
 function matchesFilter(site: WebsiteItem, filter: Filter) {
   if (filter === "All") return true;
@@ -59,6 +50,12 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
     () => searchWebsites(initialQuery),
     [initialQuery]
   );
+
+  const intent = useMemo(() => parseIntent(initialQuery), [initialQuery]);
+  const places = useMemo(() => findPlaces(intent), [intent]);
+  const hasPlaces = places.local.length + places.international.length > 0;
+  // A sentence rarely matches a tool word for word, so hide that empty list.
+  const showTools = !hasPlaces || baseResults.length > 0;
 
   const results = useMemo(() => {
     let list = baseResults.filter((site) => matchesFilter(site, filter));
@@ -105,21 +102,12 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
     <div className="w-full">
       {/* Search hero */}
       <section className="relative w-full pt-10 pb-6 px-5 md:px-8 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[320px] bg-gradient-to-b from-[#d7e2ff]/35 via-[#e8e8ea]/20 to-transparent blur-3xl pointer-events-none -z-10" />
         <div className="max-w-4xl mx-auto text-center">
-          <nav className="flex items-center justify-center gap-2 text-label-md text-neutral-500 mb-4">
-            <Link href="/" className="hover:text-[#1D1D1F]">
-              Index
-            </Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-[#1D1D1F] font-medium">Discovery Search</span>
-          </nav>
           <h1 className="text-display-hero text-[#1D1D1F] tracking-tight mb-2">
-            Search the Webora Index
+            What do you want to do?
           </h1>
           <p className="text-body-lg text-[#414753] max-w-2xl mx-auto mb-6">
-            Query verified utilities by task, privacy posture, license, or
-            platform. Every result is human-audited.
+            Describe it in your own words.
           </p>
 
           <form
@@ -137,7 +125,7 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search tools, tasks, or categories..."
+              placeholder="I want to watch movies..."
               className="w-full bg-transparent text-[#1D1D1F] text-body-md placeholder:text-neutral-400 focus:outline-none"
             />
             <div className="hidden sm:flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-neutral-100 text-neutral-500 font-mono text-[11px] border border-black/[0.05] mr-1">
@@ -151,24 +139,15 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-4">
-            <span className="text-label-caps uppercase tracking-wider text-neutral-400">
-              Suggested Intents:
-            </span>
-            {SUGGESTED_INTENTS.map((intent) => (
-              <button
-                key={intent.label}
-                type="button"
-                onClick={() => submitSearch(intent.query)}
-                className="apple-press px-3 py-1 rounded-full bg-white text-neutral-700 text-body-sm hover:text-[#1D1D1F] hover:bg-neutral-100 border border-black/[0.06] transition-all"
-              >
-                {intent.label}
-              </button>
-            ))}
-          </div>
         </div>
       </section>
 
+      {hasPlaces && (
+        <IntentResults key={initialQuery} intent={intent} results={places} />
+      )}
+
+      {showTools && (
+        <>
       {/* Filter bar */}
       <section className="w-full bg-white/80 backdrop-blur-md sticky top-16 z-40 border-y border-black/[0.05] py-3">
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -229,21 +208,18 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
       <section className="max-w-7xl mx-auto px-5 md:px-8 py-10">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
           <div>
-            <p className="text-label-caps uppercase tracking-wider text-neutral-400 mb-1">
-              {initialQuery ? "Query Results" : "Full Index Browse"}
-            </p>
             <h2 className="text-headline-md text-[#1D1D1F]">
               {initialQuery ? (
                 <>
                   Results for &ldquo;{initialQuery}&rdquo;
                 </>
               ) : (
-                "All verified tools"
+                "All tools"
               )}
             </h2>
           </div>
           <p className="text-body-sm text-neutral-500">
-            {results.length} vetted {results.length === 1 ? "entry" : "entries"}
+            {results.length} {results.length === 1 ? "tool" : "tools"}
             {strictPrivacy ? " • zero-tracker filtered" : ""}
           </p>
         </div>
@@ -281,7 +257,7 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-8 flex flex-col gap-4">
+            <div className="lg:col-span-12 flex flex-col gap-4">
               {topMatch && (
                 <article className="relative p-6 md:p-8 rounded-[26px] bg-white border border-[#E5E5EA] shadow-[0_8px_28px_rgba(0,0,0,0.06)] overflow-hidden">
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0071E3] via-[#4a6bff] to-[#7b35ff]" />
@@ -475,115 +451,13 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
                   </div>
                 </article>
               ))}
-
-              {results.length > 1 && (
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-body-sm text-neutral-500">
-                    Showing {results.length} of {baseResults.length} matched
-                    entries
-                  </span>
-                  <Link
-                    href="/categories"
-                    className="text-label-md text-[#0071E3] font-medium hover:underline"
-                  >
-                    Browse full taxonomy →
-                  </Link>
-                </div>
-              )}
             </div>
 
-            {/* Inspector sidebar */}
-            <aside className="lg:col-span-4 flex flex-col gap-4">
-              <div className="p-6 rounded-[22px] bg-white border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-                <div className="flex items-center gap-2 mb-3">
-                  <div className="w-7 h-7 rounded-full bg-[#0071E3] text-white flex items-center justify-center">
-                    <BookOpen className="w-3.5 h-3.5" />
-                  </div>
-                  <h3 className="text-headline-md text-[#1D1D1F]">
-                    How Webora vets results
-                  </h3>
-                </div>
-                <p className="text-body-sm text-[#414753] leading-relaxed mb-4">
-                  Unlike ad-supported directories, Webora engineers inspect
-                  network traffic, verify data-purge claims, and test real-world
-                  performance under laboratory conditions.
-                </p>
-                <ul className="space-y-2.5">
-                  {[
-                    "No dark patterns or forced account walls.",
-                    "Zero-tracker claims verified with packet capture.",
-                    "Pricing and license terms reviewed line by line.",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2 text-body-sm text-[#414753]"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-[#0071E3] mt-0.5 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/about"
-                  className="inline-flex items-center gap-1 mt-4 text-label-md text-[#0071E3] font-medium hover:underline"
-                >
-                  Read the curation handbook →
-                </Link>
-              </div>
-
-              <div className="p-6 rounded-[22px] bg-white border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="text-headline-md text-[#1D1D1F]">
-                    Related collections
-                  </h3>
-                  <Link
-                    href="/collections"
-                    className="text-[11px] uppercase tracking-wider text-[#0071E3] font-semibold"
-                  >
-                    All
-                  </Link>
-                </div>
-                <div className="space-y-2">
-                  {CURATED_STACKS.slice(0, 3).map((stack) => (
-                    <Link
-                      key={stack.slug}
-                      href="/collections"
-                      className="block p-3 rounded-xl bg-[#F9F9FB] hover:bg-[#F5F5F7] transition-colors group"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">
-                          {stack.badge}
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#0071E3] transition-colors" />
-                      </div>
-                      <p className="text-body-sm font-semibold text-[#1D1D1F] mt-1">
-                        {stack.title}
-                      </p>
-                      <p className="text-[12px] text-neutral-500 line-clamp-1 mt-0.5">
-                        {stack.subtitle}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div className="p-6 rounded-[22px] bg-[#F9F9FB] border border-black/[0.04]">
-                <div className="flex items-center gap-2 mb-2">
-                  <Sparkles className="w-4 h-4 text-[#0071E3]" />
-                  <span className="text-label-caps uppercase tracking-wider text-[#1D1D1F] font-semibold">
-                    Curator tip
-                  </span>
-                </div>
-                <p className="text-body-sm text-[#414753] leading-relaxed">
-                  Combine a task query with the zero-tracker toggle to isolate
-                  tools that process your files locally — the safest default for
-                  contracts, medical records, and client data.
-                </p>
-              </div>
-            </aside>
           </div>
         )}
       </section>
+        </>
+      )}
     </div>
   );
 }

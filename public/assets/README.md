@@ -11,6 +11,13 @@ A small set of locally hosted visuals for the Webora discovery index. No third-p
 - The Unsplash License permits free commercial and non-commercial use; attribution is appreciated but not required. The asset remains subject to Unsplash's prohibited-use terms.
 - Intended use: editorial card for developer-tool discovery. Not used as a background or as a product/logo endorsement.
 
+## `backgrounds/*.svg`
+
+- Six plain abstract backgrounds: `sky`, `peach`, `sage`, `lilac`, `sand`, and `ink`.
+- Source: original artwork drawn for Webora. No third-party license or attribution applies.
+- Intended use: decorative page and section backgrounds through `src/components/Backdrop.tsx`. Names and page assignments live in `src/data/backdrops.ts`.
+- `ink` is dark and is only for blocks with white text. The other five are pale enough for dark text.
+
 ## Icons
 
 UI icons come from the already-installed `lucide-react` package (`lucide.dev`), version 1.82.0, licensed under ISC. They are rendered as inline SVGs by the existing components; no remote icon requests are made.

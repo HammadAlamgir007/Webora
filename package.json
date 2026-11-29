@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "data:candidates": "node scripts/data/import-candidates.mjs",
+    "data:links": "node scripts/data/check-links.mjs",
+    "data:wikidata": "node scripts/data/fetch-wikidata.mjs"
   },
   "dependencies": {
+    "framer-motion": "^14.14.0",
     "lucide-react": "^1.82.0",
     "next": "16.4.6",
     "react": "19.3.0",

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="900" fill="#14161c"/>
+  <path d="M1600 0v640c-220 30-390-70-460-240S1010 90 820 0z" fill="#1b1f2d"/>
+  <path d="M1600 0v460c-150 40-290-30-350-160S1190 60 1090 0z" fill="#232a41"/>
+  <path d="M0 330c200-70 380 30 490 190s250 220 390 380H0z" fill="#191d29"/>
+</svg>

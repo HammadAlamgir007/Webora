@@ -79,28 +79,14 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
     <div className="w-full">
       {/* Hero */}
       <section className="relative w-full pt-10 pb-6 px-5 md:px-8 overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[300px] bg-gradient-to-b from-[#d7e2ff]/35 via-transparent to-transparent blur-3xl pointer-events-none -z-10" />
         <div className="max-w-7xl mx-auto">
-          <nav className="flex items-center gap-2 text-label-caps uppercase tracking-wider text-neutral-500 mb-4">
-            <Link href="/" className="hover:text-[#1D1D1F]">
-              Index
-            </Link>
-            <span className="text-neutral-300">/</span>
-            <Link href="/phases" className="hover:text-[#1D1D1F]">
-              Platform
-            </Link>
-            <span className="text-neutral-300">/</span>
-            <span className="text-[#0059b5] font-semibold">Compare</span>
-          </nav>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <h1 className="text-display-hero text-[#1D1D1F] tracking-tight mb-3">
                 Compare tools, side by side.
               </h1>
               <p className="text-body-lg text-[#414753] leading-relaxed">
-                Put up to four verified entries on one bench. Scores, pricing,
-                platforms, privacy posture, and capability counts — no sponsored
-                ordering.
+                Put up to four tools side by side.
               </p>
             </div>
             <button

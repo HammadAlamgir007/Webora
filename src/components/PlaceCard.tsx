@@ -1,0 +1,92 @@
+import React from "react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
+import { getCountry } from "@/data/activities";
+import type { Place } from "@/data/places";
+
+export function PlaceCard({ place }: { place: Place }) {
+  const availability = place.countries
+    ?.map((code) => getCountry(code)?.name)
+    .join(", ");
+
+  return (
+    <article className="flex h-full flex-col rounded-[22px] border border-black/[0.07] bg-white p-5 hover-lift">
+      <div className="flex items-start gap-3">
+        <span
+          aria-hidden="true"
+          className="w-11 h-11 flex-shrink-0 rounded-2xl bg-[#eef4ff] text-[#0059b5] flex items-center justify-center font-bold"
+        >
+          {place.name.charAt(0).toUpperCase()}
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#141416]">
+            {place.name}
+          </h3>
+          <p className="text-[11px] font-mono text-[#71717a] truncate">{place.domain}</p>
+        </div>
+        {place.cost && (
+          <span className="flex-shrink-0 px-2.5 py-1 rounded-full bg-[#f2f2f4] text-[11px] font-medium text-[#42424a]">
+            {place.cost}
+          </span>
+        )}
+      </div>
+
+      <p className="mt-3 text-[13px] leading-relaxed text-[#42424a]">{place.summary}</p>
+
+      <ul className="mt-3 flex flex-wrap gap-1.5">
+        {place.offers.map((offer) => (
+          <li
+            key={offer}
+            className="px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[11px] text-[#0059b5]"
+          >
+            {offer}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-3 space-y-1 text-[12px] text-[#55555e]">
+        {availability && (
+          <p className="flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+            {availability}
+          </p>
+        )}
+        {place.downloads && (
+          <p className="flex items-center gap-1.5">
+            <Download className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+            {place.downloads === "Files" ? "Official downloads" : "Offline use in its app"}
+          </p>
+        )}
+      </div>
+
+      <a
+        href={place.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="apple-press mt-auto pt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0071E3] hover:underline"
+      >
+        Visit official site
+        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+        <span className="sr-only"> for {place.name}, opens in a new tab</span>
+      </a>
+    </article>
+  );
+}
+
+export function PlaceGrid({ places }: { places: Place[] }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+      {places.map((place) => (
+        <PlaceCard key={place.name} place={place} />
+      ))}
+    </div>
+  );
+}
+
+export function UncheckedNote() {
+  return (
+    <p className="text-[12px] text-[#71717a]">
+      First-draft details, not yet checked on each site. Confirm price and
+      availability on the official website.
+    </p>
+  );
+}

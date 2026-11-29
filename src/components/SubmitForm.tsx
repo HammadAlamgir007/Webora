@@ -4,16 +4,12 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   BadgeCheck,
   Check,
   CheckCircle2,
-  Clock,
   Globe2,
   Link2,
   Lock,
-  ShieldCheck,
-  Sparkles,
   Timer,
 } from "lucide-react";
 import { CATEGORIES } from "@/data/webora-data";
@@ -114,39 +110,18 @@ export function SubmitForm() {
 
   return (
     <div className="relative max-w-7xl mx-auto px-5 md:px-8 py-10">
-      <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[680px] h-[300px] bg-gradient-to-b from-[#d7e2ff]/30 via-transparent to-transparent blur-3xl pointer-events-none -z-10" />
-
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <nav className="flex flex-wrap items-center gap-2 text-body-sm text-neutral-500">
-          <Link href="/" className="hover:text-[#1D1D1F]">
-            Webora Platform
-          </Link>
-          <span className="text-neutral-300">›</span>
-          <span className="hover:text-[#1D1D1F]">Submit &amp; Verify</span>
-          <span className="text-neutral-300">›</span>
-          <span className="text-[#1D1D1F] font-medium">Portal</span>
-        </nav>
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.06] shadow-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0071E3]" />
-          <span className="text-label-caps uppercase tracking-wider text-[#414753] font-semibold">
-            Phase 3 Discovery · Verified Ecosystem
-          </span>
-        </div>
-      </div>
 
       <div className="max-w-3xl mb-8">
         <h1 className="text-display-hero text-[#1D1D1F] tracking-tight mb-2">
-          Submit an exceptional website to the Webora Index
+          Submit a website
         </h1>
         <p className="text-body-lg text-[#414753]">
-          Join over 4,800 human-audited web utilities and sovereign software
-          projects. Every entry undergoes strict privacy telemetry, UX
-          inspection, and editorial verification.
+          Tell us about a website that should be listed.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 flex flex-col gap-5">
+        <div className="lg:col-span-12 max-w-3xl flex flex-col gap-5">
           {/* Track selector */}
           <div className="bg-white rounded-[24px] p-4 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
             <div className="flex flex-col sm:flex-row gap-3">
@@ -592,116 +567,6 @@ export function SubmitForm() {
           </form>
         </div>
 
-        {/* Sidebar */}
-        <aside className="lg:col-span-4 flex flex-col gap-4">
-          <div className="bg-white rounded-[22px] p-6 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-label-caps uppercase tracking-wider text-[#1D1D1F] font-semibold">
-                Live Queue Telemetry
-              </span>
-              <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Live
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2 mb-4">
-              <div className="p-3 rounded-xl bg-[#F9F9FB]">
-                <p className="text-[11px] text-neutral-500 mb-1">
-                  Avg Turnaround
-                </p>
-                <p className="text-headline-sm text-[#1D1D1F] font-semibold">
-                  18.4h
-                </p>
-                <p className="text-[10px] text-emerald-600 mt-0.5">
-                  ↓ 4.2h vs standard
-                </p>
-              </div>
-              <div className="p-3 rounded-xl bg-[#F9F9FB]">
-                <p className="text-[11px] text-neutral-500 mb-1">
-                  Acceptance Rate
-                </p>
-                <p className="text-headline-sm text-[#1D1D1F] font-semibold">
-                  41%
-                </p>
-                <p className="text-[10px] text-neutral-400 mt-0.5">
-                  Strict editorial bar
-                </p>
-              </div>
-            </div>
-            <div className="space-y-2 text-body-sm">
-              {[
-                { label: "In queue", value: "18" },
-                { label: "Reviewed today", value: "34" },
-                { label: "Verified live index", value: "4,820" },
-              ].map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-center justify-between py-1.5 border-b border-black/[0.04] last:border-0"
-                >
-                  <span className="text-neutral-500">{row.label}</span>
-                  <span className="font-mono text-[#1D1D1F] font-medium">
-                    {row.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="bg-white rounded-[22px] p-6 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-            <div className="flex items-center gap-2 mb-3">
-              <ShieldCheck className="w-5 h-5 text-[#0071E3]" />
-              <h3 className="text-headline-md text-[#1D1D1F]">
-                Editorial vetting
-              </h3>
-            </div>
-            <ul className="space-y-3">
-              {[
-                "Hands-on UX and performance testing on real hardware.",
-                "Network inspection for undisclosed telemetry.",
-                "Pricing, licensing, and export-path review.",
-                "No paid placement, affiliate cloaking, or SEO farms.",
-              ].map((item) => (
-                <li
-                  key={item}
-                  className="flex items-start gap-2 text-body-sm text-[#414753]"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-[#0071E3] mt-0.5 flex-shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="bg-[#F9F9FB] rounded-[22px] p-6 border border-black/[0.04]">
-            <div className="flex items-center gap-2 mb-2">
-              <Sparkles className="w-4 h-4 text-[#0071E3]" />
-              <span className="text-label-caps uppercase tracking-wider text-[#1D1D1F] font-semibold">
-                Sponsorship policy
-              </span>
-            </div>
-            <p className="text-body-sm text-[#414753] leading-relaxed">
-              Webora does not accept payment for editorial scores or ranking.
-              Fast-Track only purchases review speed and verification tooling —
-              never placement.
-            </p>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1 mt-3 text-label-md text-[#0071E3] font-medium hover:underline"
-            >
-              Read the standards <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="bg-white rounded-[22px] p-5 border border-[#E5E5EA] flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#1D1D1F] text-white flex items-center justify-center flex-shrink-0">
-              <Clock className="w-4 h-4" />
-            </div>
-            <p className="text-[12px] text-neutral-500 leading-snug">
-              Submissions close for the weekly editorial batch every Friday at
-              18:00 UTC.
-            </p>
-          </div>
-        </aside>
       </div>
     </div>
   );
