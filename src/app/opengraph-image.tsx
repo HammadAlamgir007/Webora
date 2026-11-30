@@ -1,10 +1,14 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Webora — a curated index of the useful internet";
+export const alt = "Webora: find the right website for any task";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export default async function OpengraphImage() {
+  const mark = await readFile(path.join(process.cwd(), "src/app/icon.svg"), "base64");
+
   return new ImageResponse(
     (
       <div
@@ -13,72 +17,33 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#ffffff",
-          padding: "72px 80px",
-          fontFamily: "Georgia, serif",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 44,
+          background: "#faf9f7",
           color: "#141416",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 16,
-              background: "#141416",
-              color: "#ffffff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 30,
-              fontWeight: 700,
-            }}
-          >
-            W
-          </div>
-          <div style={{ fontSize: 34, letterSpacing: "-0.03em" }}>Webora</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`data:image/svg+xml;base64,${mark}`} width={72} height={72} alt="" />
+          <div style={{ fontSize: 48, letterSpacing: "-0.04em" }}>Webora</div>
         </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div
-            style={{
-              fontSize: 82,
-              lineHeight: 1.02,
-              letterSpacing: "-0.035em",
-              maxWidth: 900,
-            }}
-          >
-            The internet, edited.
-          </div>
-          <div
-            style={{
-              fontSize: 26,
-              lineHeight: 1.45,
-              color: "#55555e",
-              maxWidth: 760,
-              fontFamily: "Helvetica, Arial, sans-serif",
-            }}
-          >
-            A hand-checked index of useful websites and tools. Search by task,
-            compare honestly, and skip the noise.
-          </div>
-        </div>
-
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
             alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: "1px solid #e7e7ea",
-            paddingTop: 26,
-            fontSize: 20,
-            color: "#71717a",
-            fontFamily: "Helvetica, Arial, sans-serif",
+            fontSize: 76,
+            lineHeight: 1.1,
+            letterSpacing: "-0.045em",
           }}
         >
-          <span>webora.app</span>
-          <span>No paid placement · Privacy noted</span>
+          <div>Find the right website</div>
+          <div style={{ color: "#4f46e5" }}>for any task.</div>
+        </div>
+        <div style={{ fontSize: 28, color: "#55555e" }}>
+          Say what you want to do. Get the best websites for it.
         </div>
       </div>
     ),

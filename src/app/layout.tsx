@@ -21,11 +21,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Webora — A curated index of the useful internet",
+    default: "Webora — Find the right website for any task",
     template: "%s · Webora",
   },
   description:
-    "Webora is a hand-checked index of useful websites, apps, and tools. Search by task, compare options, and find software that respects your time and privacy.",
+    "Say what you want to do and discover websites for it: films, books, shopping by country, games, coding and more.",
   applicationName: "Webora",
   keywords: [
     "curated website directory",
@@ -49,23 +49,21 @@ export const metadata: Metadata = {
     siteName: "Webora",
     locale: "en_US",
     url: "/",
-    title: "Webora — A curated index of the useful internet",
-    description:
-      "Find trusted websites, apps, and tools without the noise. Hand-checked, clearly described, and easy to compare.",
+    title: "Webora — Find the right website for any task",
+    description: "Say what you want to do. Get the best websites for it.",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Webora — a curated index of the useful internet",
+        alt: "Webora: find the right website for any task",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webora — A curated index of the useful internet",
-    description:
-      "Find trusted websites, apps, and tools without the noise. Hand-checked, clearly described, and easy to compare.",
+    title: "Webora — Find the right website for any task",
+    description: "Say what you want to do. Get the best websites for it.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -97,8 +95,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
         name: "Webora",
-        description:
-          "A curated index of useful websites, apps, and tools, checked by hand.",
+        description: "Find websites by what you want to do.",
         inLanguage: "en",
         publisher: { "@id": `${siteUrl}/#organization` },
         potentialAction: {
@@ -115,8 +112,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         "@id": `${siteUrl}/#organization`,
         name: "Webora",
         url: siteUrl,
-        description:
-          "An independent editorial index of useful, privacy-respecting software.",
+        description: "A directory of websites, searchable by what you want to do.",
         sameAs: [],
       },
     ],

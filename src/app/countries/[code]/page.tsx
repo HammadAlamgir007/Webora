@@ -2,9 +2,10 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ACTIVITIES, COUNTRIES, getCountry } from "@/data/activities";
-import { placesForCountry } from "@/data/places";
+import { curatedListings, openListings } from "@/server/listings";
 import { ListingHeader, ListingSkeleton } from "@/components/ListingHeader";
 import { PlaceGrid, UncheckedNote } from "@/components/PlaceCard";
+import { OpenListings } from "@/components/OpenListings";
 
 export function generateStaticParams() {
   return COUNTRIES.map((country) => ({ code: country.code }));
@@ -30,7 +31,11 @@ async function CountryListing({
   const country = getCountry((await params).code);
   if (!country) notFound();
 
-  const local = placesForCountry(country.code);
+  const [curated, open] = await Promise.all([
+    curatedListings(),
+    openListings({ country: country.code }),
+  ]);
+  const local = curated.filter((p) => p.countries?.includes(country.code));
   // Each place is shown once, under its first activity.
   const sections = ACTIVITIES.map((activity) => ({
     activity,
@@ -41,7 +46,7 @@ async function CountryListing({
     <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
       <ListingHeader
         title={country.name}
-        summary={`${local.length} websites based in or made for ${country.name}.`}
+        summary={`${local.length + open.total} websites based in or made for ${country.name}.`}
       >
         <div className="mt-3">
           <UncheckedNote />
@@ -53,6 +58,7 @@ async function CountryListing({
           <PlaceGrid places={places} />
         </section>
       ))}
+      <OpenListings key={country.code} initial={open} params={{ country: country.code }} />
     </div>
   );
 }

@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/utilities`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/search`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/sources`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/phases`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${baseUrl}/submit`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },

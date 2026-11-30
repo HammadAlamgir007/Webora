@@ -44,6 +44,7 @@ const FOOTER_LINKS = [
   { href: "/compare", label: "Compare" },
   { href: "/utilities", label: "Quick utilities" },
   { href: "/about", label: "About" },
+  { href: "/sources", label: "Data sources" },
 ];
 
 export function WeboraShell({ children }: { children: React.ReactNode }) {

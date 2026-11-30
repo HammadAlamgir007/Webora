@@ -1,0 +1,5569 @@
+{
+ "retrieved": "2026-11-29",
+ "linksChecked": true,
+ "credits": [
+  "Website details: Wikidata (CC0)",
+  "Popularity rank: Majestic Million (CC BY 3.0)"
+ ],
+ "listings": [
+  {
+   "id": "Q48938223",
+   "name": "TikTok",
+   "domain": "tiktok.com",
+   "url": "https://tiktok.com/",
+   "summary": "Video-focused social media platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 23
+  },
+  {
+   "id": "Q689141",
+   "name": "Spotify",
+   "domain": "open.spotify.com",
+   "url": "https://open.spotify.com/",
+   "summary": "Swedish audio streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 55
+  },
+  {
+   "id": "Q103204",
+   "name": "Flickr",
+   "domain": "flickr.com",
+   "url": "https://www.flickr.com/",
+   "summary": "American image and video hosting website",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 66
+  },
+  {
+   "id": "Q21503813",
+   "name": "CNNGo",
+   "domain": "cnn.com",
+   "url": "https://www.cnn.com/go",
+   "summary": "Online streaming platform of CNN",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 98
+  },
+  {
+   "id": "Q67409367",
+   "name": "Scitable",
+   "domain": "nature.com",
+   "url": "https://www.nature.com/scitable",
+   "summary": "Online learning portal by Nature Education",
+   "activities": [
+    "learning"
+   ],
+   "countries": [],
+   "rank": 100
+  },
+  {
+   "id": "Q3077586",
+   "name": "Bilibili",
+   "domain": "bilibili.com",
+   "url": "https://www.bilibili.com/",
+   "summary": "Chinese video sharing website",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 225
+  },
+  {
+   "id": "Q1746538",
+   "name": "Pixabay",
+   "domain": "pixabay.com",
+   "url": "https://pixabay.com/",
+   "summary": "Free online media library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 257
+  },
+  {
+   "id": "Q2117484",
+   "name": "Taobao",
+   "domain": "taobao.com",
+   "url": "https://www.taobao.com/",
+   "summary": "Chinese website for online shopping",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 283
+  },
+  {
+   "id": "Q101240504",
+   "name": "Pexels",
+   "domain": "pexels.com",
+   "url": "https://www.pexels.com/",
+   "summary": "Free online media library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 305
+  },
+  {
+   "id": "Q151135",
+   "name": "Youku",
+   "domain": "youku.com",
+   "url": "https://www.youku.com/",
+   "summary": "Chinese video platform",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 314
+  },
+  {
+   "id": "Q1420342",
+   "name": "JSTOR",
+   "domain": "jstor.org",
+   "url": "https://www.jstor.org/",
+   "summary": "Distributor of eBooks and other digital media",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 404
+  },
+  {
+   "id": "Q65924658",
+   "name": "Douyin",
+   "domain": "douyin.com",
+   "url": "https://www.douyin.com/",
+   "summary": "Chinese social media app",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 573
+  },
+  {
+   "id": "Q133848833",
+   "name": "amazon.fr",
+   "domain": "amazon.fr",
+   "url": "https://www.amazon.fr/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 699
+  },
+  {
+   "id": "Q6883832",
+   "name": "Mixcloud",
+   "domain": "mixcloud.com",
+   "url": "https://www.mixcloud.com/",
+   "summary": "British audio streaming platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 706
+  },
+  {
+   "id": "Q602243",
+   "name": "Deezer",
+   "domain": "deezer.com",
+   "url": "https://www.deezer.com/",
+   "summary": "French web-based music and podcast streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 770
+  },
+  {
+   "id": "Q372827",
+   "name": "Rutube",
+   "domain": "rutube.ru",
+   "url": "https://rutube.ru/",
+   "summary": "Russian video streaming service",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 833
+  },
+  {
+   "id": "Q135911213",
+   "name": "amazon.ca",
+   "domain": "amazon.ca",
+   "url": "https://www.amazon.ca/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 862
+  },
+  {
+   "id": "Q58379130",
+   "name": "Nintendo Game Store",
+   "domain": "nintendo.com",
+   "url": "https://www.nintendo.com/games",
+   "summary": "Digital media store",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 885
+  },
+  {
+   "id": "Q10561064",
+   "name": "Libsyn",
+   "domain": "libsyn.com",
+   "url": "https://www.libsyn.com/",
+   "summary": "Podcast hosting service",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 945
+  },
+  {
+   "id": "Q4043898",
+   "name": "Medscape",
+   "domain": "medscape.com",
+   "url": "https://www.medscape.com/",
+   "summary": "Educational website (1995-)",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 1010
+  },
+  {
+   "id": "Q507135",
+   "name": "SmugMug",
+   "domain": "smugmug.com",
+   "url": "https://www.smugmug.com/",
+   "summary": "Paid image sharing, image hosting service, and online video platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 1216
+  },
+  {
+   "id": "Q53710259",
+   "name": "RTVE Play",
+   "domain": "rtve.es",
+   "url": "https://www.rtve.es/play/",
+   "summary": "Spanish media service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 1404
+  },
+  {
+   "id": "Q2378942",
+   "name": "Livestream",
+   "domain": "livestream.com",
+   "url": "https://www.livestream.com/",
+   "summary": "Livestreaming platform by Vimeo",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 1416
+  },
+  {
+   "id": "Q108600562",
+   "name": "Minecraft Marketplace",
+   "domain": "minecraft.net",
+   "url": "https://www.minecraft.net/catalog",
+   "summary": "Way to find and purchase community-made content from within the Minecraft game",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 1565
+  },
+  {
+   "id": "Q8027755",
+   "name": "Wistia",
+   "domain": "wistia.com",
+   "url": "https://www.wistia.com/",
+   "summary": "American online video company (2006-)",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 1662
+  },
+  {
+   "id": "Q104765127",
+   "name": "Rumble",
+   "domain": "rumble.com",
+   "url": "https://rumble.com/",
+   "summary": "Online video sharing, live streaming, and cloud services platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "ca"
+   ],
+   "rank": 1683
+  },
+  {
+   "id": "Q1196431",
+   "name": "Pandora",
+   "domain": "pandora.com",
+   "url": "https://pandora.com/",
+   "summary": "American music streaming and recommendation website",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 1696
+  },
+  {
+   "id": "Q19711013",
+   "name": "Tidal",
+   "domain": "tidal.com",
+   "url": "https://www.tidal.com/",
+   "summary": "Subscription-based music streaming service",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 2119
+  },
+  {
+   "id": "Q17091141",
+   "name": "Vrbo",
+   "domain": "vrbo.com",
+   "url": "https://www.vrbo.com/",
+   "summary": "American vacation rental online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 2181
+  },
+  {
+   "id": "Q106650129",
+   "name": "OpenSea",
+   "domain": "opensea.io",
+   "url": "https://opensea.io/",
+   "summary": "Marketplace for non-fungible tokens",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 2216
+  },
+  {
+   "id": "Q5036903",
+   "name": "Capterra",
+   "domain": "capterra.com",
+   "url": "https://www.capterra.com/",
+   "summary": "American software review website and online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 2224
+  },
+  {
+   "id": "Q4034642",
+   "name": "avito.ru",
+   "domain": "avito.ru",
+   "url": "https://www.avito.ru/",
+   "summary": "Russian classified advertisements website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 2404
+  },
+  {
+   "id": "Q609913",
+   "name": "bol",
+   "domain": "bol.com",
+   "url": "https://www.bol.com/",
+   "summary": "Webshop in the Netherlands",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 2479
+  },
+  {
+   "id": "Q1906210",
+   "name": "Marxists Internet Archive",
+   "domain": "marxists.org",
+   "url": "https://www.marxists.org/",
+   "summary": "Internet Archive",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 2513
+  },
+  {
+   "id": "Q65359104",
+   "name": "HBO Max",
+   "domain": "hbomax.com",
+   "url": "https://www.hbomax.com/",
+   "summary": "Warner Bros. Discovery video-on-demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 2559
+  },
+  {
+   "id": "Q676585",
+   "name": "Fnac",
+   "domain": "fnac.com",
+   "url": "https://www.fnac.com/",
+   "summary": "French multinational electronics store chain",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 2596
+  },
+  {
+   "id": "Q27903045",
+   "name": "Paramount+",
+   "domain": "paramountplus.com",
+   "url": "https://www.paramountplus.com/",
+   "summary": "American subscription video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 2658
+  },
+  {
+   "id": "Q124209396",
+   "name": "Play SRF",
+   "domain": "srf.ch",
+   "url": "https://www.srf.ch/play/tv",
+   "summary": "Streaming platform for audio and video",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "ch"
+   ],
+   "rank": 2746
+  },
+  {
+   "id": "Q234110",
+   "name": "Europeana",
+   "domain": "europeana.eu",
+   "url": "https://www.europeana.eu/",
+   "summary": "Digital collection of European cultural heritage operated by the Europeana Foundation",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 2822
+  },
+  {
+   "id": "Q115145888",
+   "name": "Vecteezy",
+   "domain": "vecteezy.com",
+   "url": "https://www.vecteezy.com/",
+   "summary": "Online marketplace where users can license stock photos, vector graphics, and stock footage",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 2881
+  },
+  {
+   "id": "Q102046570",
+   "name": "Odysee",
+   "domain": "odysee.com",
+   "url": "https://odysee.com/",
+   "summary": "Decentralised video hosting platform",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 3170
+  },
+  {
+   "id": "Q3392799",
+   "name": "france.tv",
+   "domain": "france.tv",
+   "url": "https://www.france.tv/",
+   "summary": "Online service for on-demand videos from France Télévisions",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 3316
+  },
+  {
+   "id": "Q3128305",
+   "name": "HathiTrust Digital Library",
+   "domain": "hathitrust.org",
+   "url": "https://www.hathitrust.org/",
+   "summary": "Digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us",
+    "gb"
+   ],
+   "rank": 3409
+  },
+  {
+   "id": "Q85761337",
+   "name": "Flipkart Video",
+   "domain": "flipkart.com",
+   "url": "https://www.flipkart.com/watch-videos-online-store",
+   "summary": "Indian online Streaming",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 3750
+  },
+  {
+   "id": "Q18712957",
+   "name": "Farfetch",
+   "domain": "farfetch.com",
+   "url": "https://www.farfetch.com/uk/",
+   "summary": "Online luxury fashion marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "pt",
+    "gb"
+   ],
+   "rank": 3829
+  },
+  {
+   "id": "Q5206089",
+   "name": "DRTV",
+   "domain": "dr.dk",
+   "url": "https://www.dr.dk/drtv/",
+   "summary": "Danish streaming service by DR",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "dk"
+   ],
+   "rank": 3855
+  },
+  {
+   "id": "Q1771581",
+   "name": "mobile.de",
+   "domain": "mobile.de",
+   "url": "https://www.mobile.de/",
+   "summary": "Germany's largest online vehicle marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 3870
+  },
+  {
+   "id": "Q64711058",
+   "name": "Joyn",
+   "domain": "joyn.de",
+   "url": "https://www.joyn.de/",
+   "summary": "German video on demand provider",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 4084
+  },
+  {
+   "id": "Q252430",
+   "name": "Persée",
+   "domain": "persee.fr",
+   "url": "https://www.persee.fr/",
+   "summary": "French digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 4144
+  },
+  {
+   "id": "Q2389071",
+   "name": "Kinopoisk",
+   "domain": "kinopoisk.ru",
+   "url": "https://www.kinopoisk.ru/",
+   "summary": "Russian website about cinematography",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 4152
+  },
+  {
+   "id": "Q147505",
+   "name": "Zappos",
+   "domain": "zappos.com",
+   "url": "https://www.zappos.com/",
+   "summary": "Online shoe and clothing shop",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 4213
+  },
+  {
+   "id": "Q123485026",
+   "name": "TF1+",
+   "domain": "tf1.fr",
+   "url": "https://www.tf1.fr/",
+   "summary": "French free video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 4325
+  },
+  {
+   "id": "Q65120756",
+   "name": "Audiomack",
+   "domain": "audiomack.com",
+   "url": "https://audiomack.com/",
+   "summary": "Media streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 4549
+  },
+  {
+   "id": "Q56101155",
+   "name": "DergiPark",
+   "domain": "dergipark.org.tr",
+   "url": "https://dergipark.org.tr/",
+   "summary": "Online academic journal library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "tr"
+   ],
+   "rank": 4673
+  },
+  {
+   "id": "Q118904824",
+   "name": "iVysílání",
+   "domain": "ceskatelevize.cz",
+   "url": "https://www.ceskatelevize.cz/ivysilani/",
+   "summary": "Czech streaming video platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "cz"
+   ],
+   "rank": 4758
+  },
+  {
+   "id": "Q63481248",
+   "name": "Banggood",
+   "domain": "banggood.com",
+   "url": "https://www.banggood.com/",
+   "summary": "International online retail platform from China",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 4933
+  },
+  {
+   "id": "Q114258161",
+   "name": "Temu",
+   "domain": "temu.com",
+   "url": "https://www.temu.com/",
+   "summary": "Chinese online marketplace owned by PDD Holdings",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 4980
+  },
+  {
+   "id": "Q107377209",
+   "name": "Shein",
+   "domain": "shein.com",
+   "url": "https://shein.com/",
+   "summary": "Chinese-Singaporean online fashion retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "cn",
+    "sg"
+   ],
+   "rank": 4992
+  },
+  {
+   "id": "Q7711621",
+   "name": "Blaze Media",
+   "domain": "theblaze.com",
+   "url": "https://www.theblaze.com/",
+   "summary": "American conservative media company",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 5148
+  },
+  {
+   "id": "Q5251433",
+   "name": "Defense Visual Information Distribution Service",
+   "domain": "dvidshub.net",
+   "url": "https://www.dvidshub.net/",
+   "summary": "Military media publishing unit of the U.S. Department of Defense",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 5208
+  },
+  {
+   "id": "Q12521890",
+   "name": "Tokopedia",
+   "domain": "tokopedia.com",
+   "url": "https://www.tokopedia.com/",
+   "summary": "Indonesian e-commerce company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "id"
+   ],
+   "rank": 5303
+  },
+  {
+   "id": "Q3228701",
+   "name": "leboncoin",
+   "domain": "leboncoin.fr",
+   "url": "https://www.leboncoin.fr/",
+   "summary": "French classified advertisements website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 5399
+  },
+  {
+   "id": "Q28130158",
+   "name": "Chewy",
+   "domain": "chewy.com",
+   "url": "https://www.chewy.com/",
+   "summary": "Internet retailer of pet items",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 5437
+  },
+  {
+   "id": "Q4914640",
+   "name": "BioOne",
+   "domain": "bioone.org",
+   "url": "https://bioone.org/",
+   "summary": "Bibliographic database",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us",
+    "se"
+   ],
+   "rank": 5503
+  },
+  {
+   "id": "Q64954534",
+   "name": "Xigua Video",
+   "domain": "ixigua.com",
+   "url": "https://ixigua.com/",
+   "summary": "Chinese live streaming video platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 5504
+  },
+  {
+   "id": "Q20026895",
+   "name": "MyMiniFactory",
+   "domain": "myminifactory.com",
+   "url": "https://www.myminifactory.com/",
+   "summary": "Website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 5642
+  },
+  {
+   "id": "Q275141",
+   "name": "Napster",
+   "domain": "napster.com",
+   "url": "https://www.napster.com/",
+   "summary": "Online music service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 5955
+  },
+  {
+   "id": "Q122585406",
+   "name": "3Cat",
+   "domain": "3cat.cat",
+   "url": "https://3cat.cat/",
+   "summary": "Audiovisual content platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 6064
+  },
+  {
+   "id": "Q10541139",
+   "name": "Chaoxing",
+   "domain": "chaoxing.com",
+   "url": "https://www.chaoxing.com/",
+   "summary": "Digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 6119
+  },
+  {
+   "id": "Q128549920",
+   "name": "Sony Store",
+   "domain": "sony.jp",
+   "url": "https://www.sony.jp/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 6127
+  },
+  {
+   "id": "Q18643693",
+   "name": "Crave",
+   "domain": "crave.ca",
+   "url": "https://www.crave.ca/",
+   "summary": "Canadian video-on-demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "ca"
+   ],
+   "rank": 6473
+  },
+  {
+   "id": "Q118903354",
+   "name": "Beautiful Homes",
+   "domain": "society6.com",
+   "url": "https://society6.com/beautifulhomes?curator=beautifulhomes",
+   "summary": "Online store and marketplace of home decor, bedding & bath, furniture, tabletop, area rugs, window curtains, outdoor, lifestyle goods, office stationery, bags, tech accessories, apparel and wall art",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 6512
+  },
+  {
+   "id": "Q5020447",
+   "name": "California Digital Library",
+   "domain": "cdlib.org",
+   "url": "https://cdlib.org/",
+   "summary": "Digital public library founded by University of California in 1997",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 6514
+  },
+  {
+   "id": "Q118455590",
+   "name": "RTP Play",
+   "domain": "rtp.pt",
+   "url": "https://www.rtp.pt/play/",
+   "summary": "Portuguese media service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "pt"
+   ],
+   "rank": 6541
+  },
+  {
+   "id": "Q104856323",
+   "name": "Teachers Pay Teachers",
+   "domain": "teacherspayteachers.com",
+   "url": "https://www.teacherspayteachers.com/",
+   "summary": "Online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 6639
+  },
+  {
+   "id": "Q4903493",
+   "name": "Biblioteca Virtual Miguel de Cervantes",
+   "domain": "cervantesvirtual.com",
+   "url": "https://www.cervantesvirtual.com/",
+   "summary": "Open-access digital library of Spanish-language texts",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 7448
+  },
+  {
+   "id": "Q97366585",
+   "name": "MyCanal",
+   "domain": "canalplus.com",
+   "url": "https://www.canalplus.com/account/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 7568
+  },
+  {
+   "id": "Q18168341",
+   "name": "rover.com",
+   "domain": "rover.com",
+   "url": "https://www.rover.com/",
+   "summary": "Sharing economy site for pet sitters and dog walkers",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ca",
+    "ie",
+    "es",
+    "us",
+    "be",
+    "fi",
+    "se",
+    "dk",
+    "it",
+    "ch",
+    "at",
+    "fr",
+    "gb",
+    "de"
+   ],
+   "rank": 7634
+  },
+  {
+   "id": "Q475225",
+   "name": "World Digital Library",
+   "domain": "wdl.org",
+   "url": "https://www.wdl.org/",
+   "summary": "International digital library operated by UNESCO and the United States Library of Congress",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 7838
+  },
+  {
+   "id": "Q24748511",
+   "name": "Hemeroteca Digital de la Biblioteca Nacional de España",
+   "domain": "bne.es",
+   "url": "https://www.bne.es/es/catalogos/hemeroteca-digital",
+   "summary": "Listed on Wikidata as a digital library.",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 7927
+  },
+  {
+   "id": "Q22080310",
+   "name": "Bark",
+   "domain": "bark.com",
+   "url": "https://www.bark.com/",
+   "summary": "Online marketplace for local services",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 8017
+  },
+  {
+   "id": "Q7929430",
+   "name": "Viki",
+   "domain": "viki.com",
+   "url": "https://www.viki.com/",
+   "summary": "American video streaming service",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 8053
+  },
+  {
+   "id": "Q172266",
+   "name": "Biodiversity Heritage Library",
+   "domain": "biodiversitylibrary.org",
+   "url": "https://www.biodiversitylibrary.org/",
+   "summary": "Digital library, online database and large-scale digitization project for biodiversity literature",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 8470
+  },
+  {
+   "id": "Q109918659",
+   "name": "BOOTH",
+   "domain": "booth.pm",
+   "url": "https://booth.pm/ja",
+   "summary": "Japanese digital marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 8529
+  },
+  {
+   "id": "Q467136",
+   "name": "Conrad Electronic SE",
+   "domain": "conrad.de",
+   "url": "https://www.conrad.de/",
+   "summary": "European online retailer organization selling technical products",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 8781
+  },
+  {
+   "id": "Q47796826",
+   "name": "Wish.com",
+   "domain": "wish.com",
+   "url": "https://www.wish.com/",
+   "summary": "American entrepreneur company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 8804
+  },
+  {
+   "id": "Q7927753",
+   "name": "Viddler",
+   "domain": "viddler.com",
+   "url": "https://www.viddler.com/",
+   "summary": "Online sales training platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 8971
+  },
+  {
+   "id": "Q6675775",
+   "name": "LoopNet",
+   "domain": "loopnet.com",
+   "url": "https://www.loopnet.com/",
+   "summary": "Online marketplace for commercial property for sale and for lease in the US and Canada",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ca",
+    "us"
+   ],
+   "rank": 9014
+  },
+  {
+   "id": "Q2943530",
+   "name": "Cdiscount",
+   "domain": "cdiscount.com",
+   "url": "https://www.cdiscount.com/",
+   "summary": "French e-commerce website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 9213
+  },
+  {
+   "id": "Q135245441",
+   "name": "AliExpress",
+   "domain": "aliexpress.ru",
+   "url": "https://aliexpress.ru/",
+   "summary": "Russian online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 9855
+  },
+  {
+   "id": "Q134411852",
+   "name": "labirint.ru",
+   "domain": "labirint.ru",
+   "url": "https://www.labirint.ru/",
+   "summary": "Online shop",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 10172
+  },
+  {
+   "id": "Q22101209",
+   "name": "douyu.com",
+   "domain": "douyu.com",
+   "url": "https://www.douyu.com/",
+   "summary": "Chinese live streaming website",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 10236
+  },
+  {
+   "id": "Q109674128",
+   "name": "Gratisography",
+   "domain": "gratisography.com",
+   "url": "https://gratisography.com/about-website/",
+   "summary": "Gratisography is a free stock photo website that offers quirky, weird and funny stock photos.",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 10671
+  },
+  {
+   "id": "Q3444523",
+   "name": "SVT Play",
+   "domain": "svtplay.se",
+   "url": "https://www.svtplay.se/",
+   "summary": "Swedish video streaming service by Sveriges Television (SVT)",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "se"
+   ],
+   "rank": 10716
+  },
+  {
+   "id": "Q55775893",
+   "name": "StockX",
+   "domain": "stockx.com",
+   "url": "https://stockx.com/",
+   "summary": "Online marketplace and reseller, primarily of clothing and sneakers",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 11292
+  },
+  {
+   "id": "Q7927347",
+   "name": "The Victorian Web",
+   "domain": "victorianweb.org",
+   "url": "https://www.victorianweb.org/",
+   "summary": "1980s hypertext project and virtual library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 12109
+  },
+  {
+   "id": "Q108661889",
+   "name": "the Anarchist Library (multilingual)",
+   "domain": "theanarchistlibrary.org",
+   "url": "https://theanarchistlibrary.org/",
+   "summary": "Online archive of anarchism-related written works",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 12367
+  },
+  {
+   "id": "Q28127117",
+   "name": "CGTrader",
+   "domain": "cgtrader.com",
+   "url": "https://cgtrader.com/",
+   "summary": "3D model marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "lt"
+   ],
+   "rank": 12475
+  },
+  {
+   "id": "Q1068745",
+   "name": "Check24",
+   "domain": "check24.de",
+   "url": "https://www.check24.de/",
+   "summary": "German online comparison portal and company of the same name",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 12561
+  },
+  {
+   "id": "Q111211295",
+   "name": "Rarible",
+   "domain": "rarible.com",
+   "url": "https://rarible.com/",
+   "summary": "Marketplace for non-fungible tokens",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 13259
+  },
+  {
+   "id": "Q58070309",
+   "name": "Funkwhale",
+   "domain": "funkwhale.audio",
+   "url": "https://funkwhale.audio/",
+   "summary": "Federated audio streaming software",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 13391
+  },
+  {
+   "id": "Q89912660",
+   "name": "DriveThruRPG",
+   "domain": "drivethrurpg.com",
+   "url": "https://www.drivethrurpg.com/",
+   "summary": "Online retailer of role-playing game products",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 13441
+  },
+  {
+   "id": "Q30688042",
+   "name": "Boohoo Group",
+   "domain": "boohoo.com",
+   "url": "https://www.boohoo.com/",
+   "summary": "UK-based online fashion retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 14659
+  },
+  {
+   "id": "Q20106612",
+   "name": "Revistes Catalanes amb Accés Obert",
+   "domain": "raco.cat",
+   "url": "https://www.raco.cat/",
+   "summary": "Cooperative repository of open access Catalan journals",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 14727
+  },
+  {
+   "id": "Q2638249",
+   "name": "NPO Start",
+   "domain": "npostart.nl",
+   "url": "https://www.npostart.nl/",
+   "summary": "Streaming service of the NPO",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 14783
+  },
+  {
+   "id": "Q22908167",
+   "name": "RealSelf",
+   "domain": "realself.com",
+   "url": "https://www.realself.com/",
+   "summary": "Healthcare marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 14976
+  },
+  {
+   "id": "Q16253003",
+   "name": "Hoopla Digital",
+   "domain": "hoopladigital.com",
+   "url": "https://www.hoopladigital.com/",
+   "summary": "North American digital media streaming service for public libraries to provide for their patrons",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 15138
+  },
+  {
+   "id": "Q3817160",
+   "name": "Adlibris",
+   "domain": "adlibris.com",
+   "url": "https://www.adlibris.com/",
+   "summary": "Swedish online bookshop",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "se"
+   ],
+   "rank": 15201
+  },
+  {
+   "id": "Q98819978",
+   "name": "Tindie",
+   "domain": "tindie.com",
+   "url": "https://www.tindie.com/",
+   "summary": "Online hobby electronics/maker market",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 15226
+  },
+  {
+   "id": "Q7072459",
+   "name": "OER Commons",
+   "domain": "oercommons.org",
+   "url": "https://www.oercommons.org/",
+   "summary": "Freely accessible online library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 15409
+  },
+  {
+   "id": "Q11251593",
+   "name": "TwitCasting",
+   "domain": "twitcasting.tv",
+   "url": "https://twitcasting.tv/",
+   "summary": "Japanese livestreaming service",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 16220
+  },
+  {
+   "id": "Q83466",
+   "name": "Aozora Bunko",
+   "domain": "aozora.gr.jp",
+   "url": "https://www.aozora.gr.jp/",
+   "summary": "Japanese digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 16319
+  },
+  {
+   "id": "Q6715424",
+   "name": "MERLOT",
+   "domain": "merlot.org",
+   "url": "https://www.merlot.org/merlot",
+   "summary": "Online repository and international consortium of institutions",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 16347
+  },
+  {
+   "id": "Q19758675",
+   "name": "JioHotstar",
+   "domain": "hotstar.com",
+   "url": "https://www.hotstar.com/",
+   "summary": "Indian over-the-top subscription video-on-demand streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "id",
+    "in"
+   ],
+   "rank": 16519
+  },
+  {
+   "id": "Q18601760",
+   "name": "National Electronic Library",
+   "domain": "rusneb.ru",
+   "url": "https://rusneb.ru/",
+   "summary": "Library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 17237
+  },
+  {
+   "id": "Q111560476",
+   "name": "Vix",
+   "domain": "vix.com",
+   "url": "https://vix.com/",
+   "summary": "American video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 17254
+  },
+  {
+   "id": "Q5255023",
+   "name": "My5",
+   "domain": "channel5.com",
+   "url": "https://www.channel5.com/",
+   "summary": "Brand name of video-on-demand services offered by Channel 5 in the United Kingdom",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 17463
+  },
+  {
+   "id": "Q2944483",
+   "name": "Digital Public Library of America",
+   "domain": "dp.la",
+   "url": "https://dp.la/",
+   "summary": "American aggregation platform providing open access to digital collections from libraries, archives, and museums.",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 17486
+  },
+  {
+   "id": "Q110278982",
+   "name": "VseInstrumenti.ru",
+   "domain": "vseinstrumenti.ru",
+   "url": "https://www.vseinstrumenti.ru/",
+   "summary": "Russian chain of shops and pick-up points of tools",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 17518
+  },
+  {
+   "id": "Q12410325",
+   "name": "Historical Jewish Press",
+   "domain": "nli.org.il",
+   "url": "https://www.nli.org.il/he/discover/newspapers/jpress",
+   "summary": "Website",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 17647
+  },
+  {
+   "id": "Q137667692",
+   "name": "Amazon.sg",
+   "domain": "amazon.sg",
+   "url": "https://www.amazon.sg/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 17710
+  },
+  {
+   "id": "Q3077675",
+   "name": "AcFun",
+   "domain": "acfun.cn",
+   "url": "https://www.acfun.cn/",
+   "summary": "Chinese video sharing website",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 17717
+  },
+  {
+   "id": "Q16009884",
+   "name": "M6+",
+   "domain": "m6.fr",
+   "url": "https://www.m6.fr/",
+   "summary": "French video on demand service of M6 Group",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 17951
+  },
+  {
+   "id": "Q137839169",
+   "name": "Espace culturel E.Leclerc website",
+   "domain": "e.leclerc",
+   "url": "https://www.e.leclerc/cat/culture",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 18024
+  },
+  {
+   "id": "Q5100670",
+   "name": "Chinese Text Project",
+   "domain": "ctext.org",
+   "url": "https://ctext.org/",
+   "summary": "Online open-access digital library of pre-modern Chinese texts, created and administered by D Sturgeon, hosted in UK",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 19317
+  },
+  {
+   "id": "Q12476649",
+   "name": "Blibli",
+   "domain": "blibli.com",
+   "url": "https://www.blibli.com/",
+   "summary": "Indonesian e-commerce company.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "id"
+   ],
+   "rank": 19338
+  },
+  {
+   "id": "Q4898566",
+   "name": "Better World Books",
+   "domain": "betterworldbooks.com",
+   "url": "https://betterworldbooks.com/",
+   "summary": "Online used book seller",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 19488
+  },
+  {
+   "id": "Q1518474",
+   "name": "Gesellschaft für Informatik",
+   "domain": "gi.de",
+   "url": "https://gi.de/",
+   "summary": "Largest computer science specialist representation in the German-speaking area",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 19490
+  },
+  {
+   "id": "Q1634142",
+   "name": "Hugendubel",
+   "domain": "hugendubel.de",
+   "url": "https://www.hugendubel.de/",
+   "summary": "German book shop chain",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 20359
+  },
+  {
+   "id": "Q139737564",
+   "name": "Kan Box",
+   "domain": "kan.org.il",
+   "url": "https://www.kan.org.il/lobby/kan-box/",
+   "summary": "Video on demand service from the Israeli Public Broadcasting Corporation",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 21017
+  },
+  {
+   "id": "Q139545855",
+   "name": "Libro.fm store",
+   "domain": "libro.fm",
+   "url": "https://libro.fm/",
+   "summary": "Drm-free digital audiobook store and streaming service operated by Libro.fm SPC",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 21136
+  },
+  {
+   "id": "Q48818046",
+   "name": "Fanatical",
+   "domain": "fanatical.com",
+   "url": "https://www.fanatical.com/",
+   "summary": "Digital storefront for buying video game and book bundles operated by Focus Multimedia Limited",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 21565
+  },
+  {
+   "id": "Q5207170",
+   "name": "Dacast",
+   "domain": "dacast.com",
+   "url": "https://www.dacast.com/",
+   "summary": "American business to business online video platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 21830
+  },
+  {
+   "id": "Q116453953",
+   "name": "digitec.ch",
+   "domain": "digitec.ch",
+   "url": "https://www.digitec.ch/fr",
+   "summary": "Online store",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 22045
+  },
+  {
+   "id": "Q117305747",
+   "name": "Hulu Japan",
+   "domain": "hulu.jp",
+   "url": "https://www.hulu.jp/",
+   "summary": "Japanese video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 22053
+  },
+  {
+   "id": "Q130309629",
+   "name": "KT Spot",
+   "domain": "gamecity.ne.jp",
+   "url": "https://www.gamecity.ne.jp/ktspot/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 22071
+  },
+  {
+   "id": "Q10432273",
+   "name": "Bokus",
+   "domain": "bokus.com",
+   "url": "https://www.bokus.com/",
+   "summary": "Swedish online bookshop",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "se"
+   ],
+   "rank": 22073
+  },
+  {
+   "id": "Q2688579",
+   "name": "Dumpert",
+   "domain": "dumpert.nl",
+   "url": "https://www.dumpert.nl/",
+   "summary": "Dutch video and photo sharing website",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 23338
+  },
+  {
+   "id": "Q7395748",
+   "name": "JioSaavn",
+   "domain": "jiosaavn.com",
+   "url": "https://www.jiosaavn.com/",
+   "summary": "Indian music streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "in"
+   ],
+   "rank": 23616
+  },
+  {
+   "id": "Q16672735",
+   "name": "ricardo.ch",
+   "domain": "ricardo.ch",
+   "url": "https://www.ricardo.ch/",
+   "summary": "Swiss online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ch"
+   ],
+   "rank": 23668
+  },
+  {
+   "id": "Q22907444",
+   "name": "OfferUp",
+   "domain": "offerup.com",
+   "url": "https://offerup.com/",
+   "summary": "American online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 23776
+  },
+  {
+   "id": "Q123384147",
+   "name": "Art of Problem Solving",
+   "domain": "artofproblemsolving.com",
+   "url": "https://artofproblemsolving.com/",
+   "summary": "Educational website, focused on mathematics",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 24280
+  },
+  {
+   "id": "Q102226715",
+   "name": "Lumni",
+   "domain": "lumni.fr",
+   "url": "https://www.lumni.fr/",
+   "summary": "French-language educational website",
+   "activities": [
+    "learning"
+   ],
+   "countries": [],
+   "rank": 24500
+  },
+  {
+   "id": "Q95929737",
+   "name": "Zenni Optical",
+   "domain": "zennioptical.com",
+   "url": "https://www.zennioptical.com/",
+   "summary": "Online eye glasses retalier",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 26053
+  },
+  {
+   "id": "Q96359095",
+   "name": "Okko",
+   "domain": "okko.tv",
+   "url": "https://okko.tv/",
+   "summary": "Russian streaming service",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 26412
+  },
+  {
+   "id": "Q108934318",
+   "name": "Audius",
+   "domain": "audius.co",
+   "url": "https://audius.co/",
+   "summary": "Listed on Wikidata as a music streaming service.",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 26541
+  },
+  {
+   "id": "Q28502393",
+   "name": "EDpuzzle",
+   "domain": "edpuzzle.com",
+   "url": "https://edpuzzle.com/",
+   "summary": "Web platform for creating interactive video lessons",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 26799
+  },
+  {
+   "id": "Q113659629",
+   "name": "Angel Studios",
+   "domain": "angel.com",
+   "url": "https://www.angel.com/",
+   "summary": "American video streaming service and media company",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 26988
+  },
+  {
+   "id": "Q60851537",
+   "name": "Joom",
+   "domain": "joom.com",
+   "url": "https://www.joom.com/",
+   "summary": "Latvian e-commerce marketplace and mobile app",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "lv"
+   ],
+   "rank": 28272
+  },
+  {
+   "id": "Q4051696",
+   "name": "Tradera",
+   "domain": "tradera.com",
+   "url": "https://www.tradera.com/",
+   "summary": "Online marketplace in Stockholm, Sweden",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "se"
+   ],
+   "rank": 28667
+  },
+  {
+   "id": "Q96359402",
+   "name": "Homeland Security Digital Library",
+   "domain": "hsdl.org",
+   "url": "https://www.hsdl.org/",
+   "summary": "Listed on Wikidata as a digital library.",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 28972
+  },
+  {
+   "id": "Q27150174",
+   "name": "Peerspace",
+   "domain": "peerspace.com",
+   "url": "https://www.peerspace.com/",
+   "summary": "US-based events management enterprise",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 29126
+  },
+  {
+   "id": "Q135470904",
+   "name": "Psychology.org",
+   "domain": "psychology.org",
+   "url": "https://www.psychology.org/",
+   "summary": "American mental health and psychology career education website and resource hub",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 29139
+  },
+  {
+   "id": "Q11691781",
+   "name": "Polona",
+   "domain": "polona.pl",
+   "url": "https://polona.pl/",
+   "summary": "Polish digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 29408
+  },
+  {
+   "id": "Q60744060",
+   "name": "Boomplay",
+   "domain": "boomplay.com",
+   "url": "https://www.boomplay.com/",
+   "summary": "Music streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "ng"
+   ],
+   "rank": 29475
+  },
+  {
+   "id": "Q16172136",
+   "name": "Qoo10.jp",
+   "domain": "qoo10.jp",
+   "url": "https://www.qoo10.jp/",
+   "summary": "Singaporean multinational e-commerce platform",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "sg"
+   ],
+   "rank": 30136
+  },
+  {
+   "id": "Q111182314",
+   "name": "ZAIKO",
+   "domain": "zaiko.io",
+   "url": "https://zaiko.io/",
+   "summary": "Livestreaming platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 30600
+  },
+  {
+   "id": "Q10689456",
+   "name": "TV4 Play",
+   "domain": "tv4play.se",
+   "url": "https://www.tv4play.se/",
+   "summary": "Swedish video streaming service by TV4 Media",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "se"
+   ],
+   "rank": 30666
+  },
+  {
+   "id": "Q116453982",
+   "name": "Galaxus",
+   "domain": "galaxus.ch",
+   "url": "https://www.galaxus.ch/fr",
+   "summary": "Online store in Switzerland",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 31027
+  },
+  {
+   "id": "Q109544635",
+   "name": "GOAT",
+   "domain": "goat.com",
+   "url": "https://www.goat.com/",
+   "summary": "American online clothing platform",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 31463
+  },
+  {
+   "id": "Q124041149",
+   "name": "Presto Music",
+   "domain": "prestomusic.com",
+   "url": "https://www.prestomusic.com/",
+   "summary": "UK streaming and ecommerce site for recordings, sheet music, books, instruments",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 31789
+  },
+  {
+   "id": "Q97658635",
+   "name": "Lamoda",
+   "domain": "lamoda.ru",
+   "url": "https://lamoda.ru/",
+   "summary": "Russian online clothing store",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 32079
+  },
+  {
+   "id": "Q63386904",
+   "name": "DLive",
+   "domain": "dlive.tv",
+   "url": "https://dlive.tv/",
+   "summary": "Video live streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 32096
+  },
+  {
+   "id": "Q51328854",
+   "name": "ZEE5",
+   "domain": "zee5.com",
+   "url": "https://www.zee5.com/",
+   "summary": "Indian video on demand service run by Zee Entertainment Enterprises",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "in"
+   ],
+   "rank": 32607
+  },
+  {
+   "id": "Q11935495",
+   "name": "Vinted",
+   "domain": "vinted.com",
+   "url": "https://www.vinted.com/",
+   "summary": "Lithuanian online second-hand fashion marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "lt"
+   ],
+   "rank": 32668
+  },
+  {
+   "id": "Q933290",
+   "name": "Project Runeberg",
+   "domain": "runeberg.org",
+   "url": "https://runeberg.org/",
+   "summary": "Digital cultural archive initiative that publishes free electronic versions of books significant to the culture and history of the Nordic countries",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "se"
+   ],
+   "rank": 33773
+  },
+  {
+   "id": "Q113961498",
+   "name": "Cotton On Kids",
+   "domain": "cottonon.com",
+   "url": "https://cottonon.com/AU/cottononkids/",
+   "summary": "Australian-based kids clothing brand",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "au"
+   ],
+   "rank": 33947
+  },
+  {
+   "id": "Q127164126",
+   "name": "Rue du Commerce website",
+   "domain": "rueducommerce.fr",
+   "url": "https://www.rueducommerce.fr/",
+   "summary": "Online sales website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 34078
+  },
+  {
+   "id": "Q63121152",
+   "name": "The Criterion Channel",
+   "domain": "criterionchannel.com",
+   "url": "https://www.criterionchannel.com/",
+   "summary": "American streaming video on demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 34225
+  },
+  {
+   "id": "Q368256",
+   "name": "mora",
+   "domain": "mora.jp",
+   "url": "https://mora.jp/",
+   "summary": "Japanese online music and video store",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 34621
+  },
+  {
+   "id": "Q53710272",
+   "name": "Atresplayer",
+   "domain": "atresplayer.com",
+   "url": "https://www.atresplayer.com/",
+   "summary": "Spanish video-on-demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 35530
+  },
+  {
+   "id": "Q2644526",
+   "name": "Wehkamp",
+   "domain": "wehkamp.nl",
+   "url": "https://www.wehkamp.nl/",
+   "summary": "Dutch online retailer for fashion, home & living and beauty",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 35845
+  },
+  {
+   "id": "Q1121300",
+   "name": "comparis.ch",
+   "domain": "comparis.ch",
+   "url": "https://www.comparis.ch/",
+   "summary": "Swiss provider of online price comparisons with independent tariff and service comparisons in the areas of health insurance, finance, insurance, telecommunications, real estate, and vehicles",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ch"
+   ],
+   "rank": 36010
+  },
+  {
+   "id": "Q119713660",
+   "name": "Kitapyurdu",
+   "domain": "kitapyurdu.com",
+   "url": "https://www.kitapyurdu.com/",
+   "summary": "Online bookshop in Turkey",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "tr"
+   ],
+   "rank": 36882
+  },
+  {
+   "id": "Q459615",
+   "name": "Projekt Gutenberg-DE",
+   "domain": "projekt-gutenberg.org",
+   "url": "https://www.projekt-gutenberg.org/",
+   "summary": "Free digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 37269
+  },
+  {
+   "id": "Q115788513",
+   "name": "Boomkat",
+   "domain": "boomkat.com",
+   "url": "https://boomkat.com/",
+   "summary": "Online music store",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 37402
+  },
+  {
+   "id": "Q108454954",
+   "name": "Airiti Library",
+   "domain": "airitilibrary.com",
+   "url": "https://www.airitilibrary.com/",
+   "summary": "Listed on Wikidata as a digital library.",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 38942
+  },
+  {
+   "id": "Q54863641",
+   "name": "Shopee",
+   "domain": "shopee.com",
+   "url": "https://shopee.com/",
+   "summary": "Singaporean e-commerce company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "sg"
+   ],
+   "rank": 39419
+  },
+  {
+   "id": "Q131389898",
+   "name": "J.W. Pepper & Son, Inc.",
+   "domain": "jwpepper.com",
+   "url": "https://www.jwpepper.com/",
+   "summary": "Online sheet music retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 40455
+  },
+  {
+   "id": "Q56605738",
+   "name": "Arcanum Newspapers",
+   "domain": "arcanum.com",
+   "url": "https://www.arcanum.com/",
+   "summary": "Hungarian digital library of newspapers",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "hu"
+   ],
+   "rank": 40551
+  },
+  {
+   "id": "Q2946113",
+   "name": "Centre Virtuel de la Connaissance sur l'Europe",
+   "domain": "cvce.eu",
+   "url": "https://www.cvce.eu/",
+   "summary": "Research organisation maintaining a digital library on European integration",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "lu"
+   ],
+   "rank": 41078
+  },
+  {
+   "id": "Q137766630",
+   "name": "Superprof",
+   "domain": "superprof.fr",
+   "url": "https://www.superprof.fr/",
+   "summary": "Platform connecting students with tutors for in-home and online lessons",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 41204
+  },
+  {
+   "id": "Q4943303",
+   "name": "Bookshare",
+   "domain": "bookshare.org",
+   "url": "https://www.bookshare.org/",
+   "summary": "Digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 41332
+  },
+  {
+   "id": "Q28137015",
+   "name": "Shudder",
+   "domain": "shudder.com",
+   "url": "https://www.shudder.com/",
+   "summary": "Online streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 41537
+  },
+  {
+   "id": "Q105047698",
+   "name": "Zvuk",
+   "domain": "zvuk.com",
+   "url": "https://zvuk.com/",
+   "summary": "Online digital streaming platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 41772
+  },
+  {
+   "id": "Q1948478",
+   "name": "OLX",
+   "domain": "olx.com.br",
+   "url": "https://www.olx.com.br/",
+   "summary": "Online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 41993
+  },
+  {
+   "id": "Q109342830",
+   "name": "Migu",
+   "domain": "migu.cn",
+   "url": "https://www.migu.cn/",
+   "summary": "Online video platform developed by China Mobile",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 42124
+  },
+  {
+   "id": "Q2931869",
+   "name": "CPAC",
+   "domain": "cpac.ca",
+   "url": "https://www.cpac.ca/en",
+   "summary": "Canadian parliamentary broadcaster",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "ca"
+   ],
+   "rank": 42347
+  },
+  {
+   "id": "Q17085896",
+   "name": "TickPick",
+   "domain": "tickpick.com",
+   "url": "https://www.tickpick.com/",
+   "summary": "Online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 42481
+  },
+  {
+   "id": "Q137926152",
+   "name": "WMF Onlineshop",
+   "domain": "wmf.com",
+   "url": "https://www.wmf.com/de/de/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 43124
+  },
+  {
+   "id": "Q1140429",
+   "name": "State Historical Museum",
+   "domain": "shm.ru",
+   "url": "https://shm.ru/",
+   "summary": "National history museum in Moscow, Russia",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 43552
+  },
+  {
+   "id": "Q22906706",
+   "name": "Mango Languages",
+   "domain": "mangolanguages.com",
+   "url": "https://mangolanguages.com/",
+   "summary": "American online language-learning service",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 43747
+  },
+  {
+   "id": "Q131553572",
+   "name": "Daft.ie",
+   "domain": "daft.ie",
+   "url": "https://www.daft.ie/",
+   "summary": "Irish online property marketplace founded in 1997; largest property listings portal in Ireland for rentals, sales, and commercial property",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ie"
+   ],
+   "rank": 44273
+  },
+  {
+   "id": "Q125935004",
+   "name": "autoscout24.ch",
+   "domain": "autoscout24.ch",
+   "url": "https://www.autoscout24.ch/",
+   "summary": "Marketplace website for buying and selling used and new cars in Switzerland",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ch"
+   ],
+   "rank": 45027
+  },
+  {
+   "id": "Q17017926",
+   "name": "Poetry Archive",
+   "domain": "poetryarchive.org",
+   "url": "https://www.poetryarchive.org/",
+   "summary": "Organization",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 45977
+  },
+  {
+   "id": "Q21041454",
+   "name": "Curiosity Stream",
+   "domain": "curiositystream.com",
+   "url": "https://curiositystream.com/",
+   "summary": "American video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 46892
+  },
+  {
+   "id": "Q27431235",
+   "name": "D&R",
+   "domain": "dr.com.tr",
+   "url": "https://www.dr.com.tr/",
+   "summary": "Music and book store in Turkey",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "tr"
+   ],
+   "rank": 47068
+  },
+  {
+   "id": "Q105997629",
+   "name": "Free Readings",
+   "domain": "wolnelektury.pl",
+   "url": "https://wolnelektury.pl/",
+   "summary": "Digital library publishing mainly in Polish e-books and audiobooks from public domain and under free licenses",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 49055
+  },
+  {
+   "id": "Q111685101",
+   "name": "National Science and Technology Library",
+   "domain": "nstl.gov.cn",
+   "url": "https://www.nstl.gov.cn/",
+   "summary": "Library in China",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 49211
+  },
+  {
+   "id": "Q66362605",
+   "name": "Dtube",
+   "domain": "d.tube",
+   "url": "https://d.tube/",
+   "summary": "Decentralized video streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 49519
+  },
+  {
+   "id": "Q110889404",
+   "name": "Caseking",
+   "domain": "caseking.de",
+   "url": "https://www.caseking.de/",
+   "summary": "German online PC shop",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 49964
+  },
+  {
+   "id": "Q17021043",
+   "name": "SonyLIV",
+   "domain": "sonyliv.com",
+   "url": "https://www.sonyliv.com/",
+   "summary": "An Indian general entertainment, video on demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "in"
+   ],
+   "rank": 50501
+  },
+  {
+   "id": "Q142176473",
+   "name": "Onlyfarms",
+   "domain": "onlyfarms.gg",
+   "url": "https://onlyfarms.gg/",
+   "summary": "Online marketplace for in-game currency, items and services for video games",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 50714
+  },
+  {
+   "id": "Q22127352",
+   "name": "AWA",
+   "domain": "awa.fm",
+   "url": "https://awa.fm/",
+   "summary": "Music streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 51321
+  },
+  {
+   "id": "Q2077687",
+   "name": "Runivers",
+   "domain": "runivers.ru",
+   "url": "https://runivers.ru/",
+   "summary": "Russian culture and history website",
+   "activities": [
+    "books",
+    "learning"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 51661
+  },
+  {
+   "id": "Q28913240",
+   "name": "Online Library Alexei Komarov",
+   "domain": "ilibrary.ru",
+   "url": "https://ilibrary.ru/",
+   "summary": "Digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 51664
+  },
+  {
+   "id": "Q79060822",
+   "name": "This is Why I'm Broke",
+   "domain": "thisiswhyimbroke.com",
+   "url": "https://www.thisiswhyimbroke.com/",
+   "summary": "Online shopping website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 51922
+  },
+  {
+   "id": "Q19744919",
+   "name": "Vidio",
+   "domain": "vidio.com",
+   "url": "https://www.vidio.com/",
+   "summary": "Indonesian subscription video-on-demand over-the-top streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "id"
+   ],
+   "rank": 52376
+  },
+  {
+   "id": "Q110053013",
+   "name": "Auchan Retail Russia",
+   "domain": "auchan.ru",
+   "url": "https://www.auchan.ru/",
+   "summary": "Chain of stores in Russia, a subsidiary of French retail",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 53156
+  },
+  {
+   "id": "Q136653949",
+   "name": "Spotahome",
+   "domain": "spotahome.com",
+   "url": "https://www.spotahome.com/",
+   "summary": "Online platform specializing in mid-to-long-term rentals, for students and professionals",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 53215
+  },
+  {
+   "id": "Q3148847",
+   "name": "ImWerden",
+   "domain": "imwerden.de",
+   "url": "https://imwerden.de/",
+   "summary": "Online library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 53312
+  },
+  {
+   "id": "Q134316814",
+   "name": "Giggster",
+   "domain": "giggster.com",
+   "url": "https://giggster.com/",
+   "summary": "American online marketplace for renting film, photo and event locations",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 53766
+  },
+  {
+   "id": "Q18643770",
+   "name": "Stan",
+   "domain": "stan.com.au",
+   "url": "https://www.stan.com.au/",
+   "summary": "Australian streaming company",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "au"
+   ],
+   "rank": 55537
+  },
+  {
+   "id": "Q42871747",
+   "name": "AUTODOC",
+   "domain": "autodoc.de",
+   "url": "https://www.autodoc.de/",
+   "summary": "Online shop for auto parts",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 56159
+  },
+  {
+   "id": "Q134963097",
+   "name": "Infinity+",
+   "domain": "mediasetinfinity.es",
+   "url": "https://www.mediasetinfinity.es/infinity-plus",
+   "summary": "Spanish video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "es"
+   ],
+   "rank": 56358
+  },
+  {
+   "id": "Q113016424",
+   "name": "Biblioteka Nauki",
+   "domain": "bibliotekanauki.pl",
+   "url": "https://bibliotekanauki.pl/",
+   "summary": "Database of Polish scientific publications",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 56469
+  },
+  {
+   "id": "Q16934133",
+   "name": "TeachEngineering",
+   "domain": "teachengineering.org",
+   "url": "https://www.teachengineering.org/",
+   "summary": "Online digital library for K-12 engineering curriculum",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 56820
+  },
+  {
+   "id": "Q16588578",
+   "name": "player.pl",
+   "domain": "player.pl",
+   "url": "https://player.pl/",
+   "summary": "Polish video on demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 56974
+  },
+  {
+   "id": "Q28136991",
+   "name": "Tencent Video",
+   "domain": "wetv.vip",
+   "url": "https://wetv.vip/",
+   "summary": "Chinese over-the-top subscription video-on-demand streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 57468
+  },
+  {
+   "id": "Q20715068",
+   "name": "Shift",
+   "domain": "shift.com",
+   "url": "https://shift.com/",
+   "summary": "Shift is an online, peer-to-peer, marketplace for buying and selling used cars.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 58642
+  },
+  {
+   "id": "Q110964352",
+   "name": "Bergfreunde.de",
+   "domain": "bergfreunde.de",
+   "url": "https://www.bergfreunde.de/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 59821
+  },
+  {
+   "id": "Q110253378",
+   "name": "Eapteka",
+   "domain": "eapteka.ru",
+   "url": "https://www.eapteka.ru/",
+   "summary": "Russian pharmacy chain",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 59967
+  },
+  {
+   "id": "Q19855346",
+   "name": "Shuge",
+   "domain": "shuge.org",
+   "url": "https://shuge.org/",
+   "summary": "Online Digital Library of Antique Books",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 62886
+  },
+  {
+   "id": "Q124069412",
+   "name": "Policy Commons",
+   "domain": "policycommons.net",
+   "url": "https://policycommons.net/",
+   "summary": "Database of grey literature",
+   "activities": [
+    "learning"
+   ],
+   "countries": [],
+   "rank": 63079
+  },
+  {
+   "id": "Q111385238",
+   "name": "SkyShowtime",
+   "domain": "skyshowtime.com",
+   "url": "https://www.skyshowtime.com/",
+   "summary": "Streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 63945
+  },
+  {
+   "id": "Q71207116",
+   "name": "Likee",
+   "domain": "likee.video",
+   "url": "https://likee.video/",
+   "summary": "Short video app",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 64793
+  },
+  {
+   "id": "Q65214282",
+   "name": "yakaboo.ua",
+   "domain": "yakaboo.ua",
+   "url": "https://www.yakaboo.ua/",
+   "summary": "Ukrainian online bookstore",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ua"
+   ],
+   "rank": 65012
+  },
+  {
+   "id": "Q12194101",
+   "name": "Al-Maktaba Al-Shamela",
+   "domain": "shamela.ws",
+   "url": "https://shamela.ws/",
+   "summary": "Digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 65175
+  },
+  {
+   "id": "Q45787277",
+   "name": "EarthArXiv",
+   "domain": "eartharxiv.org",
+   "url": "https://eartharxiv.org/",
+   "summary": "Preprint server for the earth sciences",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 65322
+  },
+  {
+   "id": "Q55390991",
+   "name": "Daraz",
+   "domain": "daraz.com.bd",
+   "url": "https://www.daraz.com.bd/",
+   "summary": "E-commerce site in South Asia",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 65594
+  },
+  {
+   "id": "Q113371997",
+   "name": "24S",
+   "domain": "24s.com",
+   "url": "https://www.24s.com/",
+   "summary": "Luxury fashion e-commerce website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 66816
+  },
+  {
+   "id": "Q103277689",
+   "name": "Ertflix",
+   "domain": "ertflix.gr",
+   "url": "https://www.ertflix.gr/",
+   "summary": "Video player service of the Hellenic Broadcasting Corporation",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "gr"
+   ],
+   "rank": 67198
+  },
+  {
+   "id": "Q105623640",
+   "name": "AMC+",
+   "domain": "amcplus.com",
+   "url": "https://www.amcplus.com/",
+   "summary": "Video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 67275
+  },
+  {
+   "id": "Q22909454",
+   "name": "ToursByLocals",
+   "domain": "toursbylocals.com",
+   "url": "https://www.toursbylocals.com/",
+   "summary": "Canadian online marketplace for private tours with local guides",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ca"
+   ],
+   "rank": 67758
+  },
+  {
+   "id": "Q131684429",
+   "name": "Legiit",
+   "domain": "legiit.com",
+   "url": "https://legiit.com/",
+   "summary": "American marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 67849
+  },
+  {
+   "id": "Q24589928",
+   "name": "UFC Fight Pass",
+   "domain": "ufcfightpass.com",
+   "url": "https://ufcfightpass.com/",
+   "summary": "UFC MMA events",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 70798
+  },
+  {
+   "id": "Q23786473",
+   "name": "funk",
+   "domain": "funk.net",
+   "url": "https://www.funk.net/",
+   "summary": "German VOD platform jointly operated by ARD & ZDF",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 70817
+  },
+  {
+   "id": "Q122751504",
+   "name": "Curbside Classic",
+   "domain": "curbsideclassic.com",
+   "url": "https://www.curbsideclassic.com/",
+   "summary": "Online magazine",
+   "activities": [
+    "learning"
+   ],
+   "countries": [],
+   "rank": 72777
+  },
+  {
+   "id": "Q1892752",
+   "name": "Marc O’Polo",
+   "domain": "marc-o-polo.com",
+   "url": "https://www.marc-o-polo.com/",
+   "summary": "Swedish-German fashion label",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 75852
+  },
+  {
+   "id": "Q48956287",
+   "name": "Youla",
+   "domain": "youla.ru",
+   "url": "https://youla.ru/",
+   "summary": "Listed on Wikidata as a online marketplace.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 76802
+  },
+  {
+   "id": "Q125981507",
+   "name": "TikTok Shop",
+   "domain": "tiktokshop.com",
+   "url": "https://www.tiktokshop.com/",
+   "summary": "Social commerce marketplace integrated into TikTok",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 76852
+  },
+  {
+   "id": "Q65063687",
+   "name": "meWATCH",
+   "domain": "mewatch.sg",
+   "url": "https://www.mewatch.sg/",
+   "summary": "Singaporean digital video on demand service brand owned by Mediacorp",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 77119
+  },
+  {
+   "id": "Q128265812",
+   "name": "Propstore",
+   "domain": "propstore.com",
+   "url": "https://propstore.com/",
+   "summary": "Online marketplace selling movie props and posters",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us",
+    "gb"
+   ],
+   "rank": 78247
+  },
+  {
+   "id": "Q99510081",
+   "name": "TV5Monde+",
+   "domain": "tv5mondeplus.com",
+   "url": "https://www.tv5mondeplus.com/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "ca",
+    "fr"
+   ],
+   "rank": 78384
+  },
+  {
+   "id": "Q4689448",
+   "name": "SOOP",
+   "domain": "sooplive.co.kr",
+   "url": "https://www.sooplive.co.kr/",
+   "summary": "South Korean internet streaming platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 78875
+  },
+  {
+   "id": "Q42298270",
+   "name": "Tutti.ch",
+   "domain": "tutti.ch",
+   "url": "https://www.tutti.ch/",
+   "summary": "Swiss online marketplace (classifieds)",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ch"
+   ],
+   "rank": 80891
+  },
+  {
+   "id": "Q116987545",
+   "name": "VidLii",
+   "domain": "vidlii.com",
+   "url": "https://www.vidlii.com/",
+   "summary": "Video sharing website designed to resemble early YouTube",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 81711
+  },
+  {
+   "id": "Q99266223",
+   "name": "InternetUrok",
+   "domain": "interneturok.ru",
+   "url": "https://interneturok.ru/",
+   "summary": "Educational portal for schoolchildren",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 84213
+  },
+  {
+   "id": "Q100997959",
+   "name": "1+1 video",
+   "domain": "1plus1.video",
+   "url": "https://1plus1.video/",
+   "summary": "Ukrainian provider of on-demand Internet streaming media and Internet live TV service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 84570
+  },
+  {
+   "id": "Q6084252",
+   "name": "Çiçeksepeti",
+   "domain": "ciceksepeti.com",
+   "url": "https://www.ciceksepeti.com/",
+   "summary": "Online florist and gift retailer operating in Turkey",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "tr"
+   ],
+   "rank": 85849
+  },
+  {
+   "id": "Q70464563",
+   "name": "Triller TV",
+   "domain": "fite.tv",
+   "url": "https://www.fite.tv/",
+   "summary": "American combat sports streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 85851
+  },
+  {
+   "id": "Q97946931",
+   "name": "USGS ScienceBase",
+   "domain": "sciencebase.gov",
+   "url": "https://sciencebase.gov/",
+   "summary": "Digital repository in the USGS",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 86259
+  },
+  {
+   "id": "Q138494374",
+   "name": "Makeship",
+   "domain": "makeship.com",
+   "url": "https://www.makeship.com/",
+   "summary": "Canadian toy company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ca"
+   ],
+   "rank": 87393
+  },
+  {
+   "id": "Q11898185",
+   "name": "Tori.fi",
+   "domain": "tori.fi",
+   "url": "https://www.tori.fi/",
+   "summary": "Online marketplace in Finland",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fi"
+   ],
+   "rank": 91802
+  },
+  {
+   "id": "Q30897186",
+   "name": "European Digital Mathematics Library",
+   "domain": "eudml.org",
+   "url": "https://eudml.org/",
+   "summary": "Listed on Wikidata as a digital library.",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "fi"
+   ],
+   "rank": 91890
+  },
+  {
+   "id": "Q28734634",
+   "name": "rohlik.cz",
+   "domain": "rohlik.cz",
+   "url": "https://www.rohlik.cz/",
+   "summary": "Czech online grocery delivery service",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "cz"
+   ],
+   "rank": 92134
+  },
+  {
+   "id": "Q138655373",
+   "name": "Impel Properties",
+   "domain": "impelproperties.com",
+   "url": "https://www.impelproperties.com/",
+   "summary": "Ghanaian online real estate marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "gh"
+   ],
+   "rank": 92409
+  },
+  {
+   "id": "Q110101575",
+   "name": "Codashop",
+   "domain": "codashop.com",
+   "url": "https://www.codashop.com/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 92910
+  },
+  {
+   "id": "Q1531559",
+   "name": "Global Anabaptist Mennonite Encyclopedia Online",
+   "domain": "gameo.org",
+   "url": "https://gameo.org/",
+   "summary": "Encyclopedia (2005-)",
+   "activities": [
+    "learning"
+   ],
+   "countries": [],
+   "rank": 102385
+  },
+  {
+   "id": "Q66264234",
+   "name": "RCTI+",
+   "domain": "rctiplus.com",
+   "url": "https://www.rctiplus.com/",
+   "summary": "Indonesian over-the-top advertising video on demand streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "id"
+   ],
+   "rank": 104642
+  },
+  {
+   "id": "Q135216012",
+   "name": "FloSports",
+   "domain": "flosports.tv",
+   "url": "https://www.flosports.tv/",
+   "summary": "Video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 104690
+  },
+  {
+   "id": "Q30737517",
+   "name": "Molotov TV",
+   "domain": "molotov.tv",
+   "url": "https://www.molotov.tv/",
+   "summary": "French streaming television service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 104953
+  },
+  {
+   "id": "Q19311988",
+   "name": "YouNow",
+   "domain": "younow.com",
+   "url": "https://www.younow.com/",
+   "summary": "American live broadcasting service company",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 105001
+  },
+  {
+   "id": "Q108083561",
+   "name": "RTL Play",
+   "domain": "rtlplay.be",
+   "url": "https://www.rtlplay.be/",
+   "summary": "Streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "be"
+   ],
+   "rank": 106202
+  },
+  {
+   "id": "Q65061366",
+   "name": "IDAGIO",
+   "domain": "idagio.com",
+   "url": "https://www.idagio.com/",
+   "summary": "German classical music streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 106224
+  },
+  {
+   "id": "Q133733423",
+   "name": "SFD",
+   "domain": "sfd.pl",
+   "url": "https://www.sfd.pl/",
+   "summary": "Polish chain of stores with dietary supplements and nutrients",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 106761
+  },
+  {
+   "id": "Q123655125",
+   "name": "My Jewellery",
+   "domain": "my-jewellery.com",
+   "url": "https://www.my-jewellery.com/de/",
+   "summary": "Dutch jewelry brand and store chain",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "be",
+    "de"
+   ],
+   "rank": 108349
+  },
+  {
+   "id": "Q11713678",
+   "name": "Polsat Box Go",
+   "domain": "polsatboxgo.pl",
+   "url": "https://polsatboxgo.pl/",
+   "summary": "Polish video on demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 108588
+  },
+  {
+   "id": "Q56283300",
+   "name": "Picarto",
+   "domain": "picarto.tv",
+   "url": "https://picarto.tv/",
+   "summary": "Live streaming platform targeting creative artists",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 109546
+  },
+  {
+   "id": "Q28187024",
+   "name": "Joox",
+   "domain": "joox.com",
+   "url": "https://www.joox.com/",
+   "summary": "Music streaming service developed by Tencent",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 112446
+  },
+  {
+   "id": "Q24256518",
+   "name": "Rekhta",
+   "domain": "rekhta.org",
+   "url": "https://www.rekhta.org/",
+   "summary": "Urdu-language literary website",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 114077
+  },
+  {
+   "id": "Q115788489",
+   "name": "Norman Records",
+   "domain": "normanrecords.com",
+   "url": "https://www.normanrecords.com/",
+   "summary": "Online music store",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 115712
+  },
+  {
+   "id": "Q135654109",
+   "name": "Collaborator",
+   "domain": "collaborator.pro",
+   "url": "https://collaborator.pro/",
+   "summary": "Digital PR and content distribution marketplace connecting advertisers with publishers",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ee"
+   ],
+   "rank": 117167
+  },
+  {
+   "id": "Q905322",
+   "name": "Digital Literary Academy",
+   "domain": "pim.hu",
+   "url": "https://pim.hu/dia/",
+   "summary": "Hungarian digital library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "hu"
+   ],
+   "rank": 125239
+  },
+  {
+   "id": "Q137183884",
+   "name": "Luckyscent",
+   "domain": "luckyscent.com",
+   "url": "https://www.luckyscent.com/",
+   "summary": "Online perfume shop",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 125834
+  },
+  {
+   "id": "Q24949432",
+   "name": "Wynk Limited",
+   "domain": "wynk.in",
+   "url": "https://wynk.in/",
+   "summary": "Listed on Wikidata as a music streaming service.",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "in"
+   ],
+   "rank": 128108
+  },
+  {
+   "id": "Q18246842",
+   "name": "Viaplay",
+   "domain": "viaplay.com",
+   "url": "https://www.viaplay.com/",
+   "summary": "Nordic video streaming service by Viaplay Group",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "se"
+   ],
+   "rank": 129331
+  },
+  {
+   "id": "Q60755826",
+   "name": "Lenstore",
+   "domain": "lenstore.co.uk",
+   "url": "https://www.lenstore.co.uk/",
+   "summary": "Online optical retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 129383
+  },
+  {
+   "id": "Q137219289",
+   "name": "Compari.Ro",
+   "domain": "compari.ro",
+   "url": "https://www.compari.ro/",
+   "summary": "Romanian comparison shopping website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 129664
+  },
+  {
+   "id": "Q110884448",
+   "name": "New Play Exchange",
+   "domain": "newplayexchange.org",
+   "url": "https://newplayexchange.org/",
+   "summary": "Digital library of play scripts by living writers",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 131321
+  },
+  {
+   "id": "Q6351951",
+   "name": "Kaleidescape",
+   "domain": "kaleidescape.com",
+   "url": "https://www.kaleidescape.com/",
+   "summary": "American home streaming media system designer",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 137715
+  },
+  {
+   "id": "Q137897313",
+   "name": "Treatwell",
+   "domain": "treatwell.fr",
+   "url": "https://www.treatwell.fr/",
+   "summary": "Hair and beauty booking platform",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "it",
+    "ch",
+    "at",
+    "gr",
+    "pt",
+    "fr",
+    "gb",
+    "de",
+    "ie",
+    "es",
+    "be",
+    "lt"
+   ],
+   "rank": 139133
+  },
+  {
+   "id": "Q65091634",
+   "name": "Hello Molly",
+   "domain": "hellomolly.com",
+   "url": "https://www.hellomolly.com/",
+   "summary": "Australian women's clothing retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 139582
+  },
+  {
+   "id": "Q31841225",
+   "name": "waipu.tv",
+   "domain": "waipu.tv",
+   "url": "https://www.waipu.tv/",
+   "summary": "German Internet television and video-on-demand platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 143753
+  },
+  {
+   "id": "Q113237874",
+   "name": "Merchbar",
+   "domain": "merchbar.com",
+   "url": "https://www.merchbar.com/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 144254
+  },
+  {
+   "id": "Q65090033",
+   "name": "DressBarn",
+   "domain": "dressbarn.com",
+   "url": "https://www.dressbarn.com/",
+   "summary": "Women’s clothing store chain",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 146785
+  },
+  {
+   "id": "Q111095434",
+   "name": "Encuentra24",
+   "domain": "encuentra24.com",
+   "url": "https://encuentra24.com/",
+   "summary": "Panamanian online marketplace company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "pa"
+   ],
+   "rank": 151126
+  },
+  {
+   "id": "Q62338567",
+   "name": "Japan Search",
+   "domain": "jpsearch.go.jp",
+   "url": "https://jpsearch.go.jp/",
+   "summary": "Portal to digital archives of Japanese culture and history",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 151599
+  },
+  {
+   "id": "Q55642193",
+   "name": "Schwab Network",
+   "domain": "schwabnetwork.com",
+   "url": "https://schwabnetwork.com/",
+   "summary": "Broadcast channel streaming financial news and education content",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 153685
+  },
+  {
+   "id": "Q106512204",
+   "name": "Natuurtijdschriften",
+   "domain": "natuurtijdschriften.nl",
+   "url": "https://natuurtijdschriften.nl/",
+   "summary": "Repository of Dutch natural history journals",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 154405
+  },
+  {
+   "id": "Q218520",
+   "name": "Zoll-Auktion",
+   "domain": "zoll-auktion.de",
+   "url": "https://www.zoll-auktion.de/",
+   "summary": "German term: an Auction of the Federal Customs Administration in Germany on the Internet",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 162824
+  },
+  {
+   "id": "Q104842222",
+   "name": "AG Jeans",
+   "domain": "agjeans.com",
+   "url": "https://agjeans.com/",
+   "summary": "American clothing company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 163426
+  },
+  {
+   "id": "Q138464459",
+   "name": "Motoblouz",
+   "domain": "motoblouz.com",
+   "url": "https://www.motoblouz.com/",
+   "summary": "French e-commerce selling motorcycle equipment",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 164474
+  },
+  {
+   "id": "Q21769876",
+   "name": "Qatar Digital Library",
+   "domain": "qdl.qa",
+   "url": "https://www.qdl.qa/",
+   "summary": "Digital library with topics related to Qatar",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "qa"
+   ],
+   "rank": 167607
+  },
+  {
+   "id": "Q120000386",
+   "name": "Solid Starts",
+   "domain": "solidstarts.com",
+   "url": "https://solidstarts.com/",
+   "summary": "American educational organization",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 171894
+  },
+  {
+   "id": "Q140007559",
+   "name": "Pass-Education.fr",
+   "domain": "pass-education.fr",
+   "url": "https://www.pass-education.fr/",
+   "summary": "French online educational resource platform",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 172299
+  },
+  {
+   "id": "Q123535847",
+   "name": "Vitaminstore",
+   "domain": "vitaminstore.nl",
+   "url": "https://www.vitaminstore.nl/",
+   "summary": "Dutch dietary supplement store chain",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 176035
+  },
+  {
+   "id": "Q25509446",
+   "name": "DIGAR",
+   "domain": "digar.ee",
+   "url": "https://www.digar.ee/arhiiv",
+   "summary": "Digital library/archive, operated by National Library of Estonia",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "ee"
+   ],
+   "rank": 183385
+  },
+  {
+   "id": "Q120717332",
+   "name": "Ozone",
+   "domain": "ozone.bg",
+   "url": "https://www.ozone.bg/",
+   "summary": "Bulgarian online retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 186467
+  },
+  {
+   "id": "Q138497085",
+   "name": "Flevy",
+   "domain": "flevy.com",
+   "url": "https://flevy.com/",
+   "summary": "Online marketplace for business templates, consulting frameworks, and financial models",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 187044
+  },
+  {
+   "id": "Q111040562",
+   "name": "FLO",
+   "domain": "music-flo.com",
+   "url": "https://www.music-flo.com/",
+   "summary": "South Korean music streaming service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "kr"
+   ],
+   "rank": 195947
+  },
+  {
+   "id": "Q141623199",
+   "name": "MobiMatter",
+   "domain": "mobimatter.com",
+   "url": "https://mobimatter.com/",
+   "summary": "Travel eSIM provider offering plans from multiple vetted carriers, based in Abu Dhabi",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ae"
+   ],
+   "rank": 198167
+  },
+  {
+   "id": "Q97357888",
+   "name": "Binge",
+   "domain": "binge.com.au",
+   "url": "https://binge.com.au/",
+   "summary": "Australian streaming service owned by Foxtel",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "au"
+   ],
+   "rank": 198228
+  },
+  {
+   "id": "Q9170762",
+   "name": "Digital Library of the University of Wrocław",
+   "domain": "bibliotekacyfrowa.pl",
+   "url": "https://www.bibliotekacyfrowa.pl/",
+   "summary": "Library",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 198494
+  },
+  {
+   "id": "Q85845827",
+   "name": "Dr. Jart+",
+   "domain": "drjart.com",
+   "url": "https://drjart.com/",
+   "summary": "South Korean skin care brand",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 201564
+  },
+  {
+   "id": "Q85885303",
+   "name": "Price",
+   "domain": "price.com.hk",
+   "url": "https://www.price.com.hk/",
+   "summary": "Hong Kong website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 205885
+  },
+  {
+   "id": "Q132753922",
+   "name": "Oneplay",
+   "domain": "oneplay.cz",
+   "url": "https://www.oneplay.cz/",
+   "summary": "Czech subscription video on demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "cz"
+   ],
+   "rank": 209218
+  },
+  {
+   "id": "Q105607921",
+   "name": "Play",
+   "domain": "play.tv",
+   "url": "https://www.play.tv/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "be"
+   ],
+   "rank": 209407
+  },
+  {
+   "id": "Q136524444",
+   "name": "apodiscounter",
+   "domain": "apodiscounter.de",
+   "url": "https://www.apodiscounter.de/",
+   "summary": "Apodiscounter is an online pharmacy brand with an online shop and part of the apo.com Group, a pan-European health tech company based near Leipzig, Germany",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 209409
+  },
+  {
+   "id": "Q125345974",
+   "name": "MyDeal",
+   "domain": "mydeal.com.au",
+   "url": "https://www.mydeal.com.au/",
+   "summary": "E-commerce platform operating as an online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "au"
+   ],
+   "rank": 210325
+  },
+  {
+   "id": "Q85740146",
+   "name": "aha",
+   "domain": "aha.video",
+   "url": "https://www.aha.video/",
+   "summary": "Telugu web series and movies",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "in"
+   ],
+   "rank": 214660
+  },
+  {
+   "id": "Q135273478",
+   "name": "UpScrolled",
+   "domain": "upscrolled.com",
+   "url": "https://upscrolled.com/",
+   "summary": "Social network",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "au"
+   ],
+   "rank": 215688
+  },
+  {
+   "id": "Q28957086",
+   "name": "Yubo",
+   "domain": "yubo.live",
+   "url": "https://yubo.live/en",
+   "summary": "French social networking app",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 219376
+  },
+  {
+   "id": "Q134397376",
+   "name": "Jeffers",
+   "domain": "jefferspet.com",
+   "url": "https://www.jefferspet.com/",
+   "summary": "Retailer of veterinary products for pets, horses, & livestock",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 221422
+  },
+  {
+   "id": "Q13515705",
+   "name": "South Asian American Digital Archive",
+   "domain": "saada.org",
+   "url": "https://www.saada.org/",
+   "summary": "Organization",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 226622
+  },
+  {
+   "id": "Q30325134",
+   "name": "Rare Carat",
+   "domain": "rarecarat.com",
+   "url": "https://www.rarecarat.com/",
+   "summary": "American online retailer of natural and lab-grown diamonds, engagement rings, and fine jewelry",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 228432
+  },
+  {
+   "id": "Q27908053",
+   "name": "VidAngel",
+   "domain": "vidangel.com",
+   "url": "https://www.vidangel.com/",
+   "summary": "Video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 231771
+  },
+  {
+   "id": "Q120968273",
+   "name": "idus",
+   "domain": "idus.com",
+   "url": "https://www.idus.com/",
+   "summary": "Korean e-commerce platform",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 231861
+  },
+  {
+   "id": "Q115818881",
+   "name": "DoITPoMS",
+   "domain": "doitpoms.ac.uk",
+   "url": "https://www.doitpoms.ac.uk/",
+   "summary": "Free online website for the teaching and learning of Materials Science",
+   "activities": [
+    "learning"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 244591
+  },
+  {
+   "id": "Q116457859",
+   "name": "SPWN",
+   "domain": "spwn.jp",
+   "url": "https://spwn.jp/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies",
+    "shopping"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 245346
+  },
+  {
+   "id": "Q5275765",
+   "name": "DigitalNZ",
+   "domain": "digitalnz.org",
+   "url": "https://digitalnz.org/",
+   "summary": "Aggregator for New Zealand digitised content",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "nz"
+   ],
+   "rank": 249875
+  },
+  {
+   "id": "Q118134711",
+   "name": "tabii",
+   "domain": "tabii.com",
+   "url": "https://www.tabii.com/",
+   "summary": "TRT's international digital platform",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "tr"
+   ],
+   "rank": 251705
+  },
+  {
+   "id": "Q109455507",
+   "name": "Laftel",
+   "domain": "laftel.net",
+   "url": "https://laftel.net/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "kr"
+   ],
+   "rank": 253929
+  },
+  {
+   "id": "Q1775043",
+   "name": "Kulturformidlingen Norrøne Tekster og Kvad",
+   "domain": "heimskringla.no",
+   "url": "https://heimskringla.no/",
+   "summary": "Listed on Wikidata as a digital library.",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "no"
+   ],
+   "rank": 257423
+  },
+  {
+   "id": "Q97350308",
+   "name": "Modian",
+   "domain": "modian.com",
+   "url": "https://www.modian.com/",
+   "summary": "Crowdfunding platform",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 257669
+  },
+  {
+   "id": "Q126082164",
+   "name": "Asna",
+   "domain": "asna.ru",
+   "url": "https://www.asna.ru/",
+   "summary": "Russian online pharmacy",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 258284
+  },
+  {
+   "id": "Q116172638",
+   "name": "Fietsenwinkel.nl",
+   "domain": "fietsenwinkel.nl",
+   "url": "https://www.fietsenwinkel.nl/",
+   "summary": "Dutch bicycle shop chain and online retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 258617
+  },
+  {
+   "id": "Q2540516",
+   "name": "Greenstone",
+   "domain": "greenstone.org",
+   "url": "https://www.greenstone.org/",
+   "summary": "Software tools for digital library collections",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "nz"
+   ],
+   "rank": 259900
+  },
+  {
+   "id": "Q124843099",
+   "name": "Winkelstraat.nl",
+   "domain": "winkelstraat.nl",
+   "url": "https://www.winkelstraat.nl/",
+   "summary": "Dutch e-commerce fashion platform that was founded in 2012",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "be"
+   ],
+   "rank": 263746
+  },
+  {
+   "id": "Q110138162",
+   "name": "Leonardo",
+   "domain": "leonardo.ru",
+   "url": "https://leonardo.ru/",
+   "summary": "Russian retail company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 264899
+  },
+  {
+   "id": "Q97277401",
+   "name": "Kuper",
+   "domain": "sbermarket.ru",
+   "url": "https://sbermarket.ru/",
+   "summary": "Russian online delivery service",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 268751
+  },
+  {
+   "id": "Q86734881",
+   "name": "MadeiraMadeira",
+   "domain": "madeiramadeira.com.br",
+   "url": "https://www.madeiramadeira.com.br/",
+   "summary": "Furniture store chain in Brazil",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "br"
+   ],
+   "rank": 271671
+  },
+  {
+   "id": "Q135799744",
+   "name": "Plvideo",
+   "domain": "plvideo.ru",
+   "url": "https://plvideo.ru/",
+   "summary": "Listed on Wikidata as a online video platform.",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 274022
+  },
+  {
+   "id": "Q107017204",
+   "name": "WOW Presents Plus",
+   "domain": "wowpresentsplus.com",
+   "url": "https://www.wowpresentsplus.com/",
+   "summary": "Streaming service owned by World of Wonder",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 274672
+  },
+  {
+   "id": "Q3443273",
+   "name": "Rougier & Plé",
+   "domain": "rougier-ple.fr",
+   "url": "https://www.rougier-ple.fr/",
+   "summary": "French retail chain of art supplies and creative hobby products",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 279688
+  },
+  {
+   "id": "Q125228576",
+   "name": "The Yetee",
+   "domain": "theyetee.com",
+   "url": "https://theyetee.com/",
+   "summary": "American online t-shirt retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 280919
+  },
+  {
+   "id": "Q7220504",
+   "name": "Project Ben-Yehuda",
+   "domain": "benyehuda.org",
+   "url": "https://benyehuda.org/",
+   "summary": "Digital library of Hebrew writings",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "il"
+   ],
+   "rank": 286966
+  },
+  {
+   "id": "Q134799249",
+   "name": "Mirlo",
+   "domain": "mirlo.space",
+   "url": "https://mirlo.space/",
+   "summary": "American online music distributor",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 288052
+  },
+  {
+   "id": "Q140406740",
+   "name": "Houfy",
+   "domain": "houfy.com",
+   "url": "https://www.houfy.com/",
+   "summary": "Fee-free vacation rental direct booking marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 290338
+  },
+  {
+   "id": "Q122808693",
+   "name": "All Arts",
+   "domain": "allarts.org",
+   "url": "https://www.allarts.org/",
+   "summary": "American television channel",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 290436
+  },
+  {
+   "id": "Q110835088",
+   "name": "Mandolin",
+   "domain": "mandolin.com",
+   "url": "https://mandolin.com/",
+   "summary": "US digital platform for streaming musicians etc. in live performances",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 291326
+  },
+  {
+   "id": "Q110034939",
+   "name": "TVOE",
+   "domain": "tvoe.ru",
+   "url": "https://tvoe.ru/",
+   "summary": "Chain of clothing stores",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 295651
+  },
+  {
+   "id": "Q126045030",
+   "name": "Tiny Rituals",
+   "domain": "tinyrituals.co",
+   "url": "https://tinyrituals.co/",
+   "summary": "Jewelry website",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 297060
+  },
+  {
+   "id": "Q6837816",
+   "name": "Michigan eLibrary",
+   "domain": "mel.org",
+   "url": "https://mel.org/",
+   "summary": "U.S. state of Michigan's digital library for Michigan residents",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 300158
+  },
+  {
+   "id": "Q139496910",
+   "name": "Tendance Parfums",
+   "domain": "tendance-parfums.com",
+   "url": "https://www.tendance-parfums.com/",
+   "summary": "French online retailer specializing in perfumes and cosmetics, operated by SARL ODYSSEUS-PARISIENNE",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 301617
+  },
+  {
+   "id": "Q105287172",
+   "name": "MahoganyBooks",
+   "domain": "mahoganybooks.com",
+   "url": "https://www.mahoganybooks.com/",
+   "summary": "Independent bookstore in Washington, D.C.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 301744
+  },
+  {
+   "id": "Q51955019",
+   "name": "BEIC Digital Library",
+   "domain": "beic.it",
+   "url": "https://www.beic.it/",
+   "summary": "Digital library of the Biblioteca Europea di Informazione e Cultura Foundation, Milan",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "it"
+   ],
+   "rank": 303163
+  },
+  {
+   "id": "Q93169355",
+   "name": "Cinando",
+   "domain": "cinando.com",
+   "url": "https://cinando.com/",
+   "summary": "Online film database and professional networking service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 304731
+  },
+  {
+   "id": "Q136746402",
+   "name": "LOWYA",
+   "domain": "low-ya.com",
+   "url": "https://www.low-ya.com/",
+   "summary": "Listed on Wikidata as a online shop.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 306288
+  },
+  {
+   "id": "Q101646588",
+   "name": "Girlfriend",
+   "domain": "podrygka.ru",
+   "url": "https://www.podrygka.ru/",
+   "summary": "Russian chain of cosmetic stores",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 306730
+  },
+  {
+   "id": "Q122392269",
+   "name": "FloMarket",
+   "domain": "flomarket.com",
+   "url": "https://flomarket.com/",
+   "summary": "Listed on Wikidata as a online marketplace.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 306778
+  },
+  {
+   "id": "Q120765170",
+   "name": "Gizmogo",
+   "domain": "gizmogo.com",
+   "url": "https://www.gizmogo.com/",
+   "summary": "Online marketplace for consumers to sell used electronic devices",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 310505
+  },
+  {
+   "id": "Q56489925",
+   "name": "Pro Wrestling Tees",
+   "domain": "prowrestlingtees.com",
+   "url": "https://www.prowrestlingtees.com/",
+   "summary": "Internet retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 313026
+  },
+  {
+   "id": "Q124304528",
+   "name": "Clicktrans",
+   "domain": "clicktrans.pl",
+   "url": "https://clicktrans.pl/",
+   "summary": "Polish company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 316028
+  },
+  {
+   "id": "Q65468915",
+   "name": "electrocd",
+   "domain": "electrocd.com",
+   "url": "https://electrocd.com/",
+   "summary": "Online store and database focused on electroacoustic music",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ca"
+   ],
+   "rank": 316194
+  },
+  {
+   "id": "Q17073086",
+   "name": "Opendesk",
+   "domain": "opendesk.cc",
+   "url": "https://www.opendesk.cc/",
+   "summary": "Virtual furniture shop with downloadable design files",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 317209
+  },
+  {
+   "id": "Q135486553",
+   "name": "Huutokaupat.com",
+   "domain": "huutokaupat.com",
+   "url": "https://huutokaupat.com/",
+   "summary": "Finnish online auction platform",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fi"
+   ],
+   "rank": 318743
+  },
+  {
+   "id": "Q84556547",
+   "name": "Olusegun Oke library",
+   "domain": "lautech.edu.ng",
+   "url": "https://www.lautech.edu.ng/",
+   "summary": "Academic library in Nigeria.",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "ng"
+   ],
+   "rank": 322565
+  },
+  {
+   "id": "Q20983099",
+   "name": "New Japan Pro Wrestling World",
+   "domain": "njpwworld.com",
+   "url": "https://www.njpwworld.com/",
+   "summary": "Subscription-based video streaming service of NJPW",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 328172
+  },
+  {
+   "id": "Q135643282",
+   "name": "bedkingdom",
+   "domain": "bedkingdom.co.uk",
+   "url": "https://www.bedkingdom.co.uk/",
+   "summary": "UK online bed, mattress, and furniture retailer founded in 2013",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 330049
+  },
+  {
+   "id": "Q25105543",
+   "name": "Claro Musica",
+   "domain": "claromusica.com",
+   "url": "https://www.claromusica.com/",
+   "summary": "Music streaming platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "mx"
+   ],
+   "rank": 331396
+  },
+  {
+   "id": "Q140756545",
+   "name": "Timesaver.gg",
+   "domain": "timesaver.gg",
+   "url": "https://timesaver.gg/",
+   "summary": "Online marketplace for video game boosting and in-game services",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 337702
+  },
+  {
+   "id": "Q1710830",
+   "name": "traktorpool",
+   "domain": "traktorpool.de",
+   "url": "https://www.traktorpool.de/",
+   "summary": "Online marketplace for brand new and used agricultural machinery",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 338679
+  },
+  {
+   "id": "Q130547426",
+   "name": "craftpix.net",
+   "domain": "craftpix.net",
+   "url": "https://craftpix.net/",
+   "summary": "Website for distributing game assets",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 341475
+  },
+  {
+   "id": "Q83878485",
+   "name": "Minnesota Digital Library",
+   "domain": "mndigital.org",
+   "url": "https://mndigital.org/",
+   "summary": "Regional digital library in the United States, and service hub for DPLA",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 343443
+  },
+  {
+   "id": "Q130325432",
+   "name": "HURR",
+   "domain": "hurrcollective.com",
+   "url": "https://www.hurrcollective.com/",
+   "summary": "British company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "gb"
+   ],
+   "rank": 344188
+  },
+  {
+   "id": "Q127421312",
+   "name": "VALUE BOOKS",
+   "domain": "valuebooks.jp",
+   "url": "https://www.valuebooks.jp/",
+   "summary": "Japanese online bookshop",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 346858
+  },
+  {
+   "id": "Q128033893",
+   "name": "Maison 123",
+   "domain": "maison123.com",
+   "url": "https://www.maison123.com/",
+   "summary": "French women's clothing retailer",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 355087
+  },
+  {
+   "id": "Q5456448",
+   "name": "fizy",
+   "domain": "fizy.com",
+   "url": "https://fizy.com/",
+   "summary": "Music Streaming Service and Digital Music Platform",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 366219
+  },
+  {
+   "id": "Q28684197",
+   "name": "Mirrativ",
+   "domain": "mirrativ.com",
+   "url": "https://www.mirrativ.com/",
+   "summary": "Listed on Wikidata as a online video platform.",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 367956
+  },
+  {
+   "id": "Q141495104",
+   "name": "tantis.pl",
+   "domain": "tantis.pl",
+   "url": "https://tantis.pl/",
+   "summary": "Polish online bookshop based in Bielsko-Biała",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "pl"
+   ],
+   "rank": 368169
+  },
+  {
+   "id": "Q29476140",
+   "name": "VisionDirect Australia",
+   "domain": "visiondirect.com.au",
+   "url": "https://www.visiondirect.com.au/",
+   "summary": "Eyewear E-commerce",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "au"
+   ],
+   "rank": 368240
+  },
+  {
+   "id": "Q137667959",
+   "name": "Big Berkey Water Filters",
+   "domain": "bigberkeywaterfilters.com",
+   "url": "https://www.bigberkeywaterfilters.com/",
+   "summary": "American e-commerce retailer of gravity water filtration systems",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 369268
+  },
+  {
+   "id": "Q97237171",
+   "name": "Vision+",
+   "domain": "visionplus.id",
+   "url": "https://visionplus.id/",
+   "summary": "Indonesian over-the-top subscription video-on-demand streaming service",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "id"
+   ],
+   "rank": 370113
+  },
+  {
+   "id": "Q135208287",
+   "name": "MyVideo",
+   "domain": "myvideo.net.tw",
+   "url": "https://www.myvideo.net.tw/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 370283
+  },
+  {
+   "id": "Q141207960",
+   "name": "Nihaojewelry",
+   "domain": "nihaojewelry.com",
+   "url": "https://www.nihaojewelry.com/",
+   "summary": "B2B fashion jewelry e-commerce platform",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "cn"
+   ],
+   "rank": 373614
+  },
+  {
+   "id": "Q17144066",
+   "name": "Ticket Liquidator",
+   "domain": "ticketliquidator.com",
+   "url": "https://www.ticketliquidator.com/",
+   "summary": "Online marketplace for live entertainment tickets",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 373668
+  },
+  {
+   "id": "Q141987639",
+   "name": "praktiker.de",
+   "domain": "praktiker.de",
+   "url": "https://www.praktiker.de/",
+   "summary": "German DIY online marketplace",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 380303
+  },
+  {
+   "id": "Q135215973",
+   "name": "FloBikes",
+   "domain": "flobikes.com",
+   "url": "https://www.flobikes.com/",
+   "summary": "Video streaming service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 382963
+  },
+  {
+   "id": "Q16626245",
+   "name": "Animation Digital Network",
+   "domain": "animationdigitalnetwork.com",
+   "url": "https://animationdigitalnetwork.com/",
+   "summary": "French platform and anime distributor",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 384927
+  },
+  {
+   "id": "Q24702346",
+   "name": "Technikboerse",
+   "domain": "technikboerse.com",
+   "url": "https://www.technikboerse.com/",
+   "summary": "Technikboerse.com, the market place for second-hand tractors, farm equipment, agricultural machinery, construction machinery & forestry technology.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 388337
+  },
+  {
+   "id": "Q83878453",
+   "name": "Digital Maine Repository",
+   "domain": "digitalmaine.com",
+   "url": "https://digitalmaine.com/",
+   "summary": "Regional digital library in the United States, and service hub for DPLA",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 390023
+  },
+  {
+   "id": "Q132087381",
+   "name": "Monsieur TSHIRT",
+   "domain": "monsieurtshirt.com",
+   "url": "https://monsieurtshirt.com/",
+   "summary": "French e-commerce company specialized in personalized apparel and gifts",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 390646
+  },
+  {
+   "id": "Q4837690",
+   "name": "BabelNet",
+   "domain": "babelnet.org",
+   "url": "https://babelnet.org/",
+   "summary": "Multilingual knowledge graph, semantic network and encyclopedic dictionary",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 393989
+  },
+  {
+   "id": "Q81218607",
+   "name": "NodeTube",
+   "domain": "newtube.app",
+   "url": "https://newtube.app/",
+   "summary": "Open source video-sharing service",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [],
+   "rank": 396270
+  },
+  {
+   "id": "Q103848331",
+   "name": "LOVE REPUBLIC",
+   "domain": "loverepublic.ru",
+   "url": "https://loverepublic.ru/",
+   "summary": "Clothing brand and retail chain",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 401589
+  },
+  {
+   "id": "Q55695263",
+   "name": "PTS+",
+   "domain": "ptsplus.tv",
+   "url": "https://www.ptsplus.tv/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "tw"
+   ],
+   "rank": 403811
+  },
+  {
+   "id": "Q96181236",
+   "name": "Alugha",
+   "domain": "alugha.com",
+   "url": "https://alugha.com/",
+   "summary": "German video-hosting platform",
+   "activities": [
+    "streaming"
+   ],
+   "countries": [
+    "de"
+   ],
+   "rank": 410366
+  },
+  {
+   "id": "Q137810413",
+   "name": "Toei Tokusatsu Fan Club",
+   "domain": "tokusatsu-fc.jp",
+   "url": "https://tokusatsu-fc.jp/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 416540
+  },
+  {
+   "id": "Q131832887",
+   "name": "Ecopedia",
+   "domain": "ecopedia.be",
+   "url": "https://www.ecopedia.be/",
+   "summary": "Flemish website",
+   "activities": [
+    "learning"
+   ],
+   "countries": [],
+   "rank": 417401
+  },
+  {
+   "id": "Q111886390",
+   "name": "Vilgain",
+   "domain": "aktin.cz",
+   "url": "https://aktin.cz/",
+   "summary": "Czech nutrition and supplements company",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "cz"
+   ],
+   "rank": 422269
+  },
+  {
+   "id": "Q96413017",
+   "name": "Urban Movie Channel",
+   "domain": "allblk.tv",
+   "url": "https://allblk.tv/",
+   "summary": "Internet video on demand service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 425091
+  },
+  {
+   "id": "Q142213450",
+   "name": "Zoomcar.fr",
+   "domain": "zoomcar.fr",
+   "url": "https://zoomcar.fr/",
+   "summary": "French online classifieds platform for used vehicles sold by professionals",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fr"
+   ],
+   "rank": 425149
+  },
+  {
+   "id": "Q125847540",
+   "name": "SMG Swiss Marketplace Group AG",
+   "domain": "swissmarketplace.group",
+   "url": "https://swissmarketplace.group/",
+   "summary": "SMG Swiss Marketplace Group AG is a Swiss company that operates various Internet platforms, in particular virtual marketplaces.",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "ch"
+   ],
+   "rank": 426868
+  },
+  {
+   "id": "Q85775536",
+   "name": "Lafayette 148",
+   "domain": "lafayette148ny.com",
+   "url": "https://www.lafayette148ny.com/",
+   "summary": "American fashion house",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 429632
+  },
+  {
+   "id": "Q100250512",
+   "name": "Exxen",
+   "domain": "exxen.com",
+   "url": "https://www.exxen.com/",
+   "summary": "Turkish content platform and production company",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "tr"
+   ],
+   "rank": 430814
+  },
+  {
+   "id": "Q109409656",
+   "name": "The Traditional Tune Archive",
+   "domain": "tunearch.org",
+   "url": "https://tunearch.org/",
+   "summary": "Searchable digital library of traditional music",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 433492
+  },
+  {
+   "id": "Q110815495",
+   "name": "gorin.jp",
+   "domain": "gorin.jp",
+   "url": "https://gorin.jp/",
+   "summary": "Japanese video streaming services",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 435358
+  },
+  {
+   "id": "Q131675265",
+   "name": "RTS Planeta",
+   "domain": "rtsplaneta.rs",
+   "url": "https://rtsplaneta.rs/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "rs"
+   ],
+   "rank": 437481
+  },
+  {
+   "id": "Q109182488",
+   "name": "University of Maiduguri Library",
+   "domain": "unimaid.edu.ng",
+   "url": "https://www.unimaid.edu.ng/",
+   "summary": "Academic Library in Nigeria",
+   "activities": [
+    "books"
+   ],
+   "countries": [
+    "ng"
+   ],
+   "rank": 442192
+  },
+  {
+   "id": "Q137394256",
+   "name": "Historic Images",
+   "domain": "historicimages.com",
+   "url": "https://historicimages.com/",
+   "summary": "Online press photo shop",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 442572
+  },
+  {
+   "id": "Q28721140",
+   "name": "Booky.fi",
+   "domain": "booky.fi",
+   "url": "https://www.booky.fi/",
+   "summary": "Finnish online bookstore",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "fi"
+   ],
+   "rank": 450008
+  },
+  {
+   "id": "Q104655621",
+   "name": "TRT İzle",
+   "domain": "trtizle.com",
+   "url": "https://www.trtizle.com/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "tr"
+   ],
+   "rank": 458044
+  },
+  {
+   "id": "Q7073092",
+   "name": "Magenta TV (Greece)",
+   "domain": "magentatv.gr",
+   "url": "https://www.magentatv.gr/",
+   "summary": "Greek pay television services",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "gr"
+   ],
+   "rank": 461197
+  },
+  {
+   "id": "Q23782025",
+   "name": "Academy of the Punjab in North America",
+   "domain": "apnaorg.com",
+   "url": "https://apnaorg.com/",
+   "summary": "An online Digital Library",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 464213
+  },
+  {
+   "id": "Q115921600",
+   "name": "Learn Jazz Standards",
+   "domain": "learnjazzstandards.com",
+   "url": "https://www.learnjazzstandards.com/",
+   "summary": "Learn Jazz Standards is a blog, podcast, and videos geared towards helping you become a better jazz musician",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 472203
+  },
+  {
+   "id": "Q50828580",
+   "name": "Web umenia",
+   "domain": "webumenia.sk",
+   "url": "https://www.webumenia.sk/",
+   "summary": "Online catalogue of artworks",
+   "activities": [
+    "books"
+   ],
+   "countries": [],
+   "rank": 473892
+  },
+  {
+   "id": "Q138632800",
+   "name": "Freelancer.nl",
+   "domain": "freelancer.nl",
+   "url": "https://freelancer.nl/",
+   "summary": "Dutch online platform that connects freelancers and clients",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [],
+   "rank": 476624
+  },
+  {
+   "id": "Q138789733",
+   "name": "WellBefore",
+   "domain": "wellbefore.com",
+   "url": "https://wellbefore.com/",
+   "summary": "American medical supply retailer based in Dallas, Texas",
+   "activities": [
+    "shopping"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 482759
+  },
+  {
+   "id": "Q107274256",
+   "name": "Takflix",
+   "domain": "takflix.com",
+   "url": "https://takflix.com/",
+   "summary": "Listed on Wikidata as a video streaming service.",
+   "activities": [
+    "movies"
+   ],
+   "countries": [],
+   "rank": 490951
+  },
+  {
+   "id": "Q65231138",
+   "name": "Elisa Viihde",
+   "domain": "elisaviihde.fi",
+   "url": "https://elisaviihde.fi/",
+   "summary": "Finnish entertainment service",
+   "activities": [
+    "movies"
+   ],
+   "countries": [
+    "fi"
+   ],
+   "rank": 496256
+  }
+ ]
+}

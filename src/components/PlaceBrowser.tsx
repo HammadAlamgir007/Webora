@@ -2,13 +2,13 @@
 
 import React, { useState } from "react";
 import { COUNTRIES, type CountryCode } from "@/data/activities";
-import type { Place } from "@/data/places";
+import type { Listing } from "@/data/listing";
 import { PlaceGrid } from "./PlaceCard";
 
 const CONDITIONS = [
-  { id: "free", label: "Free to use", test: (p: Place) => p.cost === "Free" || p.cost === "Free + paid" },
-  { id: "browser", label: "No installing", test: (p: Place) => p.offers.includes("In browser") },
-  { id: "downloads", label: "Offers downloads", test: (p: Place) => Boolean(p.downloads) },
+  { id: "free", label: "Free to use", test: (p: Listing) => p.cost === "Free" || p.cost === "Free + paid" },
+  { id: "browser", label: "No installing", test: (p: Listing) => p.offers.includes("In browser") },
+  { id: "downloads", label: "Offers downloads", test: (p: Listing) => Boolean(p.downloads) },
 ];
 
 const chip = (active: boolean) =>
@@ -23,7 +23,7 @@ export function PlaceBrowser({
   places,
   groupByCountry = false,
 }: {
-  places: Place[];
+  places: Listing[];
   groupByCountry?: boolean;
 }) {
   const [active, setActive] = useState<string[]>([]);

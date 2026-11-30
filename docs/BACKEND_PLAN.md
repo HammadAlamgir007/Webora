@@ -1,6 +1,18 @@
 # Webora backend plan
 
-Goal: store website data in a database, check it, and show verified listings on the site. Nothing here is built yet.
+Goal: store website data in a database, check it, and show it on the site.
+
+## Status on 30 Nov 2026
+
+Built for **Supabase** (see [SUPABASE_SETUP.md](SUPABASE_SETUP.md)), using its REST API in place of Drizzle:
+
+- Tables and access rules: `supabase/migrations/`; data upload: `supabase/seed.sql`.
+- Import: Wikidata plus the Majestic rank, screened by `scripts/data/blocklist.mjs` and a link check, saved to `data/seed/open-listings.json`.
+- Reading: `src/server/listings.ts`; API at `/api/suggest`, `/api/listings` and `/api/submissions`.
+- Review: done in the Supabase Table Editor.
+- Imported listings **are shown before a person has checked them**, labelled "Not yet checked". This relaxes the rule in section 4.
+
+Not built: a review screen of our own, Curlie import, scheduled link checks. The sections below are the original plan; further sources are in [DATA_SOURCES.md](DATA_SOURCES.md).
 
 ## 1. Data providers
 

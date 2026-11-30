@@ -1,6 +1,6 @@
 /** Turns a sentence like "free books in Japan" into places to visit. */
 import { ACTIVITIES, COUNTRIES, type ActivitySlug, type CountryCode } from "@/data/activities";
-import { PLACES, type Place } from "@/data/places";
+import type { Listing } from "@/data/listing";
 import { comparePlaces } from "./rank-places";
 
 export interface Intent {
@@ -15,9 +15,9 @@ export interface Intent {
 
 export interface PlaceResults {
   /** Places for the chosen country, or every match when none was named. */
-  local: Place[];
+  local: Listing[];
   /** International places, only filled when a country was named. */
-  international: Place[];
+  international: Listing[];
   /** Conditions skipped because nothing satisfied them. */
   skipped: string[];
 }
@@ -70,24 +70,25 @@ export function parseIntent(query: string): Intent {
 }
 
 /** How many of the visitor's words describe this place. */
-function relevance(place: Place, words: string[]) {
+function relevance(place: Listing, words: string[]) {
   const text = [place.name, place.domain, ...place.offers].join(" ").toLowerCase();
   return words.filter((w) => text.includes(w.replace(/s$/, ""))).length;
 }
 
-export function findPlaces(intent: Intent): PlaceResults {
+/** Picks and orders the places in `all` that answer the visitor. */
+export function findPlaces(intent: Intent, all: Listing[]): PlaceResults {
   const { activities, country, words } = intent;
-  const inActivity = (p: Place) => p.activities.some((a) => activities.includes(a));
+  const inActivity = (p: Listing) => p.activities.some((a) => activities.includes(a));
 
-  let pool: Place[];
-  if (activities.length) pool = PLACES.filter(inActivity);
-  else if (country) pool = PLACES.filter((p) => p.countries?.includes(country));
-  else pool = PLACES.filter((p) => relevance(p, words) > 0);
+  let pool: Listing[];
+  if (activities.length) pool = all.filter(inActivity);
+  else if (country) pool = all.filter((p) => p.countries?.includes(country));
+  else pool = all.filter((p) => relevance(p, words) > 0);
 
   if (country) pool = pool.filter((p) => !p.countries || p.countries.includes(country));
 
   const skipped: string[] = [];
-  const narrow = (wanted: boolean, test: (p: Place) => boolean, label: string) => {
+  const narrow = (wanted: boolean, test: (p: Listing) => boolean, label: string) => {
     if (!wanted || pool.length === 0) return;
     const next = pool.filter(test);
     if (next.length) pool = next;
@@ -97,7 +98,7 @@ export function findPlaces(intent: Intent): PlaceResults {
   narrow(intent.noInstall, (p) => p.offers.includes("In browser"), "no installing");
   narrow(intent.wantsDownload, (p) => Boolean(p.downloads), "downloads");
 
-  const score = (p: Place) =>
+  const score = (p: Listing) =>
     relevance(p, words) + p.activities.filter((a) => activities.includes(a)).length;
   pool = [...pool].sort((a, b) => score(b) - score(a) || comparePlaces(a, b, intent));
 

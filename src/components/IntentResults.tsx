@@ -3,13 +3,14 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { getActivity, getCountry } from "@/data/activities";
-import type { Place } from "@/data/places";
+import type { Listing, ListingPage } from "@/data/listing";
 import type { Intent, PlaceResults } from "@/lib/intent";
+import { OpenListings } from "./OpenListings";
 import { PlaceGrid, UncheckedNote } from "./PlaceCard";
 
 const PAGE = 9;
 
-function Group({ title, places }: { title: string; places: Place[] }) {
+function Group({ title, places }: { title: string; places: Listing[] }) {
   const [all, setAll] = useState(false);
   if (places.length === 0) return null;
   return (
@@ -33,9 +34,13 @@ function Group({ title, places }: { title: string; places: Place[] }) {
 export function IntentResults({
   intent,
   results,
+  open,
+  openParams,
 }: {
   intent: Intent;
   results: PlaceResults;
+  open: ListingPage;
+  openParams: Record<string, string>;
 }) {
   const country = intent.country ? getCountry(intent.country) : undefined;
   const total = results.local.length + results.international.length;
@@ -44,7 +49,7 @@ export function IntentResults({
     <section className="max-w-7xl mx-auto px-5 md:px-8 pt-4 pb-6">
       <div className="mb-5">
         <h2 className="text-display-section text-[#141416]">
-          {total} {total === 1 ? "place" : "places"} to do it
+          {total + open.total} {total + open.total === 1 ? "place" : "places"} to do it
           {country ? ` in ${country.name}` : ""}
         </h2>
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -79,7 +84,7 @@ export function IntentResults({
         title={country ? `Based in ${country.name}` : ""}
         places={results.local}
       />
-      {country && results.local.length === 0 && (
+      {country && results.local.length === 0 && total > 0 && (
         <p className="mb-6 text-[14px] text-[#42424a]">
           We have no local website for this in {country.name} yet.
         </p>
@@ -88,6 +93,7 @@ export function IntentResults({
         title="International services (check availability)"
         places={results.international}
       />
+      <OpenListings initial={open} params={openParams} />
     </section>
   );
 }

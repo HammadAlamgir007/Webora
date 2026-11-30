@@ -40,6 +40,8 @@ export function SubmitForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submittedName, setSubmittedName] = useState("");
   const [tagline, setTagline] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const togglePlatform = (p: string) => {
     setPlatforms((prev) =>
@@ -47,15 +49,45 @@ export function SubmitForm() {
     );
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const name =
-      (form.querySelector("#web_name") as HTMLInputElement | null)?.value?.trim() ??
-      "";
-
-    setSubmittedName(name);
-    setSubmitted(true);
+    const value = (id: string) =>
+      (form.querySelector(`#${id}`) as HTMLInputElement | null)?.value.trim() ?? "";
+    setSending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: value("web_name"),
+          url: value("web_url"),
+          tagline,
+          category: value("primary_cat"),
+          subcategory: value("subcategory"),
+          maker: value("maker_name"),
+          email: value("maker_email"),
+          handle: value("maker_handle"),
+          website: value("website_confirm"),
+          disclosures: new FormData(form).getAll("disclosure"),
+          platforms,
+          pricing,
+          track,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setError(result.error ?? "Your suggestion could not be saved.");
+        return;
+      }
+      setSubmittedName(value("web_name"));
+      setSubmitted(true);
+    } catch {
+      setError("Could not reach the server. Please try again.");
+    } finally {
+      setSending(false);
+    }
   };
 
   if (submitted) {
@@ -65,30 +97,13 @@ export function SubmitForm() {
           <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-5">
             <CheckCircle2 className="w-7 h-7" />
           </div>
-          <p className="text-label-caps uppercase tracking-wider text-[#0071E3] font-semibold mb-2">
-            Submission received
-          </p>
           <h1 className="text-display-hero text-[#1D1D1F] mb-3">
-            {submittedName
-              ? `${submittedName} is in the editorial queue`
-              : "Your nomination is in the editorial queue"}
+            {submittedName ? `${submittedName} has been saved` : "Your suggestion has been saved"}
           </h1>
           <p className="text-body-md text-[#414753] max-w-lg mx-auto mb-6">
-            {track === "fasttrack"
-              ? "Fast-track review is guaranteed within 24 hours. Our editorial team will contact you with reviewer notes and verification status."
-              : "Standard human review usually completes within 48–72 hours. We will email you once the entry is verified or if we need more detail."}
+            Thanks. We check suggestions before listing them, and use your email
+            only to ask about this one.
           </p>
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 mb-8">
-            <span className="px-3 py-1 rounded-full bg-[#F5F5F7] text-label-md text-[#414753]">
-              {track === "fasttrack" ? "Fast-Track • $49" : "Standard • Free"}
-            </span>
-            <span className="px-3 py-1 rounded-full bg-[#F5F5F7] text-label-md text-[#414753]">
-              {platforms.length} platform{platforms.length === 1 ? "" : "s"}
-            </span>
-            <span className="px-3 py-1 rounded-full bg-[#F5F5F7] text-label-md text-[#414753] capitalize">
-              {pricing}
-            </span>
-          </div>
           <div className="flex flex-wrap justify-center gap-2">
             <Link
               href="/"
@@ -209,6 +224,11 @@ export function SubmitForm() {
             onSubmit={handleSubmit}
             className="bg-white rounded-[24px] p-6 md:p-8 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)] flex flex-col gap-8"
           >
+            {/* Hidden from people; automated senders fill it in. */}
+            <div className="hidden" aria-hidden="true">
+              <input id="website_confirm" tabIndex={-1} autoComplete="off" />
+            </div>
+
             {/* Step 1 */}
             <section className="flex flex-col gap-4">
               <div className="flex items-center justify-between">
@@ -418,6 +438,8 @@ export function SubmitForm() {
                   >
                     <input
                       type="checkbox"
+                      name="disclosure"
+                      value={item.id}
                       defaultChecked={item.checked}
                       className="mt-0.5 accent-[#0071E3]"
                     />
@@ -546,24 +568,22 @@ export function SubmitForm() {
             <div className="pt-5 border-t border-black/[0.05] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-[12px] text-neutral-500">
                 <Lock className="w-4 h-4 text-emerald-600" />
-                Encrypted submission · Email never displayed publicly
+                Your email is stored only to ask about this suggestion.
               </div>
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <button
-                  type="button"
-                  className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8EA] text-[#1D1D1F] text-body-sm font-medium transition-colors"
-                >
-                  Save Draft
-                </button>
-                <button
-                  type="submit"
-                  className="apple-press flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#005bb5] text-white text-body-sm font-semibold shadow-sm transition-colors"
-                >
-                  Submit to Editorial Board
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
+              <button
+                type="submit"
+                disabled={sending}
+                className="apple-press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#0071E3] hover:bg-[#005bb5] text-white text-body-sm font-semibold shadow-sm transition-colors disabled:opacity-60"
+              >
+                {sending ? "Sending…" : "Submit website"}
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
+            {error && (
+              <p role="alert" className="text-[13px] text-[#9b3f00]">
+                {error}
+              </p>
+            )}
           </form>
         </div>
 

@@ -1,15 +1,20 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { findPlaces, parseIntent } from "@/lib/intent";
 
 const PLACEHOLDERS = ["compress a PDF", "learn a language", "take notes"];
 const CHIPS = ["Read free books", "Compress a PDF", "Watch live football"];
 
 const searchHref = (query: string) => `/search?q=${encodeURIComponent(query)}`;
+
+interface Suggestion {
+  name: string;
+  domain: string;
+  url: string;
+}
 
 export function HeroSearch() {
   const router = useRouter();
@@ -24,10 +29,28 @@ export function HeroSearch() {
     return () => clearInterval(timer);
   }, []);
 
-  const suggestions = useMemo(() => {
-    if (!query.trim()) return [];
-    const { local, international } = findPlaces(parseIntent(query));
-    return [...local, ...international].slice(0, 5);
+  const [found, setFound] = useState<Suggestion[]>([]);
+  const suggestions = query.trim() ? found : [];
+
+  // Ask the server once typing pauses, and drop answers that arrive late.
+  useEffect(() => {
+    const text = query.trim();
+    if (!text) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/suggest?q=${encodeURIComponent(text)}`, {
+          signal: controller.signal,
+        });
+        if (response.ok) setFound((await response.json()).suggestions);
+      } catch {
+        // Suggestions are optional; pressing Enter still searches.
+      }
+    }, 200);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query]);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -69,7 +92,7 @@ export function HeroSearch() {
         {open && suggestions.length > 0 && (
           <ul className="absolute left-0 right-0 top-full z-30 mt-3 rounded-2xl border border-black/10 bg-white p-2 shadow-[0_24px_56px_-16px_rgba(20,20,22,0.22)]">
             {suggestions.map((place) => (
-              <li key={place.name}>
+              <li key={place.url}>
                 <a
                   href={place.url}
                   target="_blank"

@@ -2,10 +2,11 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ACTIVITIES, getActivity } from "@/data/activities";
-import { placesForActivity } from "@/data/places";
+import { curatedListings, openListings } from "@/server/listings";
 import { ListingHeader, ListingSkeleton } from "@/components/ListingHeader";
 import { PlaceBrowser } from "@/components/PlaceBrowser";
 import { UncheckedNote } from "@/components/PlaceCard";
+import { OpenListings } from "@/components/OpenListings";
 
 export function generateStaticParams() {
   return ACTIVITIES.map((activity) => ({ activity: activity.slug }));
@@ -31,6 +32,11 @@ async function ActivityListing({
   const activity = getActivity((await params).activity);
   if (!activity) notFound();
 
+  const [curated, open] = await Promise.all([
+    curatedListings(),
+    openListings({ activities: [activity.slug] }),
+  ]);
+
   return (
     <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
       <ListingHeader
@@ -46,8 +52,13 @@ async function ActivityListing({
       </ListingHeader>
       <PlaceBrowser
         key={activity.slug}
-        places={placesForActivity(activity.slug)}
+        places={curated.filter((p) => p.activities.includes(activity.slug))}
         groupByCountry={activity.slug === "shopping"}
+      />
+      <OpenListings
+        key={`open-${activity.slug}`}
+        initial={open}
+        params={{ activity: activity.slug }}
       />
     </div>
   );

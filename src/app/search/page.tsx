@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { SearchView } from "@/components/SearchView";
+import { searchListings } from "@/server/listings";
 
 export const metadata: Metadata = {
   title: "Search",
@@ -48,7 +49,22 @@ async function SearchResults({
 }) {
   const params = await searchParams;
   const q = typeof params.q === "string" ? params.q : "";
-  return <SearchView key={q} initialQuery={q} />;
+  const { intent, curated, open, openFilter } = await searchListings(q.slice(0, 200));
+  const openParams = {
+    activity: openFilter.activities?.join(",") ?? "",
+    country: openFilter.country ?? "",
+    words: openFilter.words?.join(",") ?? "",
+  };
+  return (
+    <SearchView
+      key={q}
+      initialQuery={q}
+      intent={intent}
+      places={curated}
+      open={open}
+      openParams={openParams}
+    />
+  );
 }
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {

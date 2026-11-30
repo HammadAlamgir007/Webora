@@ -2,6 +2,9 @@
   "name": "webora",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,7 +12,9 @@
     "lint": "eslint",
     "data:candidates": "node scripts/data/import-candidates.mjs",
     "data:links": "node scripts/data/check-links.mjs",
-    "data:wikidata": "node scripts/data/fetch-wikidata.mjs"
+    "data:wikidata": "node scripts/data/fetch-wikidata.mjs",
+    "data:import": "node scripts/data/import-open-listings.mjs",
+    "supabase:seed": "node scripts/supabase/make-seed.mjs"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",

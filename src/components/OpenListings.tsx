@@ -1,0 +1,65 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import type { Listing, ListingPage } from "@/data/listing";
+import { PlaceGrid } from "./PlaceCard";
+
+/** Imported websites, loaded a page at a time. */
+export function OpenListings({
+  initial,
+  params,
+}: {
+  initial: ListingPage;
+  /** The filter to send to /api/listings for further pages. */
+  params: Record<string, string>;
+}) {
+  const [items, setItems] = useState<Listing[]>(initial.items);
+  const [state, setState] = useState<"idle" | "loading" | "failed">("idle");
+
+  if (initial.total === 0) return null;
+
+  const showMore = async () => {
+    setState("loading");
+    try {
+      const search = new URLSearchParams({ ...params, offset: String(items.length) });
+      const response = await fetch(`/api/listings?${search}`);
+      if (!response.ok) throw new Error(String(response.status));
+      const page: ListingPage = await response.json();
+      setItems((current) => [...current, ...page.items]);
+      setState("idle");
+    } catch {
+      setState("failed");
+    }
+  };
+
+  return (
+    <section className="mt-12">
+      <h2 className="text-headline-lg text-[#141416] mb-1">
+        More from open data ({initial.total})
+      </h2>
+      <p className="text-[13px] text-[#71717a] mb-5">
+        Imported from Wikidata and not checked by Webora.{" "}
+        <Link href="/sources" className="underline hover:text-[#141416]">
+          About our data
+        </Link>
+      </p>
+      <PlaceGrid places={items} />
+      {items.length < initial.total && (
+        <button
+          type="button"
+          onClick={showMore}
+          disabled={state === "loading"}
+          className="apple-press mt-5 px-5 py-2.5 rounded-full bg-white border border-black/[0.08] text-[13px] font-semibold text-[#141416] cursor-pointer disabled:opacity-50"
+        >
+          {state === "loading" ? "Loading…" : "Show more"}
+        </button>
+      )}
+      {state === "failed" && (
+        <p role="alert" className="mt-3 text-[13px] text-[#9b3f00]">
+          Could not load more. Please try again.
+        </p>
+      )}
+    </section>
+  );
+}

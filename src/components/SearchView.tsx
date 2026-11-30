@@ -14,7 +14,8 @@ import {
   searchWebsites,
   type WebsiteItem,
 } from "@/data/webora-data";
-import { findPlaces, parseIntent } from "@/lib/intent";
+import type { ListingPage } from "@/data/listing";
+import type { Intent, PlaceResults } from "@/lib/intent";
 import { IntentResults } from "./IntentResults";
 
 const FILTERS = [
@@ -39,7 +40,19 @@ function matchesFilter(site: WebsiteItem, filter: Filter) {
   );
 }
 
-export function SearchView({ initialQuery }: { initialQuery: string }) {
+export function SearchView({
+  initialQuery,
+  intent,
+  places,
+  open,
+  openParams,
+}: {
+  initialQuery: string;
+  intent: Intent;
+  places: PlaceResults;
+  open: ListingPage;
+  openParams: Record<string, string>;
+}) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
   const [filter, setFilter] = useState<Filter>("All");
@@ -51,9 +64,8 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
     [initialQuery]
   );
 
-  const intent = useMemo(() => parseIntent(initialQuery), [initialQuery]);
-  const places = useMemo(() => findPlaces(intent), [intent]);
-  const hasPlaces = places.local.length + places.international.length > 0;
+  const hasPlaces =
+    places.local.length + places.international.length + open.total > 0;
   // A sentence rarely matches a tool word for word, so hide that empty list.
   const showTools = !hasPlaces || baseResults.length > 0;
 
@@ -143,7 +155,13 @@ export function SearchView({ initialQuery }: { initialQuery: string }) {
       </section>
 
       {hasPlaces && (
-        <IntentResults key={initialQuery} intent={intent} results={places} />
+        <IntentResults
+          key={initialQuery}
+          intent={intent}
+          results={places}
+          open={open}
+          openParams={openParams}
+        />
       )}
 
       {showTools && (

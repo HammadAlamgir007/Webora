@@ -1,12 +1,11 @@
 import React from "react";
 import { ArrowUpRight, Download, MapPin } from "lucide-react";
-import { getCountry } from "@/data/activities";
-import type { Place } from "@/data/places";
+import type { Listing } from "@/data/listing";
 
-export function PlaceCard({ place }: { place: Place }) {
-  const availability = place.countries
-    ?.map((code) => getCountry(code)?.name)
-    .join(", ");
+export function PlaceCard({ place }: { place: Listing }) {
+  const names = place.countryNames ?? [];
+  const availability =
+    names.length > 3 ? `${names.slice(0, 3).join(", ")} and more` : names.join(", ");
 
   return (
     <article className="flex h-full flex-col rounded-[22px] border border-black/[0.07] bg-white p-5 hover-lift">
@@ -33,6 +32,11 @@ export function PlaceCard({ place }: { place: Place }) {
       <p className="mt-3 text-[13px] leading-relaxed text-[#42424a]">{place.summary}</p>
 
       <ul className="mt-3 flex flex-wrap gap-1.5">
+        {place.source === "wikidata" && !place.verified && (
+          <li className="px-2.5 py-0.5 rounded-full bg-[#fff1e8] text-[11px] text-[#9b3f00]">
+            Not yet checked
+          </li>
+        )}
         {place.offers.map((offer) => (
           <li
             key={offer}
@@ -72,11 +76,11 @@ export function PlaceCard({ place }: { place: Place }) {
   );
 }
 
-export function PlaceGrid({ places }: { places: Place[] }) {
+export function PlaceGrid({ places }: { places: Listing[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
       {places.map((place) => (
-        <PlaceCard key={place.name} place={place} />
+        <PlaceCard key={`${place.source}:${place.domain}:${place.name}`} place={place} />
       ))}
     </div>
   );

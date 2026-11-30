@@ -241,22 +241,3 @@ export const PLACES: Place[] = [
   place(["fun"], "The Useless Web", "theuselessweb.com", "Jump to a random odd website.", ["Random sites", "In browser"], free),
 ];
 
-export const placesForActivity = (slug: ActivitySlug) =>
-  PLACES.filter((p) => p.activities.includes(slug));
-
-export const placesForCountry = (code: CountryCode) =>
-  PLACES.filter((p) => p.countries?.includes(code));
-
-/** Other places for the same activity that share the most offers. */
-export function similarPlaces(target: Place, limit = 3) {
-  const shared = (other: Place) =>
-    other.offers.filter((o) => o !== "In browser" && target.offers.includes(o)).length;
-  return PLACES.filter(
-    (other) =>
-      other.name !== target.name &&
-      other.activities.some((a) => target.activities.includes(a)) &&
-      shared(other) > 0
-  )
-    .sort((a, b) => shared(b) - shared(a))
-    .slice(0, limit);
-}

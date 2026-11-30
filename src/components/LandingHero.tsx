@@ -1,10 +1,11 @@
 import React from "react";
 import { ACTIVITIES, COUNTRIES } from "@/data/activities";
-import { PLACES } from "@/data/places";
+import { listingStats } from "@/server/listings";
 import { HeroSearch } from "./hero/HeroSearch";
 import { RotatingHeadline } from "./hero/RotatingHeadline";
 
-export function LandingHero() {
+export async function LandingHero() {
+  const { total } = await listingStats();
   return (
     // The negative margin lets the glow run underneath the navigation.
     <section className="relative isolate -mt-20 flex min-h-[88svh] flex-col items-center justify-center bg-[#faf9f7] px-5 pb-24 pt-36 text-center">
@@ -20,7 +21,7 @@ export function LandingHero() {
         <HeroSearch />
       </div>
       <p className="mt-14 text-[16px] text-[#71717a]">
-        {PLACES.length} websites · {ACTIVITIES.length} activities · {COUNTRIES.length}{" "}
+        {total} websites · {ACTIVITIES.length} activities · {COUNTRIES.length}{" "}
         countries · No paid rankings
       </p>
     </section>
