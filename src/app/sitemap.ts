@@ -1,39 +1,40 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES, WEBSITES } from "@/data/webora-data";
 import { ACTIVITIES, COUNTRIES } from "@/data/activities";
+import { CATALOG_LAST_MODIFIED, SITE_URL } from "@/lib/seo";
 
-const baseUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://webora.app";
-
+/**
+ * Generates the canonical XML sitemap for Siftly.
+ * Excludes admin, API, search result, and private local-storage routes.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/categories`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/collections`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/directory`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/utilities`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/search`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/sources`, lastModified: now, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${baseUrl}/phases`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${baseUrl}/submit`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/categories`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/collections`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/directory`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/compare`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/utilities`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/sources`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/about`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE_URL}/phases`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/submit`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${SITE_URL}/privacy`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${SITE_URL}/terms`, lastModified: CATALOG_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = CATEGORIES.map((category) => ({
-    url: `${baseUrl}/categories/${category.slug}`,
-    lastModified: now,
+    url: `${SITE_URL}/categories/${category.slug}`,
+    lastModified: CATALOG_LAST_MODIFIED,
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: category.isFeatured ? 0.95 : 0.85,
   }));
 
   const websiteRoutes: MetadataRoute.Sitemap = WEBSITES.map((site) => ({
-    url: `${baseUrl}/website/${site.slug}`,
-    lastModified: now,
+    url: `${SITE_URL}/website/${site.slug}`,
+    lastModified: CATALOG_LAST_MODIFIED,
     changeFrequency: "monthly",
-    priority: 0.7,
+    priority: 0.75,
   }));
 
   const discoveryRoutes: MetadataRoute.Sitemap = [
@@ -42,8 +43,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ACTIVITIES.map((activity) => `/do/${activity.slug}`),
     ...COUNTRIES.map((country) => `/countries/${country.code}`),
   ].map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: now,
+    url: `${SITE_URL}${path}`,
+    lastModified: CATALOG_LAST_MODIFIED,
     changeFrequency: "weekly",
     priority: 0.8,
   }));

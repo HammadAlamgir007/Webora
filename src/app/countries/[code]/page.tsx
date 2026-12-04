@@ -1,11 +1,13 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ACTIVITIES, COUNTRIES, getCountry } from "@/data/activities";
 import { curatedListings, openListings } from "@/server/listings";
 import { ListingHeader, ListingSkeleton } from "@/components/ListingHeader";
 import { PlaceGrid, UncheckedNote } from "@/components/PlaceCard";
 import { OpenListings } from "@/components/OpenListings";
+import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return COUNTRIES.map((country) => ({ code: country.code }));
@@ -16,10 +18,22 @@ export async function generateMetadata({
 }: PageProps<"/countries/[code]">): Promise<Metadata> {
   const country = getCountry((await params).code);
   if (!country) return { title: "Country not found" };
+  const title = `Useful Websites in ${country.name}`;
+  const description = `Curated online stores, streaming services, libraries, and regional resources available in ${country.name}.`;
   return {
-    title: `Websites in ${country.name}`,
-    description: `Online stores, streaming, books and more in ${country.name}.`,
+    title,
+    description,
     alternates: { canonical: `/countries/${country.code}` },
+    openGraph: {
+      title: `${title} · Siftly`,
+      description,
+      url: `/countries/${country.code}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · Siftly`,
+      description,
+    },
   };
 }
 
@@ -36,29 +50,101 @@ async function CountryListing({
     openListings({ country: country.code }),
   ]);
   const local = curated.filter((p) => p.countries?.includes(country.code));
-  // Each place is shown once, under its first activity.
   const sections = ACTIVITIES.map((activity) => ({
     activity,
     places: local.filter((p) => p.activities[0] === activity.slug),
   })).filter((section) => section.places.length > 0);
+  const otherCountries = COUNTRIES.filter((c) => c.code !== country.code);
+
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Countries", path: "/countries" },
+    { name: country.name, path: `/countries/${country.code}` },
+  ]);
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `Useful Websites in ${country.name}`,
+    description: `Curated online resources and regional websites for ${country.name}.`,
+    url: absoluteUrl(`/countries/${country.code}`),
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: local.length,
+      itemListElement: local.map((place, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: place.name,
+        url: place.url,
+      })),
+    },
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
+      />
+
+      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-label-md text-neutral-500 mb-4">
+        <Link href="/" className="hover:text-[#141416]">
+          Home
+        </Link>
+        <span>/</span>
+        <Link href="/countries" className="hover:text-[#141416]">
+          Countries
+        </Link>
+        <span>/</span>
+        <span className="text-[#141416] font-medium">{country.name}</span>
+      </nav>
+
       <ListingHeader
-        title={country.name}
-        summary={`${local.length + open.total} websites based in or made for ${country.name}.`}
+        title={`Websites in ${country.name}`}
+        summary={`${local.length} curated and ${open.total} open-data websites verified or recorded for ${country.name}.`}
       >
         <div className="mt-3">
           <UncheckedNote />
         </div>
       </ListingHeader>
+
       {sections.map(({ activity, places }) => (
         <section key={activity.slug} className="mb-10">
           <h2 className="text-headline-lg text-[#141416] mb-4">{activity.title}</h2>
           <PlaceGrid places={places} />
         </section>
       ))}
+
       <OpenListings key={country.code} initial={open} params={{ country: country.code }} />
+
+      <aside className="mt-14 pt-8 border-t border-black/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 className="text-headline-md text-[#141416]">
+            Explore other countries
+          </h2>
+          <Link
+            href="/do"
+            className="text-[13px] font-semibold text-[#0D9488] hover:underline"
+          >
+            Browse by activity →
+          </Link>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {otherCountries.map((other) => (
+            <Link
+              key={other.code}
+              href={`/countries/${other.code}`}
+              className="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] font-medium text-[#141416] hover:border-[#0D9488]"
+            >
+              {other.name}
+            </Link>
+          ))}
+        </div>
+      </aside>
     </div>
   );
 }

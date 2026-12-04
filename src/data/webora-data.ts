@@ -1,3 +1,4 @@
+import { AI_CATALOG_WEBSITES } from "./ai-tools-catalog";
 import { EXPANSION_WEBSITES } from "./webora-expansion";
 
 export type PricingModel =
@@ -96,6 +97,8 @@ export interface CategoryItem {
   benchmarkDelta: string;
   updatedAgo: string;
   curator: string;
+  isFeatured?: boolean;
+  priorityLabel?: string;
   subcategories: string[];
   evaluationCriteria: { title: string; description: string }[];
   faqs: { question: string; answer: string }[];
@@ -119,29 +122,35 @@ export interface StackItem {
 export const CATEGORIES: CategoryItem[] = [
   {
     slug: "ai-machine-intelligence",
-    name: "AI & Machine Intelligence",
+    name: "AI Tools",
     shortDesc:
-      "Foundational LLMs, autonomous agents, neural audio, and generative pipelines.",
+      "High-priority directory of AI writing, coding, image, video, audio, productivity, automation, education, marketing & OSINT tools.",
     longDesc:
-      "Foundational LLMs, autonomous coding agents, neural audio synthesis, and local offline inference systems vetted strictly for runtime speed, verifiable benchmarks, and sovereign privacy standards.",
+      "High-priority featured index covering foundational LLMs, AI writing assistants, autonomous coding agents, image and video generators, audio synthesis, workflow automation, education, marketing, OSINT research, and local offline inference.",
     toolCount: 412,
     icon: "sparkles",
-    accentBg: "bg-[#d7e2ff]/60",
-    accentText: "text-[#0059b5]",
-    volumeLabel: "INDEX REPOSITORY • VOL. 08",
+    accentBg: "bg-[#CCFBF1]/80",
+    accentText: "text-[#0F766E]",
+    volumeLabel: "FEATURED PRIORITY INDEX • VOL. 08",
     benchmarkPassRate: "94.8%",
     benchmarkDelta: "+3.2% this quarter",
     updatedAgo: "Updated 20 mins ago",
     curator: "Elena Rostova",
+    isFeatured: true,
+    priorityLabel: "High Priority · Featured",
     subcategories: [
       "All AI Tools",
-      "Conversational & Search",
-      "Coding & Agents",
-      "Image & Generative Art",
-      "Voice & Audio",
+      "AI Writing & Chat",
+      "AI Coding & Agents",
+      "AI Image & Design",
+      "AI Video Generation",
+      "AI Audio & Music",
+      "AI Productivity & Docs",
+      "Automation & Workflows",
+      "AI Education & Research",
+      "AI Marketing & SEO",
+      "OSINT & Intelligence",
       "Local & Offline LLMs",
-      "Document Intelligence",
-      "Prompt Engineering",
     ],
     evaluationCriteria: [
       {
@@ -718,8 +727,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Its Pro Search mode breaks complex technical or academic queries into multi-step research plans, reading primary documentation and papers before returning a structured answer.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Conversational & Search",
+    categoryName: "AI Tools",
+    subcategory: "AI Writing & Chat",
     pricingModel: "Freemium",
     pricingBadge: "Freemium",
     platforms: ["Web", "macOS", "iOS", "Android"],
@@ -801,8 +810,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "v0 bridges the gap between design ideation and production frontend code by outputting clean, accessible Tailwind + shadcn/ui components instead of unmaintainable HTML.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Coding & Agents",
+    categoryName: "AI Tools",
+    subcategory: "AI Coding & Agents",
     pricingModel: "Freemium",
     pricingBadge: "Freemium",
     platforms: ["Web"],
@@ -1030,8 +1039,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Cursor embeds codebase indexing, predictive tab completion, and multi-file diff application directly into a familiar VS Code shell.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Coding & Agents",
+    categoryName: "AI Tools",
+    subcategory: "AI Coding & Agents",
     pricingModel: "Freemium",
     pricingBadge: "Freemium",
     platforms: ["macOS", "Windows", "Linux"],
@@ -1089,8 +1098,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Claude excels at following complex architectural constraints without sycophantic filler, making it a staple for engineers and writers.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Conversational & Search",
+    categoryName: "AI Tools",
+    subcategory: "AI Writing & Chat",
     pricingModel: "Freemium",
     pricingBadge: "Freemium",
     platforms: ["Web", "macOS", "iOS"],
@@ -1145,7 +1154,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Ollama makes running private, air-gapped AI models as simple as `docker run`, eliminating API costs and third-party data exposure.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
+    categoryName: "AI Tools",
     subcategory: "Local & Offline LLMs",
     pricingModel: "Open Source",
     pricingBadge: "Free • Open Source",
@@ -1200,8 +1209,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Unlike text-only code generators, Bolt boots a real Node.js environment inside your browser tab, installing packages and fixing runtime errors autonomously.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Coding & Agents",
+    categoryName: "AI Tools",
+    subcategory: "AI Coding & Agents",
     pricingModel: "Freemium",
     pricingBadge: "Free Tier",
     platforms: ["Web"],
@@ -1257,8 +1266,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Midjourney's v6.1 model sets the benchmark for editorial lighting, texture fidelity, and style consistency across creative workflows.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Image & Generative Art",
+    categoryName: "AI Tools",
+    subcategory: "AI Image & Design",
     pricingModel: "Commercial",
     pricingBadge: "Commercial",
     platforms: ["Web", "Discord"],
@@ -1313,8 +1322,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Enables instant, private transcription of meetings, podcasts, and voice memos completely offline.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Voice & Audio",
+    categoryName: "AI Tools",
+    subcategory: "AI Audio & Music",
     pricingModel: "Open Source",
     pricingBadge: "Free MIT",
     platforms: ["macOS", "Linux", "Windows", "WASM"],
@@ -1368,8 +1377,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Phind avoids generic prose and immediately surfaces working API signatures, stack trace fixes, and official doc links.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Conversational & Search",
+    categoryName: "AI Tools",
+    subcategory: "AI Writing & Chat",
     pricingModel: "Freemium",
     pricingBadge: "Freemium",
     platforms: ["Web", "VS Code"],
@@ -1424,8 +1433,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Delivers natural breathing, intonation, and multi-lingual voice preservation that sounds indistinguishable from studio voiceover.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
-    subcategory: "Voice & Audio",
+    categoryName: "AI Tools",
+    subcategory: "AI Audio & Music",
     pricingModel: "Freemium",
     pricingBadge: "Freemium",
     platforms: ["Web", "API"],
@@ -1480,7 +1489,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Brings local AI to non-terminal users with an Apple-grade desktop interface and instant model compatibility checks.",
     ],
     categorySlug: "ai-machine-intelligence",
-    categoryName: "AI & Machine Intelligence",
+    categoryName: "AI Tools",
     subcategory: "Local & Offline LLMs",
     pricingModel: "Free",
     pricingBadge: "Free",
@@ -2446,6 +2455,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
 
 export const WEBSITES: WebsiteItem[] = [
   ...CORE_WEBSITES,
+  ...AI_CATALOG_WEBSITES,
   ...EXPANSION_WEBSITES,
 ];
 
@@ -2587,6 +2597,134 @@ export const EDITOR_DISPATCHES = [
     iconBg: "bg-slate-100",
     iconText: "⏱",
     iconColor: "text-slate-700",
+  },
+];
+
+export interface AdminSubmission {
+  id: string;
+  name: string;
+  domain: string;
+  url: string;
+  tagline: string;
+  status: "Ready to Publish" | "Under Review" | "Community Verified" | "Auto-Flagged";
+  statusTone: "emerald" | "amber" | "slate" | "red";
+  checkBadge: string;
+  category: string;
+  tags: string[];
+  submitter: string;
+  submittedAgo: string;
+  iconBg: string;
+  iconText: string;
+  httpStatus: string;
+  sslStatus: string;
+  ttfb: string;
+  zeroTrackingScore: number;
+  trackersDetected: number;
+  rating: number;
+  flaggedReason?: string;
+  flaggedBy?: string;
+  previewImage: string;
+}
+
+export const ADMIN_SUBMISSIONS: AdminSubmission[] = [
+  {
+    id: "SUB-9428",
+    name: "Ghostty",
+    domain: "ghostty.org",
+    url: "https://ghostty.org",
+    tagline:
+      "GPU accelerated terminal emulator with native tabs, rich font rendering, and sovereign native packaging for macOS and Linux.",
+    status: "Ready to Publish",
+    statusTone: "emerald",
+    checkBadge: "Passed All Automated Checks",
+    category: "Developer Tools > Terminals & CLI",
+    tags: ["Developer Tooling", "Zig / C++", "MIT License"],
+    submitter: "@mitchellh",
+    submittedAgo: "Submitted 3 hours ago • Awaiting sign-off",
+    iconBg: "bg-[#1D1D1F]",
+    iconText: "G_",
+    httpStatus: "200 OK",
+    sslStatus: "Valid (312d)",
+    ttfb: "42ms",
+    zeroTrackingScore: 100,
+    trackersDetected: 0,
+    rating: 4.9,
+    previewImage: "/images/pro-display-dev.webp",
+  },
+  {
+    id: "SUB-9429",
+    name: "Kagi Search",
+    domain: "kagi.com",
+    url: "https://kagi.com",
+    tagline:
+      "User-centric, privacy-first search engine supported strictly by user subscriptions with customized lenses and zero commercial tracking.",
+    status: "Under Review",
+    statusTone: "amber",
+    checkBadge: "Pending Verification",
+    category: "Privacy & Encryption > Private Search",
+    tags: ["Search & Discovery", "Paid / Ad-Free"],
+    submitter: "@vladimir_k",
+    submittedAgo: "Submitted 6 hours ago • In queue",
+    iconBg: "bg-sky-50",
+    iconText: "K",
+    httpStatus: "200 OK",
+    sslStatus: "Valid (280d)",
+    ttfb: "58ms",
+    zeroTrackingScore: 100,
+    trackersDetected: 0,
+    rating: 4.8,
+    previewImage: "/images/studio-desk.webp",
+  },
+  {
+    id: "SUB-9430",
+    name: "Excalidraw",
+    domain: "excalidraw.com",
+    url: "https://excalidraw.com",
+    tagline:
+      "Virtual collaborative whiteboard tool that lets you easily sketch diagrams that have a hand-drawn feel, with end-to-end encryption.",
+    status: "Community Verified",
+    statusTone: "slate",
+    checkBadge: "Security Passed",
+    category: "Design & Typography > Whiteboards",
+    tags: ["Design & Typography", "MIT License"],
+    submitter: "@dwelle",
+    submittedAgo: "Submitted 1 day ago • Verified",
+    iconBg: "bg-amber-50",
+    iconText: "Ex",
+    httpStatus: "200 OK",
+    sslStatus: "Valid (194d)",
+    ttfb: "35ms",
+    zeroTrackingScore: 98,
+    trackersDetected: 0,
+    rating: 4.9,
+    previewImage: "/images/ipad-design.webp",
+  },
+  {
+    id: "SUB-9431",
+    name: "KeywordNinja Ultra Ranker",
+    domain: "rankfast-affiliate-domain.xyz",
+    url: "https://rankfast-affiliate-domain.xyz",
+    tagline:
+      "Automated SEO keyword stuffing and affiliate link cloaking portal.",
+    status: "Auto-Flagged",
+    statusTone: "red",
+    checkBadge: "Policy Violation",
+    category: "Rejected / Spam",
+    tags: ["Auto-Flagged", "Policy Violation"],
+    submitter: "@seo_bot_99",
+    submittedAgo: "Submitted 2 hours ago • Blocked",
+    iconBg: "bg-red-50",
+    iconText: "!",
+    httpStatus: "302 Redirect (14 hops)",
+    sslStatus: "Self-Signed",
+    ttfb: "890ms",
+    zeroTrackingScore: 12,
+    trackersDetected: 19,
+    rating: 1.0,
+    flaggedReason:
+      "Failed Human Criteria: Detected programmatic affiliate spam, zero sovereign utility, 14 redirect hops, and invasive cookie walls.",
+    flaggedBy: "Logged by Automated Guardian Bot #04",
+    previewImage: "/images/reading-workspace.webp",
   },
 ];
 

@@ -1,8 +1,9 @@
 /**
  * The only module that supplies listings to pages and API routes.
  *
- * With SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY set, listings come from
- * Supabase. Without them, they come from the files in this repository.
+ * Uses Supabase when configured and reachable, merges any un-synced local
+ * entries from the repository seed, and falls back seamlessly to local files
+ * whenever offline or `USE_LOCAL_DATA=true` is set.
  */
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
@@ -26,8 +27,16 @@ type Row = Omit<Listing, "cost" | "downloads" | "countries" | "countryNames" | "
   cost?: Listing["cost"] | null;
   downloads?: Listing["downloads"] | null;
   countries?: string[];
+  categories?: string[];
   status?: string;
 };
+
+const LOCAL_CATEGORIES_BY_DOMAIN = new Map<string, string[]>(
+  openSeed.listings.map((item) => [
+    item.domain,
+    "categories" in item && Array.isArray(item.categories) ? item.categories : [],
+  ])
+);
 
 function toListing({ cost, downloads, countries = [], status, ...row }: Row): Listing {
   return {
@@ -63,17 +72,36 @@ async function fromSupabase(): Promise<Row[]> {
 function fromFiles(): Row[] {
   const hidden = new Set<string>(moderation.hidden);
   const curated: Row[] = PLACES.map((place) => ({ ...place, source: "webora" }));
-  const open: Row[] = openSeed.listings.map(({ name, domain, url, summary, activities, countries }) => ({
+  const open: Row[] = openSeed.listings.map((item) => ({
     source: "wikidata",
-    name,
-    domain,
-    url,
-    summary,
+    name: item.name,
+    domain: item.domain,
+    url: item.url,
+    summary: item.summary,
     offers: [],
-    activities: activities as ActivitySlug[],
-    countries,
+    activities: item.activities as ActivitySlug[],
+    categories: "categories" in item && Array.isArray(item.categories) ? item.categories : [],
+    countries: item.countries,
   }));
   return [...curated, ...open].filter((row) => !hidden.has(row.domain));
+}
+
+async function loadMergedRows(): Promise<Row[]> {
+  const localRows = fromFiles();
+  if (!supabaseConfig()) return localRows;
+
+  try {
+    const remoteRows = await fromSupabase();
+    if (process.env.MERGE_LOCAL_DATA === "false") {
+      return remoteRows;
+    }
+    const seen = new Set(remoteRows.map((r) => `${r.source}:${r.domain}`));
+    const extraLocal = localRows.filter((r) => !seen.has(`${r.source}:${r.domain}`));
+    return [...remoteRows, ...extraLocal];
+  } catch (err) {
+    console.warn("Supabase unavailable, serving local repository data:", (err as Error).message);
+    return localRows;
+  }
 }
 
 /** Every visible listing, in display order. Refreshed from the source hourly. */
@@ -81,7 +109,7 @@ async function allListings(): Promise<Listing[]> {
   "use cache";
   cacheLife("hours");
   cacheTag("listings");
-  const rows = supabaseConfig() ? await fromSupabase() : fromFiles();
+  const rows = await loadMergedRows();
   return rows.map(toListing);
 }
 
@@ -91,28 +119,49 @@ export async function curatedListings(): Promise<Listing[]> {
 
 export interface OpenFilter {
   activities?: ActivitySlug[];
+  category?: string;
   country?: string;
   /** Matched against names, addresses and descriptions. */
   words?: string[];
   offset?: number;
+  includeCurated?: boolean;
 }
 
-/** A page of imported listings, most popular first. */
+/** A page of imported (or combined local/open) listings, most popular first. */
 export async function openListings({
   activities = [],
+  category,
   country,
   words = [],
   offset = 0,
+  includeCurated = false,
 }: OpenFilter): Promise<ListingPage> {
   const matching = (await allListings()).filter((listing) => {
-    if (listing.source !== "wikidata") return false;
+    if (!includeCurated && listing.source !== "wikidata") return false;
     if (activities.length && !listing.activities.some((a) => activities.includes(a))) return false;
+    if (category) {
+      const cats = LOCAL_CATEGORIES_BY_DOMAIN.get(listing.domain) ?? [];
+      if (!cats.includes(category)) return false;
+    }
     if (country && !listing.countries?.includes(country)) return false;
     if (!words.length) return true;
-    const text = `${listing.name} ${listing.domain} ${listing.summary}`.toLowerCase();
-    return words.some((word) => text.includes(word));
+    const text = `${listing.name} ${listing.domain} ${listing.summary} ${listing.activities.join(" ")}`.toLowerCase();
+    return words.every((word) => text.includes(word));
   });
   return { items: matching.slice(offset, offset + OPEN_PAGE_SIZE), total: matching.length };
+}
+
+export function openCategoryCounts(): Record<string, number> {
+  const hidden = new Set<string>(moderation.hidden);
+  const counts: Record<string, number> = {};
+  for (const item of openSeed.listings) {
+    if (hidden.has(item.domain)) continue;
+    const cats = "categories" in item && Array.isArray(item.categories) ? item.categories : [];
+    for (const slug of cats) {
+      counts[slug] = (counts[slug] ?? 0) + 1;
+    }
+  }
+  return counts;
 }
 
 export async function listingStats() {

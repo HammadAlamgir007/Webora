@@ -39,7 +39,7 @@ export function OpenListings({
         More from open data ({initial.total})
       </h2>
       <p className="text-[13px] text-[#71717a] mb-5">
-        Imported from Wikidata and not checked by Webora.{" "}
+        Imported from Wikidata and not checked by Siftly.{" "}
         <Link href="/sources" className="underline hover:text-[#141416]">
           About our data
         </Link>

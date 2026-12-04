@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { ToolLogo } from "./ToolLogo";
 import {
   ArrowUpRight,
   LayoutGrid,
@@ -107,11 +108,10 @@ export function DirectoryView() {
               <button
                 type="button"
                 onClick={() => setCategory("all")}
-                className={`px-3 py-1.5 rounded-full text-label-md whitespace-nowrap transition-colors ${
-                  category === "all"
+                className={`px-3 py-1.5 rounded-full text-label-md whitespace-nowrap transition-colors ${category === "all"
                     ? "bg-[#1D1D1F] text-white"
                     : "bg-[#F9F9FB] text-[#414753] hover:bg-[#F5F5F7]"
-                }`}
+                  }`}
               >
                 All categories
               </button>
@@ -120,11 +120,10 @@ export function DirectoryView() {
                   key={cat.slug}
                   type="button"
                   onClick={() => setCategory(cat.slug)}
-                  className={`px-3 py-1.5 rounded-full text-label-md whitespace-nowrap transition-colors ${
-                    category === cat.slug
+                  className={`px-3 py-1.5 rounded-full text-label-md whitespace-nowrap transition-colors ${category === cat.slug
                       ? "bg-[#1D1D1F] text-white"
                       : "bg-[#F9F9FB] text-[#414753] hover:bg-[#F5F5F7]"
-                  }`}
+                    }`}
                 >
                   {cat.name}
                 </button>
@@ -139,7 +138,7 @@ export function DirectoryView() {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter the directory..."
-                  className="w-full lg:w-56 pl-9 pr-3 py-1.5 rounded-full bg-[#F9F9FB] border border-black/[0.05] text-body-sm text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white"
+                  className="w-full lg:w-56 pl-9 pr-3 py-1.5 rounded-full bg-[#F9F9FB] border border-black/[0.05] text-body-sm text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white"
                 />
               </div>
 
@@ -161,11 +160,10 @@ export function DirectoryView() {
                   type="button"
                   onClick={() => setView("list")}
                   aria-label="List view"
-                  className={`p-1.5 rounded-full ${
-                    view === "list"
+                  className={`p-1.5 rounded-full ${view === "list"
                       ? "bg-white text-[#1D1D1F] shadow-sm"
                       : "text-neutral-400"
-                  }`}
+                    }`}
                 >
                   <List className="w-4 h-4" />
                 </button>
@@ -173,11 +171,10 @@ export function DirectoryView() {
                   type="button"
                   onClick={() => setView("grid")}
                   aria-label="Grid view"
-                  className={`p-1.5 rounded-full ${
-                    view === "grid"
+                  className={`p-1.5 rounded-full ${view === "grid"
                       ? "bg-white text-[#1D1D1F] shadow-sm"
                       : "text-neutral-400"
-                  }`}
+                    }`}
                 >
                   <LayoutGrid className="w-4 h-4" />
                 </button>
@@ -190,11 +187,10 @@ export function DirectoryView() {
             <button
               type="button"
               onClick={() => setLetter("All")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
-                letter === "All"
-                  ? "bg-[#0071E3] text-white"
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${letter === "All"
+                  ? "bg-[#0D9488] text-white"
                   : "text-neutral-500 hover:bg-[#F5F5F7]"
-              }`}
+                }`}
             >
               All
             </button>
@@ -206,13 +202,12 @@ export function DirectoryView() {
                   type="button"
                   disabled={!enabled}
                   onClick={() => setLetter(char)}
-                  className={`w-7 h-7 rounded-lg text-[11px] font-semibold transition-colors ${
-                    letter === char
+                  className={`w-7 h-7 rounded-lg text-[11px] font-semibold transition-colors ${letter === char
                       ? "bg-[#1D1D1F] text-white"
                       : enabled
                         ? "text-[#414753] hover:bg-[#F5F5F7]"
                         : "text-neutral-300 cursor-not-allowed"
-                  }`}
+                    }`}
                 >
                   {char}
                 </button>
@@ -222,11 +217,10 @@ export function DirectoryView() {
               <button
                 type="button"
                 onClick={() => setLetter("#")}
-                className={`w-7 h-7 rounded-lg text-[11px] font-semibold ${
-                  letter === "#"
+                className={`w-7 h-7 rounded-lg text-[11px] font-semibold ${letter === "#"
                     ? "bg-[#1D1D1F] text-white"
                     : "text-[#414753] hover:bg-[#F5F5F7]"
-                }`}
+                  }`}
               >
                 #
               </button>
@@ -270,14 +264,10 @@ export function DirectoryView() {
                       href={`/website/${site.slug}`}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-[#F9F9FB] transition-colors group"
                     >
-                      <span
-                        className={`w-9 h-9 rounded-xl ${site.iconBg} ${site.iconTextColor ?? "text-white"} flex items-center justify-center font-bold text-[10px] flex-shrink-0`}
-                      >
-                        {site.iconText}
-                      </span>
+                      <ToolLogo site={site} size="sm" verified={site.isVerified} />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
-                          <span className="text-body-sm font-semibold text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+                          <span className="text-body-sm font-semibold text-[#1D1D1F] group-hover:text-[#0D9488] transition-colors">
                             {site.name}
                           </span>
                           <span className="font-mono text-[10px] text-neutral-400">
@@ -294,7 +284,7 @@ export function DirectoryView() {
                       <span className="font-mono text-[11px] font-semibold text-[#1D1D1F] w-8 text-right flex-shrink-0">
                         {site.curatorScore.toFixed(1)}
                       </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-[#0071E3] flex-shrink-0" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-[#0D9488] flex-shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -310,16 +300,12 @@ export function DirectoryView() {
                 className="bg-white rounded-[20px] border border-[#E5E5EA] p-4 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-shadow group"
               >
                 <div className="flex items-start justify-between gap-2 mb-3">
-                  <span
-                    className={`w-10 h-10 rounded-xl ${site.iconBg} ${site.iconTextColor ?? "text-white"} flex items-center justify-center font-bold text-xs`}
-                  >
-                    {site.iconText}
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold text-[#0071E3]">
+                  <ToolLogo site={site} size="sm" verified={site.isVerified} />
+                  <span className="font-mono text-[11px] font-semibold text-[#0D9488]">
                     {site.curatorScore.toFixed(1)}
                   </span>
                 </div>
-                <h3 className="text-headline-md text-[#1D1D1F] group-hover:text-[#0071E3] transition-colors">
+                <h3 className="text-headline-md text-[#1D1D1F] group-hover:text-[#0D9488] transition-colors">
                   {site.name}
                 </h3>
                 <p className="text-[11px] text-neutral-400 font-mono">
@@ -347,7 +333,7 @@ export function DirectoryView() {
           </p>
           <Link
             href="/search"
-            className="text-label-md text-[#0071E3] font-medium hover:underline"
+            className="text-label-md text-[#0D9488] font-medium hover:underline"
           >
             Search by task →
           </Link>

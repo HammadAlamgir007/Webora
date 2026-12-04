@@ -4,19 +4,19 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Data sources",
-  description: "Where Webora's website listings come from, and their licences.",
+  description: "Where Siftly's website listings come from, and their licences.",
   alternates: { canonical: "/sources" },
 };
 
 const SOURCES = [
   {
-    name: "Webora's curated list",
-    use: "Websites chosen by us. Details are a first draft until checked on each site.",
+    name: "Siftly's curated list",
+    use: "Websites chosen and reviewed by Siftly editors. Evaluated separately from unverified automated discoveries.",
   },
   {
     name: "Wikidata",
     href: "https://www.wikidata.org/",
-    use: "Names, descriptions, official addresses and countries of imported websites.",
+    use: "Structured names, descriptions, official URLs, software classifications, and countries of imported websites.",
     licence: { name: "CC0 1.0", href: "https://creativecommons.org/publicdomain/zero/1.0/" },
   },
   {
@@ -24,6 +24,16 @@ const SOURCES = [
     href: "https://majestic.com/reports/majestic-million",
     use: "Popularity rank, used to order imported websites. Data © Majestic.",
     licence: { name: "CC BY 3.0", href: "https://creativecommons.org/licenses/by/3.0/" },
+  },
+  {
+    name: "OpenAlex",
+    href: "https://openalex.org/",
+    use: "Open-access academic sources, journals, and research institutions for educational discovery.",
+    licence: { name: "CC0 1.0", href: "https://creativecommons.org/publicdomain/zero/1.0/" },
+  },
+  {
+    name: "Candidate discovery feeds (review-gated)",
+    use: "GitHub API, Tranco, Common Crawl URL indexes, Cloudflare Radar, and Open Library dumps feed internal candidate discovery and are held from publication until licensing and quality checks pass.",
   },
 ];
 

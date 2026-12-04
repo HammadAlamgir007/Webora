@@ -5,12 +5,12 @@ import { DirectoryView } from "@/components/DirectoryView";
 export const metadata: Metadata = {
   title: "A–Z directory",
   description:
-    "Every website in the Webora index, sorted from A to Z. Filter by category, pricing, and privacy at a glance.",
+    "Every website in the Siftly index, sorted from A to Z. Filter by category, pricing, and privacy at a glance.",
   alternates: { canonical: "/directory" },
   openGraph: {
-    title: "A–Z directory · Webora",
+    title: "A–Z directory · Siftly",
     description:
-      "Every website in the Webora index, sorted from A to Z.",
+      "Every website in the Siftly index, sorted from A to Z.",
     url: "/directory",
   },
 };

@@ -4,10 +4,16 @@ import { CountryGrid } from "@/components/DiscoveryGrids";
 import { ListingHeader } from "@/components/ListingHeader";
 
 export const metadata: Metadata = {
-  title: "Explore by country",
+  title: "Explore Websites by Country",
   description:
-    "Discover online stores, streaming services, bookstores and more by country.",
+    "Discover regional online stores, streaming services, bookstores, and digital platforms by country.",
   alternates: { canonical: "/countries" },
+  openGraph: {
+    title: "Explore Websites by Country · Siftly",
+    description:
+      "Curated online stores, streaming platforms, and services grouped by country.",
+    url: "/countries",
+  },
 };
 
 export default function CountriesPage() {

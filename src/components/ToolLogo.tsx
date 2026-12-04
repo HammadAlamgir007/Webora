@@ -1,9 +1,19 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { BadgeCheck } from "lucide-react";
 
+const SIZE_CONFIG = {
+  xs: { box: "w-7 h-7 rounded-lg text-[10px]", img: "w-5 h-5", px: 64 },
+  sm: { box: "w-10 h-10 rounded-xl text-xs", img: "w-6 h-6", px: 128 },
+  md: { box: "w-12 h-12 rounded-2xl text-sm", img: "w-8 h-8", px: 128 },
+  lg: { box: "w-16 h-16 rounded-2xl text-xl", img: "w-11 h-11", px: 128 },
+} as const;
+
 /**
- * Compact tool monogram used across cards, search results, and the compare
- * table. Keeps the visual language consistent without shipping logo assets.
+ * Crisp, high-visibility site icon used across cards, search results, compare tables,
+ * and detail pages. Fetches high-DPI favicons with automatic placeholder detection
+ * and fallback to a secondary provider or styled monogram.
  */
 export function ToolLogo({
   site,
@@ -13,6 +23,7 @@ export function ToolLogo({
 }: {
   site: {
     name: string;
+    domain?: string;
     iconBg: string;
     iconText: string;
     iconTextColor?: string;
@@ -21,27 +32,65 @@ export function ToolLogo({
   verified?: boolean;
   className?: string;
 }) {
-  const sizeClass =
-    size === "xs"
-      ? "w-7 h-7 rounded-lg text-[9px]"
-      : size === "sm"
-        ? "w-9 h-9 rounded-xl text-[10px]"
-        : size === "lg"
-          ? "w-14 h-14 rounded-2xl text-lg"
-          : "w-11 h-11 rounded-2xl text-xs";
+  const [prevDomain, setPrevDomain] = useState(site.domain);
+  const [stage, setStage] = useState<"google" | "ddg" | "monogram">(
+    site.domain ? "google" : "monogram"
+  );
+  if (prevDomain !== site.domain) {
+    setPrevDomain(site.domain);
+    setStage(site.domain ? "google" : "monogram");
+  }
+  const { box, img, px } = SIZE_CONFIG[size];
+
+  const src =
+    stage === "google" && site.domain
+      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(site.domain)}&sz=${px}`
+      : stage === "ddg" && site.domain
+        ? `https://icons.duckduckgo.com/ip3/${encodeURIComponent(site.domain)}.ico`
+        : null;
+
+  const advanceFallback = () => {
+    setStage((current) =>
+      current === "google" ? "ddg" : "monogram"
+    );
+  };
 
   return (
     <span className={`relative inline-flex flex-shrink-0 ${className}`}>
-      <span
-        className={`${sizeClass} ${site.iconBg} ${
-          site.iconTextColor ?? "text-white"
-        } flex items-center justify-center font-bold tracking-tight shadow-[inset_0_0_0_1px_rgba(0,0,0,0.04)]`}
-        aria-hidden="true"
-      >
-        {site.iconText}
-      </span>
+      {src ? (
+        <span
+          className={`${box} bg-white border border-black/[0.08] flex items-center justify-center overflow-hidden shadow-[0_1px_3px_rgba(20,20,22,0.06)]`}
+          aria-hidden="true"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt=""
+            width={px}
+            height={px}
+            loading="lazy"
+            decoding="async"
+            onError={advanceFallback}
+            onLoad={(e) => {
+              // Google S2 serves a 16x16 generic globe when no favicon exists.
+              if (stage === "google" && e.currentTarget.naturalWidth <= 16) {
+                advanceFallback();
+              }
+            }}
+            className={`${img} object-contain rounded-md`}
+          />
+        </span>
+      ) : (
+        <span
+          className={`${box} ${site.iconBg} ${site.iconTextColor ?? "text-white"
+            } flex items-center justify-center font-bold tracking-tight shadow-[inset_0_0_0_1px_rgba(0,0,0,0.05),0_1px_3px_rgba(20,20,22,0.08)]`}
+          aria-hidden="true"
+        >
+          {site.iconText}
+        </span>
+      )}
       {verified && (
-        <BadgeCheck className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 text-[#0071E3] bg-white rounded-full" />
+        <BadgeCheck className="absolute -bottom-1 -right-1 w-4 h-4 text-[#0D9488] bg-white rounded-full shadow-xs" />
       )}
       <span className="sr-only">{site.name}</span>
     </span>

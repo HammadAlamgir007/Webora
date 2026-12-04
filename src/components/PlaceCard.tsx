@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import type { Listing } from "@/data/listing";
+import { ToolLogo } from "./ToolLogo";
 
 export function PlaceCard({ place }: { place: Listing }) {
   const names = place.countryNames ?? [];
@@ -10,12 +11,17 @@ export function PlaceCard({ place }: { place: Listing }) {
   return (
     <article className="flex h-full flex-col rounded-[22px] border border-black/[0.07] bg-white p-5 hover-lift">
       <div className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="w-11 h-11 flex-shrink-0 rounded-2xl bg-[#eef4ff] text-[#0059b5] flex items-center justify-center font-bold"
-        >
-          {place.name.charAt(0).toUpperCase()}
-        </span>
+        <ToolLogo
+          site={{
+            name: place.name,
+            domain: place.domain,
+            iconBg: "bg-[#F0FDFA]",
+            iconText: place.name.charAt(0).toUpperCase(),
+            iconTextColor: "text-[#0F766E]",
+          }}
+          size="md"
+          verified={place.verified}
+        />
         <div className="min-w-0 flex-1">
           <h3 className="text-[16px] font-semibold tracking-[-0.02em] text-[#141416]">
             {place.name}
@@ -40,7 +46,7 @@ export function PlaceCard({ place }: { place: Listing }) {
         {place.offers.map((offer) => (
           <li
             key={offer}
-            className="px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[11px] text-[#0059b5]"
+            className="px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[11px] text-[#0F766E]"
           >
             {offer}
           </li>
@@ -66,7 +72,7 @@ export function PlaceCard({ place }: { place: Listing }) {
         href={place.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="apple-press mt-auto pt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0071E3] hover:underline"
+        className="apple-press mt-auto pt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D9488] hover:underline"
       >
         Visit official site
         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

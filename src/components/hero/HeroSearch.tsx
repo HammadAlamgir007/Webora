@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
@@ -18,6 +18,7 @@ interface Suggestion {
 
 export function HeroSearch() {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [example, setExample] = useState(0);
@@ -27,6 +28,27 @@ export function HeroSearch() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => setExample((i) => (i + 1) % PLACEHOLDERS.length), 2500);
     return () => clearInterval(timer);
+  }, []);
+
+  // Pressing "/" focuses the search input when not already typing in a field.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      e.preventDefault();
+      inputRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   const [found, setFound] = useState<Suggestion[]>([]);
@@ -59,7 +81,7 @@ export function HeroSearch() {
   };
 
   return (
-    <div className="w-full text-[16px]">
+    <div className="w-full text-[15px]">
       <div
         className="relative mx-auto w-full max-w-2xl text-left"
         onFocus={() => setOpen(true)}
@@ -69,28 +91,35 @@ export function HeroSearch() {
       >
         <form
           onSubmit={handleSearch}
-          className="flex items-center gap-3 rounded-full border border-black/10 bg-white p-2 pl-6 shadow-sm transition-shadow duration-300 focus-within:shadow-[0_0_0_4px_rgba(99,102,241,0.22),0_24px_60px_-20px_rgba(99,102,241,0.6)]"
+          className="flex items-center gap-2.5 rounded-2xl border border-black/[0.12] bg-white p-2 pl-4 shadow-[0_2px_10px_rgba(20,20,22,0.04)] transition-shadow duration-200 focus-within:border-[#064E3B]/45 focus-within:shadow-[0_0_0_3px_rgba(6,78,59,0.12),0_16px_40px_-18px_rgba(6,78,59,0.28)]"
         >
-          <Search className="h-5 w-5 flex-shrink-0 text-[#71717a]" aria-hidden="true" />
+          <Search className="h-4 w-4 flex-shrink-0 text-[#55555e]" aria-hidden="true" />
           <input
+            ref={inputRef}
             type="text"
             autoComplete="off"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={PLACEHOLDERS[example]}
             aria-label="Say what you want to do"
-            className="w-full min-w-0 bg-transparent py-3 text-[#141416] placeholder:text-[#71717a] focus:outline-none"
+            className="w-full min-w-0 bg-transparent py-2 text-[15px] text-[#141416] placeholder:text-[#71717a] focus:outline-none"
           />
+          <kbd
+            aria-hidden="true"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-black/[0.1] bg-[#f8f7f4] px-2.5 py-1 text-[12px] font-mono text-[#71717a] select-none"
+          >
+            /
+          </kbd>
           <button
             type="submit"
-            className="flex-shrink-0 cursor-pointer rounded-full bg-[#141416] px-6 py-3 font-semibold text-white hover:bg-black"
+            className="apple-press flex-shrink-0 cursor-pointer rounded-xl bg-[#064E3B] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#065F46] transition-colors"
           >
             Search
           </button>
         </form>
 
         {open && suggestions.length > 0 && (
-          <ul className="absolute left-0 right-0 top-full z-30 mt-3 rounded-2xl border border-black/10 bg-white p-2 shadow-[0_24px_56px_-16px_rgba(20,20,22,0.22)]">
+          <ul className="absolute left-0 right-0 top-full z-30 mt-2 rounded-2xl border border-black/10 bg-white p-2 shadow-[0_24px_56px_-16px_rgba(20,20,22,0.2)]">
             {suggestions.map((place) => (
               <li key={place.url}>
                 <a
@@ -108,18 +137,20 @@ export function HeroSearch() {
         )}
       </div>
 
-      <ul className="mt-8 flex flex-wrap justify-center gap-3">
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#71717a] mr-1">
+          Try:
+        </span>
         {CHIPS.map((chip) => (
-          <li key={chip}>
-            <Link
-              href={searchHref(chip)}
-              className="block rounded-full border border-black/10 bg-white px-5 py-2.5 text-[#42424a] transition-transform duration-200 hover:-translate-y-1 hover:text-[#141416]"
-            >
-              {chip}
-            </Link>
-          </li>
+          <Link
+            key={chip}
+            href={searchHref(chip)}
+            className="rounded-lg border border-black/[0.1] bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#141416] hover:border-[#064E3B]/40 hover:text-[#064E3B] transition-colors"
+          >
+            {chip}
+          </Link>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

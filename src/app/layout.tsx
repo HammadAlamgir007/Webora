@@ -2,6 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { WeboraShell } from "@/components/WeboraShell";
+import { AnalyticsScripts } from "@/components/AnalyticsScripts";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+} from "@/lib/seo";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,55 +23,66 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://webora.app";
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Webora — Find the right website for any task",
-    template: "%s · Webora",
+    default: DEFAULT_TITLE,
+    template: `%s · ${SITE_NAME}`,
   },
-  description:
-    "Say what you want to do and discover websites for it: films, books, shopping by country, games, coding and more.",
-  applicationName: "Webora",
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
-    "curated website directory",
+    "useful websites",
     "best websites",
-    "useful tools",
-    "software directory",
-    "privacy friendly apps",
-    "developer tools",
+    "curated website directory",
+    "online tools",
     "AI tools",
-    "productivity apps",
+    "developer tools",
+    "design tools",
+    "educational websites",
+    "privacy friendly apps",
+    "Siftly",
   ],
-  authors: [{ name: "Webora Editorial" }],
-  creator: "Webora",
-  publisher: "Webora",
+  authors: [{ name: `${SITE_NAME} Editorial` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   category: "technology",
   alternates: {
     canonical: "/",
   },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification
+            ? { other: { "msvalidate.01": bingVerification } }
+            : {}),
+        },
+      }
+    : {}),
   openGraph: {
     type: "website",
-    siteName: "Webora",
+    siteName: SITE_NAME,
     locale: "en_US",
     url: "/",
-    title: "Webora — Find the right website for any task",
-    description: "Say what you want to do. Get the best websites for it.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Webora: find the right website for any task",
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Webora — Find the right website for any task",
-    description: "Say what you want to do. Get the best websites for it.",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: ["/opengraph-image"],
   },
   robots: {
@@ -92,27 +111,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        url: siteUrl,
-        name: "Webora",
-        description: "Find websites by what you want to do.",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        alternateName: SITE_TAGLINE,
+        description: DEFAULT_DESCRIPTION,
         inLanguage: "en",
-        publisher: { "@id": `${siteUrl}/#organization` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
         potentialAction: {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+            urlTemplate: `${SITE_URL}/search?q={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },
       },
       {
         "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Webora",
-        url: siteUrl,
-        description: "A directory of websites, searchable by what you want to do.",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon.svg`,
+        description: `${SITE_TAGLINE} ${DEFAULT_DESCRIPTION}`,
         sameAs: [],
       },
     ],
@@ -123,12 +144,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#141416] selection:bg-[#dcebff] selection:text-[#001b3f]">
+      <body className="min-h-full flex flex-col bg-white text-[#141416] selection:bg-[#ccfbf1] selection:text-[#042f2e]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <WeboraShell>{children}</WeboraShell>
+        <AnalyticsScripts />
       </body>
     </html>
   );

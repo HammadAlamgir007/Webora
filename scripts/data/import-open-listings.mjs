@@ -8,16 +8,29 @@
  * A website is kept only if it uses HTTPS, appears in the popularity ranking,
  * passes the blocklist, answers a request, and is not already curated.
  */
-import { createReadStream, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { PLACES } from "../../src/data/places.ts";
 import { checkUrl, inParallel } from "./check-url.mjs";
 import { BLOCKED_DOMAINS, BLOCKED_TEXT, SHARED_HOSTS } from "./blocklist.mjs";
+import { parseCsv } from "./csv.mjs";
 
 const WIKIDATA = "data/raw/wikidata/websites.json";
+const CLASSIFICATION_CSV = "data/raw/website_classification.csv";
 const MAJESTIC = "data/raw/majestic/majestic_million.csv";
 const OUT = "data/seed/open-listings.json";
 const RANK_LIMIT = 500_000;
+
+const CSV_CATEGORY_ACTIVITIES = {
+  Education: ["learning"],
+  "Computers and Technology": ["coding"],
+  "Streaming Services": ["streaming", "movies"],
+  Sports: ["sports"],
+  "E-Commerce": ["shopping"],
+  Games: ["games"],
+  Photography: ["fun"],
+  "Business/Corporate": ["documents"],
+};
 
 const offline = process.argv.includes("--offline");
 const skipped = {};
@@ -46,8 +59,41 @@ function readAddress(value) {
 
 const sentence = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
+function nameFromDomain(domain) {
+  const label = domain.split(".")[0] ?? domain;
+  return label
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => sentence(part))
+    .join(" ");
+}
+
+function readClassificationSites() {
+  if (!existsSync(CLASSIFICATION_CSV)) return [];
+  const rows = parseCsv(readFileSync(CLASSIFICATION_CSV, "utf8"));
+  const items = [];
+  for (let i = 0; i < rows.length; i += 1) {
+    const row = rows[i];
+    const activities = CSV_CATEGORY_ACTIVITIES[row.Category];
+    if (!activities || !row.website_url) continue;
+    const parsed = readAddress(row.website_url);
+    if (!parsed) continue;
+    items.push({
+      id: `csv-${i}`,
+      name: nameFromDomain(parsed.domain),
+      description: `${row.Category} resource (${parsed.domain})`,
+      website: `${parsed.url.protocol}//${parsed.url.host}`,
+      countries: [],
+      types: [row.Category],
+      activities,
+    });
+  }
+  return items;
+}
+
 const source = JSON.parse(readFileSync(WIKIDATA, "utf8"));
-const addresses = source.sites.map((site) => ({ site, address: readAddress(site.website) }));
+const rawSites = [...source.sites, ...readClassificationSites()];
+const addresses = rawSites.map((site) => ({ site, address: readAddress(site.website) }));
 const ranks = await readRanks(new Set(addresses.map((a) => a.address?.domain)));
 const curated = new Set(PLACES.map((place) => place.domain));
 
@@ -110,4 +156,4 @@ writeFileSync(
     1
   ) + "\n"
 );
-console.log({ read: source.sites.length, kept: listings.length, skipped });
+console.log({ read: rawSites.length, kept: listings.length, skipped });

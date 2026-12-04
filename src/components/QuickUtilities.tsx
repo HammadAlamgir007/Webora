@@ -162,11 +162,11 @@ export function QuickUtilities() {
   const [text, setText] = useState("");
   const [caseText, setCaseText] = useState("");
   const [jsonText, setJsonText] = useState(
-    '{"name":"Webora","phase":4,"verified":true,"tools":["compare","utilities"]}'
+    '{"name":"Siftly","phase":4,"verified":true,"tools":["compare","utilities"]}'
   );
   const [base64Text, setBase64Text] = useState("");
   const [base64Mode, setBase64Mode] = useState<"encode" | "decode">("encode");
-  const [hex, setHex] = useState("#0071E3");
+  const [hex, setHex] = useState("#0D9488");
   const [slugText, setSlugText] = useState("");
 
   const stats = useMemo(() => {
@@ -278,7 +278,7 @@ export function QuickUtilities() {
                   >
                     <Icon
                       className={`w-4 h-4 flex-shrink-0 ${
-                        isActive ? "text-white" : "text-[#0071E3]"
+                        isActive ? "text-white" : "text-[#0D9488]"
                       }`}
                     />
                     <span className="min-w-0">
@@ -300,7 +300,7 @@ export function QuickUtilities() {
 
             <div className="hidden lg:block mt-3 p-4 rounded-[22px] bg-[#F9F9FB] border border-black/[0.04]">
               <div className="flex items-center gap-1.5 mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#0071E3]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-[#1D1D1F]">
                   Privacy note
                 </span>
@@ -337,7 +337,7 @@ export function QuickUtilities() {
                     onChange={(e) => setText(e.target.value)}
                     rows={9}
                     placeholder="Paste or type anything. Counting happens as you type."
-                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] text-body-md text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white resize-y"
+                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] text-body-md text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white resize-y"
                   />
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {[
@@ -377,7 +377,7 @@ export function QuickUtilities() {
                     onChange={(e) => setCaseText(e.target.value)}
                     rows={5}
                     placeholder="Type a headline or variable name..."
-                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] text-body-md text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white resize-y"
+                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] text-body-md text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white resize-y"
                   />
                   <div className="flex flex-wrap gap-2">
                     {[
@@ -433,7 +433,7 @@ export function QuickUtilities() {
                     rows={7}
                     spellCheck={false}
                     placeholder='{"hello":"world"}'
-                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] font-mono text-[12px] text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white resize-y"
+                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] font-mono text-[12px] text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white resize-y"
                   />
                   <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -517,7 +517,7 @@ export function QuickUtilities() {
                         ? "Type UTF-8 text to encode..."
                         : "Paste Base64 to decode..."
                     }
-                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] font-mono text-[12px] text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white resize-y"
+                    className="w-full p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.05] font-mono text-[12px] text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white resize-y"
                   />
                   <div className="flex items-center gap-2">
                     <button
@@ -551,7 +551,7 @@ export function QuickUtilities() {
                   <div className="flex flex-wrap items-center gap-3">
                     <input
                       type="color"
-                      value={rgb ? hex : "#0071E3"}
+                      value={rgb ? hex : "#0D9488"}
                       onChange={(e) => setHex(e.target.value)}
                       aria-label="Pick a color"
                       className="w-12 h-12 rounded-xl border border-black/[0.08] bg-white p-1 cursor-pointer"
@@ -560,8 +560,8 @@ export function QuickUtilities() {
                       type="text"
                       value={hex}
                       onChange={(e) => setHex(e.target.value)}
-                      placeholder="#0071E3"
-                      className="w-40 px-4 py-2.5 rounded-xl bg-[#F9F9FB] border border-black/[0.05] font-mono text-[13px] text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white"
+                      placeholder="#0D9488"
+                      className="w-40 px-4 py-2.5 rounded-xl bg-[#F9F9FB] border border-black/[0.05] font-mono text-[13px] text-[#1D1D1F] focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white"
                     />
                     <span
                       className="w-12 h-12 rounded-xl border border-black/[0.06]"
@@ -616,7 +616,7 @@ export function QuickUtilities() {
                     value={slugText}
                     onChange={(e) => setSlugText(e.target.value)}
                     placeholder="The Quiet Renaissance of Single-Purpose Software"
-                    className="w-full px-4 py-3 rounded-xl bg-[#F9F9F9] border border-black/[0.05] text-body-md text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F9F9F9] border border-black/[0.05] text-body-md text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white"
                   />
                   <div className="p-4 rounded-2xl bg-[#F9F9FB] border border-black/[0.03]">
                     <p className="text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">
@@ -651,11 +651,11 @@ export function QuickUtilities() {
           <div className="flex items-center gap-2">
             <Link
               href="/submit"
-              className="text-label-md text-[#0071E3] font-medium hover:underline"
+              className="text-label-md text-[#0D9488] font-medium hover:underline"
             >
               Submit a utility
             </Link>
-            <ArrowUpRight className="w-3.5 h-3.5 text-[#0071E3]" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#0D9488]" />
           </div>
         </div>
       </section>

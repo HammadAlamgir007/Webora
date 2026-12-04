@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Webora: find the right website for any task";
+export const alt = "Siftly — The Internet, Curated.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,7 +19,7 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 44,
+          gap: 38,
           background: "#faf9f7",
           color: "#141416",
         }}
@@ -27,23 +27,23 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`data:image/svg+xml;base64,${mark}`} width={72} height={72} alt="" />
-          <div style={{ fontSize: 48, letterSpacing: "-0.04em" }}>Webora</div>
+          <div style={{ fontSize: 48, fontWeight: 700, letterSpacing: "-0.03em" }}>Siftly</div>
         </div>
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            fontSize: 76,
+            fontSize: 74,
             lineHeight: 1.1,
             letterSpacing: "-0.045em",
           }}
         >
-          <div>Find the right website</div>
-          <div style={{ color: "#4f46e5" }}>for any task.</div>
+          <div>The Internet,</div>
+          <div style={{ color: "#0D9488" }}>Curated.</div>
         </div>
-        <div style={{ fontSize: 28, color: "#55555e" }}>
-          Say what you want to do. Get the best websites for it.
+        <div style={{ fontSize: 26, color: "#55555e" }}>
+          Discover useful websites, online tools, and digital resources without the noise.
         </div>
       </div>
     ),

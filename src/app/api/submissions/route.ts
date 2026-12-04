@@ -1,6 +1,40 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CATEGORIES } from "@/data/webora-data";
 import { supabaseConfig, supabaseRequest } from "@/server/supabase";
+
+const LOCAL_SUBMISSIONS_PATH = "data/submissions.json";
+
+function saveSubmissionLocally(entry: {
+  name: string;
+  url: string;
+  tagline: string;
+  category: string;
+  email: string;
+  details: Record<string, unknown>;
+}) {
+  let existing: Array<{ url: string; status: string; created_at: string } & typeof entry> = [];
+  if (existsSync(LOCAL_SUBMISSIONS_PATH)) {
+    try {
+      existing = JSON.parse(readFileSync(LOCAL_SUBMISSIONS_PATH, "utf8"));
+    } catch {
+      existing = [];
+    }
+  }
+  const duplicate = existing.some(
+    (s) => s.status === "new" && s.url.toLowerCase() === entry.url.toLowerCase()
+  );
+  if (duplicate) return "duplicate" as const;
+
+  mkdirSync("data", { recursive: true });
+  existing.push({
+    ...entry,
+    status: "new",
+    created_at: new Date().toISOString(),
+  });
+  writeFileSync(LOCAL_SUBMISSIONS_PATH, JSON.stringify(existing, null, 2) + "\n");
+  return "saved" as const;
+}
 
 const reply = (status: number, error?: string) =>
   NextResponse.json(error ? { error } : { ok: true }, { status });
@@ -42,10 +76,6 @@ export async function POST(request: NextRequest) {
     return reply(400, "Enter a valid email address.");
   }
 
-  if (!supabaseConfig()) {
-    return reply(503, "Submissions are not set up yet, so this was not saved.");
-  }
-
   const list = (value: unknown) =>
     Array.isArray(value) ? value.slice(0, 10).map((item) => text(item, 40)) : [];
   const details = {
@@ -57,6 +87,12 @@ export async function POST(request: NextRequest) {
     platforms: list(body.platforms),
     disclosures: list(body.disclosures),
   };
+
+  if (!supabaseConfig()) {
+    const localResult = saveSubmissionLocally({ name, url, tagline, category, email, details });
+    if (localResult === "duplicate") return reply(409, "That address is already waiting for review.");
+    return reply(201);
+  }
 
   try {
     const response = await supabaseRequest("submissions", {
@@ -71,10 +107,12 @@ export async function POST(request: NextRequest) {
     if (problem.message === "submission_limit") {
       return reply(429, "We have received many suggestions. Please try again later.");
     }
-    // The code is safe to log; the submitted values are not.
     console.error("submission rejected", response.status, problem.code);
   } catch (error) {
-    console.error("submission failed", (error as Error).name);
+    console.warn("Supabase unavailable, saving submission locally:", (error as Error).name);
+    const localResult = saveSubmissionLocally({ name, url, tagline, category, email, details });
+    if (localResult === "duplicate") return reply(409, "That address is already waiting for review.");
+    return reply(201);
   }
   return reply(502, "Your suggestion could not be saved. Please try again.");
 }

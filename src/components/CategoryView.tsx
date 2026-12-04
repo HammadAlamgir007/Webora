@@ -2,11 +2,13 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   LayoutGrid,
   List,
 } from "lucide-react";
 import type { CategoryItem, WebsiteItem } from "@/data/webora-data";
+import { ToolLogo } from "./ToolLogo";
 
 const LICENSE_FILTERS = [
   "All Models",
@@ -23,7 +25,30 @@ export function CategoryView({
   category: CategoryItem;
   tools: WebsiteItem[];
 }) {
-  const [selectedSub, setSelectedSub] = useState(category.subcategories[0]);
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const subParam = searchParams.get("sub");
+  const selectedSub = useMemo(() => {
+    if (!subParam) return category.subcategories[0];
+    const matched = category.subcategories.find(
+      (s) => s.toLowerCase() === subParam.toLowerCase()
+    );
+    return matched ?? category.subcategories[0];
+  }, [subParam, category.subcategories]);
+
+  const handleSelectSub = (sub: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (sub === category.subcategories[0]) {
+      params.delete("sub");
+    } else {
+      params.set("sub", sub);
+    }
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  };
+
   const [license, setLicense] =
     useState<(typeof LICENSE_FILTERS)[number]>("All Models");
   const [sortBy, setSortBy] = useState<"editorial" | "score" | "name">(
@@ -66,12 +91,11 @@ export function CategoryView({
               <button
                 key={sub}
                 type="button"
-                onClick={() => setSelectedSub(sub)}
-                className={`apple-press px-3.5 py-1.5 rounded-full text-label-md transition-all cursor-pointer ${
-                  active
+                onClick={() => handleSelectSub(sub)}
+                className={`apple-press px-3.5 py-1.5 rounded-full text-label-md transition-all cursor-pointer ${active
                     ? "bg-[#1D1D1F] text-white"
                     : "bg-white text-[#414753] border border-black/[0.08] hover:text-[#1D1D1F]"
-                }`}
+                  }`}
               >
                 {sub}
               </button>
@@ -89,11 +113,10 @@ export function CategoryView({
                 key={lf}
                 type="button"
                 onClick={() => setLicense(lf)}
-                className={`px-3 py-1 rounded-full text-label-md transition-colors cursor-pointer ${
-                  license === lf
-                    ? "bg-[#d7e2ff] text-[#0059b5] font-semibold"
+                className={`px-3 py-1 rounded-full text-label-md transition-colors cursor-pointer ${license === lf
+                    ? "bg-[#CCFBF1] text-[#0F766E] font-semibold"
                     : "text-neutral-600 hover:bg-black/5"
-                }`}
+                  }`}
               >
                 {lf}
               </button>
@@ -117,11 +140,10 @@ export function CategoryView({
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className={`p-1.5 rounded-full cursor-pointer ${
-                  viewMode === "grid"
+                className={`p-1.5 rounded-full cursor-pointer ${viewMode === "grid"
                     ? "bg-[#F5F5F7] text-[#1D1D1F]"
                     : "text-neutral-400"
-                }`}
+                  }`}
                 aria-label="Grid view"
               >
                 <LayoutGrid className="w-4 h-4" />
@@ -129,11 +151,10 @@ export function CategoryView({
               <button
                 type="button"
                 onClick={() => setViewMode("list")}
-                className={`p-1.5 rounded-full cursor-pointer ${
-                  viewMode === "list"
+                className={`p-1.5 rounded-full cursor-pointer ${viewMode === "list"
                     ? "bg-[#F5F5F7] text-[#1D1D1F]"
                     : "text-neutral-400"
-                }`}
+                  }`}
                 aria-label="List view"
               >
                 <List className="w-4 h-4" />
@@ -145,51 +166,67 @@ export function CategoryView({
 
       {/* Evaluated Directory Grid */}
       <section className="py-8">
-
-        <div
-          className={
-            viewMode === "grid"
-              ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-              : "flex flex-col gap-4"
-          }
-        >
-          {filteredTools.map((tool) => (
-            <Link
-              key={tool.slug}
-              href={`/website/${tool.slug}`}
-              className="apple-card-hover bg-white rounded-[22px] p-5 border border-[#E5E5EA] flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
+        {filteredTools.length === 0 ? (
+          <div className="rounded-[22px] border border-[#E5E5EA] bg-white p-10 text-center">
+            <p className="text-headline-md text-[#1D1D1F] mb-2">
+              No tools match this filter
+            </p>
+            <p className="text-body-sm text-[#414753] mb-5">
+              Try switching the license model or resetting the subcategory filter.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setLicense("All Models");
+                handleSelectSub(category.subcategories[0]);
+              }}
+              className="apple-press px-4 py-2 rounded-full bg-[#1D1D1F] text-white text-label-md cursor-pointer"
             >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <div
-                    className={`w-10 h-10 rounded-xl ${tool.iconBg} ${tool.iconTextColor ?? "text-white"} flex items-center justify-center font-bold text-xs`}
-                  >
-                    {tool.iconText}
+              Reset filters
+            </button>
+          </div>
+        ) : (
+          <div
+            className={
+              viewMode === "grid"
+                ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+                : "flex flex-col gap-4"
+            }
+          >
+            {filteredTools.map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/website/${tool.slug}`}
+                className="apple-card-hover bg-white rounded-[22px] p-5 border border-[#E5E5EA] flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <ToolLogo site={tool} size="sm" verified={tool.isVerified} />
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] font-medium text-[#0F766E]">
+                      {tool.pricingBadge}
+                    </span>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] font-medium text-[#0059b5]">
-                    {tool.pricingBadge}
-                  </span>
+                  <h3 className="text-headline-sm text-[#1D1D1F] mb-0.5">
+                    {tool.name}
+                  </h3>
+                  <p className="text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
+                    {tool.subcategory}
+                  </p>
+                  <p className="text-body-sm text-[#414753] leading-relaxed line-clamp-3 mb-4">
+                    {tool.tagline}
+                  </p>
                 </div>
-                <h3 className="text-headline-sm text-[#1D1D1F] mb-0.5">
-                  {tool.name}
-                </h3>
-                <p className="text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
-                  {tool.subcategory}
-                </p>
-                <p className="text-body-sm text-[#414753] leading-relaxed line-clamp-3 mb-4">
-                  {tool.tagline}
-                </p>
-              </div>
 
-              <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-label-md">
-                <span className="text-[#0071E3] font-medium">
-                  Score: {tool.curatorScore}/10
-                </span>
-                <span className="text-neutral-400">{tool.footerNote}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
+                <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-label-md">
+                  <span className="text-[#0D9488] font-medium">
+                    Score: {tool.curatorScore}/10
+                  </span>
+                  <span className="text-neutral-400">{tool.footerNote}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </section>
 
 

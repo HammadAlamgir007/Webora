@@ -16,12 +16,12 @@ import { PHASES, PHASE_STATUS_TONE } from "@/data/phases";
 export const metadata: Metadata = {
   title: "Phase roadmap",
   description:
-    "See what Webora has built, what is live now, and what comes next: discovery, curation, trust, and community.",
+    "See what Siftly has built, what is live now, and what comes next: discovery, curation, trust, and community.",
   alternates: { canonical: "/phases" },
   openGraph: {
-    title: "Phase roadmap · Webora",
+    title: "Phase roadmap · Siftly",
     description:
-      "See what Webora has built, what is live now, and what comes next.",
+      "See what Siftly has built, what is live now, and what comes next.",
     url: "/phases",
   },
 };
@@ -44,7 +44,7 @@ export default function PhasesPage() {
               <span className="text-neutral-300">/</span>
               <span className="text-[#1D1D1F]">Platform</span>
               <span className="text-neutral-300">/</span>
-              <span className="text-[#0059b5] font-semibold">Phase Ledger</span>
+              <span className="text-[#0F766E] font-semibold">Phase Ledger</span>
             </nav>
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-label-caps uppercase tracking-wider text-[#414753] shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -57,7 +57,7 @@ export default function PhasesPage() {
               Four phases. One permanent index.
             </h1>
             <p className="text-body-lg text-[#414753] leading-relaxed mb-6">
-              Webora shipped in deliberate layers: a verified discovery index,
+              Siftly shipped in deliberate layers: a verified discovery index,
               curated stacks, a creator verification ecosystem, and a final
               expansion into comparison, learning, and zero-upload utilities.
               Every phase is live and linked below.
@@ -99,13 +99,13 @@ export default function PhasesPage() {
                   className="group flex items-center gap-3 p-3 rounded-2xl bg-[#F9F9FB] hover:bg-[#F5F5F7] border border-black/[0.03] transition-colors"
                 >
                   <span className="w-9 h-9 rounded-xl bg-white border border-black/[0.05] flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-4 h-4 text-[#0071E3]" />
+                    <Icon className="w-4 h-4 text-[#0D9488]" />
                   </span>
                   <span className="min-w-0">
                     <span className="block font-mono text-[10px] uppercase tracking-wider text-neutral-400">
                       Phase {phase.number}
                     </span>
-                    <span className="block text-body-sm font-semibold text-[#1D1D1F] truncate group-hover:text-[#0071E3] transition-colors">
+                    <span className="block text-body-sm font-semibold text-[#1D1D1F] truncate group-hover:text-[#0D9488] transition-colors">
                       {phase.name}
                     </span>
                   </span>
@@ -156,7 +156,7 @@ export default function PhasesPage() {
                         <h2 className="text-headline-md text-[#1D1D1F] tracking-tight">
                           {phase.name}
                         </h2>
-                        <p className="text-body-sm text-[#0071E3] font-medium">
+                        <p className="text-body-sm text-[#0D9488] font-medium">
                           {phase.tagline}
                         </p>
                       </div>

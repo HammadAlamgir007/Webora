@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { ToolLogo } from "./ToolLogo";
 import {
   ArrowUpRight,
   Check,
@@ -122,11 +123,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                   key={site.slug}
                   className="inline-flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-full bg-[#F5F5F7] border border-black/[0.05]"
                 >
-                  <span
-                    className={`w-5 h-5 rounded-md ${site.iconBg} ${site.iconTextColor ?? "text-white"} flex items-center justify-center font-bold text-[8px]`}
-                  >
-                    {site.iconText}
-                  </span>
+                  <ToolLogo site={site} size="xs" />
                   <span className="text-label-md font-medium text-[#1D1D1F]">
                     {site.name}
                   </span>
@@ -157,7 +154,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search entries to add..."
-                className="w-full pl-9 pr-3 py-2 rounded-full bg-[#F9F9FB] border border-black/[0.05] text-body-sm text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0071E3]/25 focus:bg-white"
+                className="w-full pl-9 pr-3 py-2 rounded-full bg-[#F9F9FB] border border-black/[0.05] text-body-sm text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white"
               />
             </div>
           </div>
@@ -180,11 +177,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                     onClick={() => toggle(site.slug)}
                     className="flex items-center gap-2.5 p-2 rounded-xl bg-[#F9F9FB] hover:bg-[#F5F5F7] border border-black/[0.03] text-left transition-colors group"
                   >
-                    <span
-                      className={`w-8 h-8 rounded-lg ${site.iconBg} ${site.iconTextColor ?? "text-white"} flex items-center justify-center font-bold text-[10px] flex-shrink-0`}
-                    >
-                      {site.iconText}
-                    </span>
+                    <ToolLogo site={site} size="xs" />
                     <span className="min-w-0 flex-1">
                       <span className="block text-body-sm font-semibold text-[#1D1D1F] truncate">
                         {site.name}
@@ -193,7 +186,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                         {site.categoryName}
                       </span>
                     </span>
-                    <Plus className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#0071E3] flex-shrink-0" />
+                    <Plus className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#0D9488] flex-shrink-0" />
                   </button>
                 ))}
               </div>
@@ -238,15 +231,11 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <span
-                              className={`w-10 h-10 rounded-xl ${site.iconBg} ${site.iconTextColor ?? "text-white"} flex items-center justify-center font-bold text-xs flex-shrink-0`}
-                            >
-                              {site.iconText}
-                            </span>
+                            <ToolLogo site={site} size="sm" verified={site.isVerified} />
                             <div className="min-w-0">
                               <Link
                                 href={`/website/${site.slug}`}
-                                className="block text-body-md font-semibold text-[#1D1D1F] hover:text-[#0071E3] truncate"
+                                className="block text-body-md font-semibold text-[#1D1D1F] hover:text-[#0D9488] truncate"
                               >
                                 {site.name}
                               </Link>
@@ -278,7 +267,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                         <span
                           className={`inline-flex items-baseline gap-1 ${
                             site.curatorScore === bestScore
-                              ? "text-[#0071E3] font-bold"
+                              ? "text-[#0D9488] font-bold"
                               : "text-[#1D1D1F] font-semibold"
                           }`}
                         >
@@ -353,7 +342,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                               : "Standard telemetry"}
                           </span>
                           {site.isClientSide && (
-                            <span className="inline-flex items-center gap-1 text-[11px] text-[#0071E3]">
+                            <span className="inline-flex items-center gap-1 text-[11px] text-[#0D9488]">
                               <Lock className="w-3.5 h-3.5" />
                               Client-side execution
                             </span>
@@ -385,7 +374,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                               key={feature.title}
                               className="flex items-start gap-1.5 text-[12px] text-[#414753]"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#0071E3] mt-0.5 flex-shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488] mt-0.5 flex-shrink-0" />
                               {feature.title}
                             </li>
                           ))}
@@ -452,13 +441,13 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-body-sm text-neutral-500 inline-flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#0071E3]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#0D9488]" />
             Scores are editorial, never sponsored. Pricing reflects the free
             tier where one exists.
           </p>
           <Link
             href="/search"
-            className="text-label-md text-[#0071E3] font-medium hover:underline"
+            className="text-label-md text-[#0D9488] font-medium hover:underline"
           >
             Find more entries →
           </Link>

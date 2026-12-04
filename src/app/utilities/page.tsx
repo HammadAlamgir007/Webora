@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Free browser tools that run on your device: word counter, case converter, JSON formatter, Base64, color converter, and slug generator.",
   alternates: { canonical: "/utilities" },
   openGraph: {
-    title: "Quick utilities · Webora",
+    title: "Quick utilities · Siftly",
     description:
       "Free browser tools that run on your device, with no upload and no tracking.",
     url: "/utilities",

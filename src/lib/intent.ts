@@ -1,7 +1,6 @@
 /** Turns a sentence like "free books in Japan" into places to visit. */
 import { ACTIVITIES, COUNTRIES, type ActivitySlug, type CountryCode } from "@/data/activities";
 import type { Listing } from "@/data/listing";
-import { comparePlaces } from "./rank-places";
 
 export interface Intent {
   activities: ActivitySlug[];
@@ -100,7 +99,9 @@ export function findPlaces(intent: Intent, all: Listing[]): PlaceResults {
 
   const score = (p: Listing) =>
     relevance(p, words) + p.activities.filter((a) => activities.includes(a)).length;
-  pool = [...pool].sort((a, b) => score(b) - score(a) || comparePlaces(a, b, intent));
+  pool = [...pool].sort(
+    (a, b) => score(b) - score(a) || Number(Boolean(b.verified)) - Number(Boolean(a.verified))
+  );
 
   return {
     local: country ? pool.filter((p) => p.countries) : pool,

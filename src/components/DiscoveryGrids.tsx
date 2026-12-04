@@ -17,7 +17,7 @@ export async function ActivityGrid() {
           >
             <Backdrop name={activity.backdrop} />
             <div>
-              <span className="w-10 h-10 rounded-2xl bg-white inline-flex items-center justify-center text-[#0071E3] shadow-sm">
+              <span className="w-10 h-10 rounded-2xl bg-white inline-flex items-center justify-center text-[#0D9488] shadow-sm">
                 <ActivityIcon slug={activity.slug} />
               </span>
             </div>

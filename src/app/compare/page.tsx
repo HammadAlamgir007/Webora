@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     "Put two to four tools side by side. Compare price, privacy, platforms, and editor scores in one clean table.",
   alternates: { canonical: "/compare" },
   openGraph: {
-    title: "Compare tools · Webora",
+    title: "Compare tools · Siftly",
     description:
       "Put two to four tools side by side and see the trade-offs clearly.",
     url: "/compare",
