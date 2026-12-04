@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { COUNTRIES, type CountryCode } from "@/data/activities";
 import type { Listing } from "@/data/listing";
+import { CountryFlag } from "./CountryFlag";
 import { PlaceGrid } from "./PlaceCard";
 
 const CONDITIONS = [
@@ -41,11 +42,12 @@ export function PlaceBrowser({
   );
 
   // Local places lead; international ones follow.
-  const groups = (
+  const groups: { title: string; code?: CountryCode; items: Listing[] }[] = (
     groupByCountry || country !== "all"
       ? [
           ...countries.map((c) => ({
             title: c.name,
+            code: c.code,
             items: matching.filter((p) => p.countries?.includes(c.code)),
           })),
           { title: "International", items: matching.filter((p) => !p.countries) },
@@ -94,7 +96,10 @@ export function PlaceBrowser({
       {groups.map((group) => (
         <section key={group.title || "all"} className="mb-10">
           {group.title && (
-            <h2 className="text-headline-lg text-[#141416] mb-4">{group.title}</h2>
+            <h2 className="text-headline-lg text-[#141416] mb-4 flex items-center gap-2.5">
+              {group.code && <CountryFlag code={group.code} size="md" />}
+              <span>{group.title}</span>
+            </h2>
           )}
           <PlaceGrid places={group.items} />
         </section>

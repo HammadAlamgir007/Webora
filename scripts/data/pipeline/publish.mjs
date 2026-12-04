@@ -1,7 +1,7 @@
 /**
  * Publishes commercially cleared, ranked candidates from `data/processed/candidates.json`
- * into `data/seed/open-listings.json`, preserving full compatibility with `src/server/listings.ts`
- * and `scripts/supabase/make-seed.mjs`.
+ * into `data/seed/open-listings.json`, preserving balanced category coverage and full
+ * compatibility with `src/server/listings.ts` and `scripts/supabase/make-seed.mjs`.
  *
  *   npm run data:publish
  *   npm run data:publish -- --rank-limit=500000
@@ -13,7 +13,22 @@ import { isCommerciallyCleared } from "../sources/license-registry.mjs";
 const CANDIDATES_PATH = "data/processed/candidates.json";
 const OUT_PATH = "data/seed/open-listings.json";
 
-export function publishSeed({ rankLimit = 500_000 } = {}) {
+const CATEGORY_DEFAULT_ACTIVITIES = {
+  "ai-machine-intelligence": ["coding"],
+  "developer-tooling": ["coding"],
+  "design-typography": ["fun"],
+  "productivity-focus": ["documents"],
+  "documents-knowledge": ["documents"],
+  "everyday-micro-utilities": ["documents"],
+  "media-video-production": ["streaming"],
+  "education-learning": ["learning"],
+  "business-ledger": ["documents"],
+  "privacy-encryption": ["privacy"],
+  "shopping-commerce": ["shopping"],
+  "news-games-sports": ["fun"],
+};
+
+export function publishSeed({ rankLimit = 500_000, maxPerCategory = 160 } = {}) {
   if (!existsSync(CANDIDATES_PATH)) {
     throw new Error(`Missing ${CANDIDATES_PATH}. Run "npm run data:ingest" first.`);
   }
@@ -21,13 +36,14 @@ export function publishSeed({ rankLimit = 500_000 } = {}) {
   const { generatedAt, candidates } = JSON.parse(readFileSync(CANDIDATES_PATH, "utf8"));
   const credits = new Set([
     "Website details: Wikidata (CC0)",
+    "Directory data: Curlie.org (CC BY 3.0)",
     "Popularity rank: Majestic Million (CC BY 3.0)",
   ]);
 
-  const kept = [];
+  const pool = [];
   let heldForLicense = 0;
   let heldForRank = 0;
-  let heldForActivity = 0;
+  let heldForTaxonomy = 0;
 
   for (const cand of candidates) {
     if (!isCommerciallyCleared(cand.sources)) {
@@ -38,8 +54,14 @@ export function publishSeed({ rankLimit = 500_000 } = {}) {
       heldForRank += 1;
       continue;
     }
-    if (!cand.activities || cand.activities.length === 0) {
-      heldForActivity += 1;
+
+    const categories = cand.categories ?? [];
+    let activities = cand.activities ?? [];
+    if (activities.length === 0 && categories.length > 0) {
+      activities = CATEGORY_DEFAULT_ACTIVITIES[categories[0]] ?? ["fun"];
+    }
+    if (activities.length === 0 && categories.length === 0) {
+      heldForTaxonomy += 1;
       continue;
     }
 
@@ -48,20 +70,31 @@ export function publishSeed({ rankLimit = 500_000 } = {}) {
     );
     if (primaryCleared?.attribution) credits.add(primaryCleared.attribution);
 
-    kept.push({
+    pool.push({
       id: primaryCleared?.recordId ?? cand.domain,
       name: cand.name,
       domain: cand.domain,
       url: cand.url,
       summary: cand.description || `Listed via ${primaryCleared?.name ?? "open data"}.`,
-      activities: cand.activities,
-      categories: cand.categories ?? [],
+      activities,
+      categories,
       countries: cand.countries ?? [],
       rank: cand.rank,
     });
   }
 
-  kept.sort((a, b) => a.rank - b.rank);
+  pool.sort((a, b) => a.rank - b.rank);
+
+  // Keep balanced top-ranked items across all categories so every category has rich listings.
+  const perCategoryCount = new Map();
+  const kept = [];
+  for (const item of pool) {
+    const primaryCat = item.categories[0] ?? "(uncategorized)";
+    const current = perCategoryCount.get(primaryCat) ?? 0;
+    if (current >= maxPerCategory) continue;
+    perCategoryCount.set(primaryCat, current + 1);
+    kept.push(item);
+  }
 
   mkdirSync("data/seed", { recursive: true });
   writeFileSync(
@@ -82,7 +115,8 @@ export function publishSeed({ rankLimit = 500_000 } = {}) {
     published: kept.length,
     heldForLicense,
     heldForRank,
-    heldForActivity,
+    heldForTaxonomy,
+    byCategory: Object.fromEntries(perCategoryCount),
   };
 }
 

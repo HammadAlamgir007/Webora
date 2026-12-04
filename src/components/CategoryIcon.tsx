@@ -9,6 +9,8 @@ import {
   Landmark,
   ShieldCheck,
   Wrench,
+  ShoppingBag,
+  Newspaper,
 } from "lucide-react";
 import type { CategoryItem } from "@/data/webora-data";
 
@@ -38,5 +40,9 @@ export function CategoryIcon({
       return <ShieldCheck className={className} strokeWidth={1.75} />;
     case "wrench":
       return <Wrench className={className} strokeWidth={1.75} />;
+    case "shopping":
+      return <ShoppingBag className={className} strokeWidth={1.75} />;
+    case "newspaper":
+      return <Newspaper className={className} strokeWidth={1.75} />;
   }
 }

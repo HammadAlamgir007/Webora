@@ -88,6 +88,7 @@
   body {
     margin: 0;
     padding: 0;
+    overflow-x: clip;
     background-color: #ffffff;
     color: var(--ink);
     font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
@@ -304,29 +305,37 @@
 /* ------------------------------------------------------------------ */
 .apple-card-hover {
   transition:
-    transform 0.45s var(--apple-ease),
-    box-shadow 0.45s var(--apple-ease),
-    border-color 0.45s var(--apple-ease),
-    background-color 0.45s var(--apple-ease);
+    transform 0.4s var(--apple-ease),
+    box-shadow 0.4s var(--apple-ease),
+    border-color 0.35s var(--apple-ease),
+    background-color 0.35s var(--apple-ease);
   will-change: transform;
 }
 
 .apple-card-hover:hover {
   transform: translateY(-4px);
+  border-color: rgba(13, 148, 136, 0.22);
   box-shadow:
-    0 24px 48px -20px rgba(20, 20, 22, 0.18),
-    0 6px 16px -8px rgba(20, 20, 22, 0.08);
+    0 24px 48px -20px rgba(20, 20, 22, 0.16),
+    0 6px 16px -8px rgba(13, 148, 136, 0.1);
 }
 
 .hover-lift {
   transition:
-    transform 0.45s var(--apple-ease),
-    box-shadow 0.45s var(--apple-ease);
+    transform 0.38s var(--apple-ease),
+    box-shadow 0.38s var(--apple-ease),
+    border-color 0.3s var(--apple-ease);
 }
 
 .hover-lift:hover {
   transform: translateY(-3px);
+  border-color: rgba(13, 148, 136, 0.2);
   box-shadow: 0 20px 40px -24px rgba(20, 20, 22, 0.22);
+}
+
+.hover-lift:active,
+.apple-card-hover:active {
+  transform: translateY(-1px) scale(0.992);
 }
 
 .apple-press {
@@ -405,6 +414,91 @@
 
 .animate-soft-float {
   animation: softFloat 7s ease-in-out infinite;
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 0.38s var(--apple-ease) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@keyframes dropdownIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-dropdown-in {
+  animation: dropdownIn 0.22s var(--apple-ease) both;
+}
+
+@keyframes scalePop {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-pop {
+  animation: scalePop 0.24s var(--apple-ease) both;
+}
+
+@keyframes softGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0);
+  }
+}
+
+.animate-soft-glow {
+  animation: softGlow 2.8s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.group:hover .arrow-slide {
+  transform: translateX(3px);
+}
+
+.arrow-slide {
+  transition: transform 0.22s var(--apple-ease);
+}
+
+.group:hover .arrow-lift {
+  transform: translate(2px, -2px);
+}
+
+.arrow-lift {
+  transition: transform 0.22s var(--apple-ease);
 }
 
 @keyframes shimmer {

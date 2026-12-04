@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { PLACES } from "../../../src/data/places.ts";
 import { collectWikidata } from "../sources/wikidata.mjs";
+import { collectCurlie } from "../sources/curlie.mjs";
 import { collectClassificationCsv } from "../sources/classification-csv.mjs";
 import { collectTranco } from "../sources/tranco.mjs";
 import { collectGithub } from "../sources/github.mjs";
@@ -79,6 +80,7 @@ function buildMarkdownReport(report) {
 export async function runIngestion({ fetchRemote = false } = {}) {
   const adapterRunners = [
     ["wikidata", () => collectWikidata({ fetchRemote })],
+    ["curlie", () => collectCurlie()],
     ["classification_csv", () => collectClassificationCsv()],
     ["tranco", () => collectTranco()],
     ["github", () => collectGithub({ fetchRemote })],

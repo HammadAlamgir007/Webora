@@ -1,19 +1,81 @@
 /**
- * Maps candidate metadata, tags, and descriptions into Webora activities and category slugs.
+ * Maps candidate metadata, tags, and descriptions into Siftly activities and category slugs.
  */
 const KEYWORD_RULES = [
-  { pattern: /\b(ai|llm|machine learning|neural|gpt|diffusion|chatbot|osint|voice cloning|text-to-video|text-to-image|ai agent)\b/i, activities: ["coding"], categories: ["ai-machine-intelligence"] },
-  { pattern: /\b(code|developer|ide|github|api|programming|software|framework|open-source)\b/i, activities: ["coding"], categories: ["developer-tooling"] },
-  { pattern: /\b(design|typography|font|svg|figma|photo|photography|illustration|ui)\b/i, activities: ["fun"], categories: ["design-typography"] },
-  { pattern: /\b(pdf|document|spreadsheet|word processor|markdown|slides|office|converter)\b/i, activities: ["documents"], categories: ["document-pdf-tools"] },
-  { pattern: /\b(video|stream|cinema|movie|film|tv|podcast|music|audio)\b/i, activities: ["streaming", "movies"], categories: ["media-video-production"] },
-  { pattern: /\b(book|ebook|library|libraries|literature|novel|open library|reading)\b/i, activities: ["books"], categories: ["education-learning"] },
-  { pattern: /\b(course|learn|education|university|academic|journal|research|openalex)\b/i, activities: ["learning"], categories: ["education-learning"] },
-  { pattern: /\b(privacy|security|vpn|cybersecurity|password|encryption|tor)\b/i, activities: ["privacy"], categories: ["security-privacy"] },
-  { pattern: /\b(shop|store|marketplace|ecommerce|e-commerce|retail|commerce)\b/i, activities: ["shopping"], categories: [] },
-  { pattern: /\b(game|gaming|esports)\b/i, activities: ["games"], categories: [] },
-  { pattern: /\b(sport|football|cricket|basketball|tennis|olympic)\b/i, activities: ["sports"], categories: [] },
-  { pattern: /\b(anime|manga)\b/i, activities: ["anime"], categories: [] },
+  {
+    pattern:
+      /\b(ai|llm|machine learning|neural network|gpt|diffusion|chatbot|osint|voice cloning|text-to-video|text-to-image|ai agent|artificial intelligence)\b/i,
+    activities: ["coding"],
+    categories: ["ai-machine-intelligence"],
+  },
+  {
+    pattern:
+      /\b(developer tool|ide|github|programming language|software framework|compiler|open-source|code editor|web application|application software)\b/i,
+    activities: ["coding"],
+    categories: ["developer-tooling"],
+  },
+  {
+    pattern:
+      /\b(graphic design|typography|type foundry|svg|figma|photography|illustration|ui design|whiteboard)\b/i,
+    activities: ["fun"],
+    categories: ["design-typography"],
+  },
+  {
+    pattern:
+      /\b(note-taking|task manager|project management|time tracking|calendar app|launcher)\b/i,
+    activities: ["documents"],
+    categories: ["productivity-focus"],
+  },
+  {
+    pattern:
+      /\b(pdf|word processor|spreadsheet|markdown|latex|typesetting|office suite|document converter)\b/i,
+    activities: ["documents"],
+    categories: ["documents-knowledge"],
+  },
+  {
+    pattern:
+      /\b(unit converter|calculator|json formatter|image compressor|regex tester|file converter|thesaurus|dictionary)\b/i,
+    activities: ["documents"],
+    categories: ["everyday-micro-utilities"],
+  },
+  {
+    pattern:
+      /\b(video streaming service|music streaming service|online video platform|podcast|screen recorder|cinema|movie streaming)\b/i,
+    activities: ["streaming", "movies"],
+    categories: ["media-video-production"],
+  },
+  {
+    pattern:
+      /\b(ebook|digital library|open library|online course|university|academic journal|openalex)\b/i,
+    activities: ["learning"],
+    categories: ["education-learning"],
+  },
+  {
+    pattern: /\b(accounting|invoicing|financial service|tax software|billing platform)\b/i,
+    activities: ["documents"],
+    categories: ["business-ledger"],
+  },
+  {
+    pattern: /\b(privacy|cybersecurity|vpn|password manager|encryption|tor browser|private search)\b/i,
+    activities: ["privacy"],
+    categories: ["privacy-encryption"],
+  },
+  {
+    pattern: /\b(online marketplace|online shop|online store|online bookshop|ecommerce|e-commerce)\b/i,
+    activities: ["shopping"],
+    categories: ["shopping-commerce"],
+  },
+  {
+    pattern: /\b(online game|browser game|video game|esports)\b/i,
+    activities: ["games"],
+    categories: ["news-games-sports"],
+  },
+  {
+    pattern: /\b(sports news|football league|cricket|basketball|tennis|olympic|news agency|daily newspaper)\b/i,
+    activities: ["fun"],
+    categories: ["news-games-sports"],
+  },
+  { pattern: /\b(anime|manga)\b/i, activities: ["anime"], categories: ["media-video-production"] },
 ];
 
 export function classifyCandidate(candidate) {

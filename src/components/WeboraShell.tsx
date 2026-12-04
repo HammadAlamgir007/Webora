@@ -28,6 +28,8 @@ import {
   playToggleSound,
   subscribeSoundState,
   toggleSoundMuted,
+  unlockAudio,
+  type ClickSoundVoice,
 } from "@/lib/sound";
 
 const NAV_LINKS = [
@@ -79,19 +81,124 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
   const savedCount = useSavedSlugs().length;
 
   useEffect(() => {
-    const onPointerDown = (e: PointerEvent) => {
-      if (e.button !== 0) return;
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const interactive = target.closest(
-        "a, button, summary, select, [role='button'], [role='tab'], input[type='submit'], input[type='button']"
-      );
-      if (!interactive) return;
-      if (interactive.getAttribute("data-sound") === "none") return;
-      playClickSound();
+    const resolveVoice = (el: Element): ClickSoundVoice | "none" => {
+      const explicit = el.getAttribute("data-sound");
+      if (explicit === "none" || explicit === "tap" || explicit === "key" || explicit === "pop") {
+        return explicit;
+      }
+      if (
+        el.matches(
+          "input, select, label, [role='tab'], [role='option'], [role='switch']"
+        )
+      ) {
+        return "key";
+      }
+      return "tap";
     };
-    document.addEventListener("pointerdown", onPointerDown, { passive: true });
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+
+    const INTERACTIVE_SELECTOR =
+      "a, button, summary, select, label, [role='button'], [role='tab'], [role='option'], [role='menuitem'], [role='switch'], input[type='submit'], input[type='button'], input[type='checkbox'], input[type='radio']";
+
+    let touchGesture: { id: number; x: number; y: number; moved: boolean } | null = null;
+    let lastSoundAt = 0;
+
+    const triggerTargetSound = (target: EventTarget | null) => {
+      const el = target as HTMLElement | null;
+      if (!el?.closest) return;
+      const interactive = el.closest(INTERACTIVE_SELECTOR);
+      if (!interactive) return;
+      if (
+        interactive.matches(":disabled") ||
+        interactive.getAttribute("aria-disabled") === "true"
+      ) {
+        return;
+      }
+      const voice = resolveVoice(interactive);
+      if (voice === "none") return;
+      lastSoundAt = performance.now();
+      playClickSound(voice);
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      unlockAudio();
+      if (e.pointerType === "mouse") {
+        if (e.button !== 0) return;
+        triggerTargetSound(e.target);
+        return;
+      }
+      touchGesture = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        moved: false,
+      };
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (!touchGesture || e.pointerId !== touchGesture.id || touchGesture.moved) return;
+      if (Math.hypot(e.clientX - touchGesture.x, e.clientY - touchGesture.y) > 12) {
+        touchGesture.moved = true;
+      }
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      unlockAudio();
+      const validTap =
+        touchGesture && e.pointerId === touchGesture.id && !touchGesture.moved;
+      touchGesture = null;
+      if (!validTap) return;
+      triggerTargetSound(e.target);
+    };
+
+    const onPointerCancel = () => {
+      touchGesture = null;
+    };
+
+    // iOS Safari relies on touchend/click user activation for first AudioContext unlock.
+    const onTouchActivate = () => {
+      unlockAudio();
+    };
+
+    const onClickFallback = (e: MouseEvent) => {
+      unlockAudio();
+      if (performance.now() - lastSoundAt < 350) return;
+      triggerTargetSound(e.target);
+    };
+
+    const onKeyDownSound = (e: KeyboardEvent) => {
+      unlockAudio();
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const active = document.activeElement;
+      if (!active || active.getAttribute("data-sound") === "none") return;
+      if (
+        active.matches(
+          "a, button, summary, [role='button'], [role='tab'], [role='option'], [role='switch']"
+        )
+      ) {
+        lastSoundAt = performance.now();
+        playClickSound("key");
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown, { passive: true, capture: true });
+    document.addEventListener("pointermove", onPointerMove, { passive: true, capture: true });
+    document.addEventListener("pointerup", onPointerUp, { passive: true, capture: true });
+    document.addEventListener("pointercancel", onPointerCancel, { passive: true, capture: true });
+    document.addEventListener("touchstart", onTouchActivate, { passive: true, capture: true });
+    document.addEventListener("touchend", onTouchActivate, { passive: true, capture: true });
+    document.addEventListener("click", onClickFallback, { passive: true, capture: true });
+    document.addEventListener("keydown", onKeyDownSound, { passive: true, capture: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("pointermove", onPointerMove, true);
+      document.removeEventListener("pointerup", onPointerUp, true);
+      document.removeEventListener("pointercancel", onPointerCancel, true);
+      document.removeEventListener("touchstart", onTouchActivate, true);
+      document.removeEventListener("touchend", onTouchActivate, true);
+      document.removeEventListener("click", onClickFallback, true);
+      document.removeEventListener("keydown", onKeyDownSound, true);
+    };
   }, []);
 
   useEffect(() => {
@@ -150,10 +257,10 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
       </a>
 
       <header className="fixed top-0 inset-x-0 z-50 glass-strong border-b border-black/[0.06]">
-        <div className="h-20 max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between gap-4">
+        <div className="h-16 sm:h-20 max-w-7xl mx-auto px-4 sm:px-5 md:px-8 flex items-center justify-between gap-2 sm:gap-4">
           <Link
             href="/"
-            className="group flex items-center rounded-2xl focus-visible:outline-offset-4"
+            className="group flex items-center rounded-2xl focus-visible:outline-offset-4 shrink-0"
             aria-label="Siftly home"
           >
             <WeboraLogo size="lg" />
@@ -186,7 +293,7 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
               href="/saved"
               aria-label={`Saved bookmarks (${savedCount})`}
               title="Saved bookmarks & history"
-              className={`apple-press relative inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors ${
+              className={`apple-press relative inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border transition-colors ${
                 pathname === "/saved"
                   ? "border-[#0D9488]/35 bg-[#F0FDFA] text-[#0F766E]"
                   : "border-black/[0.08] bg-white text-[#42424a] hover:text-[#0F766E] hover:border-[#0D9488]/30"
@@ -207,19 +314,44 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
               aria-label={soundMuted ? "Unmute UI sounds" : "Mute UI sounds"}
               aria-pressed={soundMuted}
               title={soundMuted ? "Sounds muted — click to unmute" : "Sounds on — click to mute"}
-              className={`apple-press inline-flex items-center justify-center w-9 h-9 rounded-full border transition-colors cursor-pointer ${
+              className={`apple-press inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
                 soundMuted
                   ? "border-black/[0.08] bg-white text-[#71717a] hover:text-[#141416]"
-                  : "border-[#0D9488]/25 bg-[#F0FDFA] text-[#0F766E] hover:bg-[#CCFBF1]"
+                  : "border-[#0D9488]/25 bg-[#F0FDFA] text-[#0F766E] hover:bg-[#CCFBF1] animate-soft-glow"
               }`}
             >
               {soundMuted ? (
-                <VolumeX className="w-4 h-4" aria-hidden="true" />
+                <VolumeX key="muted" className="w-4 h-4 animate-scale-pop" aria-hidden="true" />
               ) : (
-                <Volume2 className="w-4 h-4" aria-hidden="true" />
+                <Volume2 key="active" className="w-4 h-4 animate-scale-pop" aria-hidden="true" />
               )}
             </button>
 
+            <button
+              type="button"
+              data-sound="none"
+              onClick={() => toggleSoundMuted()}
+              aria-pressed={soundMuted}
+              className="apple-press flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416] cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                {soundMuted ? (
+                  <VolumeX className="w-4 h-4 text-[#71717a]" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
+                )}
+                <span>UI Sounds (iPhone tap)</span>
+              </span>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                  soundMuted
+                    ? "bg-[#f2f2f4] text-[#71717a]"
+                    : "bg-[#F0FDFA] text-[#0F766E]"
+                }`}
+              >
+                {soundMuted ? "Muted" : "On"}
+              </span>
+            </button>
             <Link
               href="/submit"
               className="apple-press hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[12px] font-semibold tracking-tight hover:from-[#115E59] hover:to-[#0F766E] shadow-[0_2px_10px_rgba(13,148,136,0.22)]"
@@ -244,30 +376,74 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile"
-            className="md:hidden fixed inset-x-0 top-20 bottom-0 z-50 glass-strong overflow-y-auto px-5 py-6 flex flex-col gap-2 animate-apple-fade-up"
+            className="md:hidden fixed inset-x-0 top-16 sm:top-20 bottom-0 z-50 glass-strong overflow-y-auto px-4 sm:px-5 py-5 flex flex-col gap-2.5 animate-dropdown-in"
           >
             <button
               type="button"
+              data-sound="key"
               onClick={() => {
                 setMobileMenuOpen(false);
                 setCommandOpen(true);
               }}
-              className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-black/[0.07] text-left text-[14px] text-[#71717a]"
+              className="apple-press flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-black/[0.07] text-left text-[14px] text-[#71717a]"
             >
-              <Search className="w-4 h-4 text-[#0D9488]" /> Search
+              <Search className="w-4 h-4 text-[#0D9488]" /> Search websites &amp; tools…
             </button>
-            {NAV_LINKS.map((item) => (
+            {NAV_LINKS.map((item, idx) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416]"
+                style={{ "--enter-delay": `${(idx + 1) * 35}ms` } as React.CSSProperties}
+                className="animate-card-enter apple-press flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416]"
               >
-                {item.label}
+                <span>{item.label}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#71717a]" aria-hidden="true" />
               </Link>
             ))}
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              {[
+                { href: "/categories", label: "Categories" },
+                { href: "/directory", label: "A–Z Directory" },
+                { href: "/compare", label: "Compare" },
+                { href: "/saved", label: `Saved (${savedCount})` },
+              ].map((sub) => (
+                <Link
+                  key={sub.href}
+                  href={sub.href}
+                  className="apple-press px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/[0.06] text-[13px] font-medium text-[#42424a]"
+                >
+                  {sub.label}
+                </Link>
+              ))}
+            </div>
+            <button
+              type="button"
+              data-sound="none"
+              onClick={() => toggleSoundMuted()}
+              aria-pressed={soundMuted}
+              className="apple-press flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416] cursor-pointer"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                {soundMuted ? (
+                  <VolumeX className="w-4 h-4 text-[#71717a]" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
+                )}
+                <span>UI Sounds (iPhone tap)</span>
+              </span>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                  soundMuted
+                    ? "bg-[#f2f2f4] text-[#71717a]"
+                    : "bg-[#F0FDFA] text-[#0F766E]"
+                }`}
+              >
+                {soundMuted ? "Muted" : "On"}
+              </span>
+            </button>
             <Link
               href="/submit"
-              className="flex items-center justify-center gap-2 py-3.5 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[14px] font-semibold"
+              className="apple-press mt-1 flex items-center justify-center gap-2 py-3.5 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[14px] font-semibold shadow-sm"
             >
               <Plus className="w-4 h-4" /> Submit a website
             </Link>
@@ -275,7 +451,7 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main id="main-content" className="relative isolate w-full pt-20 flex-1 bg-white">
+      <main id="main-content" className="relative isolate w-full pt-16 sm:pt-20 flex-1 bg-white">
         <Backdrop
           name={backdropForPath(pathname)}
           className="inset-x-0 top-0 h-[640px] bg-top backdrop-fade"
@@ -302,14 +478,14 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
       {/* Command palette */}
       {commandOpen && (
         <div
-          className="fixed inset-0 z-[100] bg-black/25 backdrop-blur-md flex items-start justify-center pt-[10vh] px-4"
+          className="fixed inset-0 z-[100] bg-black/25 backdrop-blur-md flex items-start justify-center pt-[6vh] sm:pt-[10vh] px-3 sm:px-4"
           onClick={() => setCommandOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Search Siftly"
         >
           <div
-            className="w-full max-w-2xl glass-strong rounded-[26px] shadow-[0_32px_80px_rgba(0,0,0,0.22)] overflow-hidden animate-apple-fade-up"
+            className="w-full max-w-2xl glass-strong rounded-[22px] sm:rounded-[26px] shadow-[0_32px_80px_rgba(0,0,0,0.22)] overflow-hidden animate-dropdown-in"
             onClick={(e) => e.stopPropagation()}
           >
             <form

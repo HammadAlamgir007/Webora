@@ -76,15 +76,17 @@ export function CategoryView({
   }, [tools, selectedSub, category.subcategories, license, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-6 sm:py-8">
       <header className="pb-6 border-b border-black/[0.06]">
         <h1 className="text-display-hero text-[#1D1D1F] mb-3">{category.name}</h1>
         <p className="text-body-lg text-[#414753] max-w-2xl">{category.shortDesc}</p>
       </header>
 
-      {/* Subcategory & License Filter Bar */}
-      <div className="py-5 space-y-4">
-        <div className="flex flex-wrap items-center gap-2">
+      {tools.length > 0 && (
+        <>
+          {/* Subcategory & License Filter Bar */}
+          <div className="py-5 space-y-4">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 pb-1 sm:pb-0">
           {category.subcategories.map((sub) => {
             const active = selectedSub === sub;
             return (
@@ -92,7 +94,7 @@ export function CategoryView({
                 key={sub}
                 type="button"
                 onClick={() => handleSelectSub(sub)}
-                className={`apple-press px-3.5 py-1.5 rounded-full text-label-md transition-all cursor-pointer ${active
+                className={`apple-press shrink-0 px-3.5 py-1.5 rounded-full text-label-md transition-all cursor-pointer ${active
                     ? "bg-[#1D1D1F] text-white"
                     : "bg-white text-[#414753] border border-black/[0.08] hover:text-[#1D1D1F]"
                   }`}
@@ -104,8 +106,8 @@ export function CategoryView({
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-label-caps uppercase text-neutral-400 mr-1">
+          <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pb-1 sm:pb-0">
+            <span className="shrink-0 text-label-caps uppercase text-neutral-400 mr-1">
               License:
             </span>
             {LICENSE_FILTERS.map((lf) => (
@@ -113,7 +115,7 @@ export function CategoryView({
                 key={lf}
                 type="button"
                 onClick={() => setLicense(lf)}
-                className={`px-3 py-1 rounded-full text-label-md transition-colors cursor-pointer ${license === lf
+                className={`apple-press shrink-0 px-3 py-1 rounded-full text-label-md transition-colors cursor-pointer ${license === lf
                     ? "bg-[#CCFBF1] text-[#0F766E] font-semibold"
                     : "text-neutral-600 hover:bg-black/5"
                   }`}
@@ -218,18 +220,16 @@ export function CategoryView({
                 </div>
 
                 <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-label-md">
-                  <span className="text-[#0D9488] font-medium">
-                    Score: {tool.curatorScore}/10
-                  </span>
-                  <span className="text-neutral-400">{tool.footerNote}</span>
+                  <span className="text-[#71717a] truncate">{tool.domain}</span>
+                  <span className="text-[#0D9488] font-medium shrink-0">View details →</span>
                 </div>
               </Link>
             ))}
           </div>
         )}
       </section>
-
-
+        </>
+      )}
     </div>
   );
 }

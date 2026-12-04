@@ -216,10 +216,10 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
         ) : (
           <div className="bg-white rounded-[26px] border border-[#E5E5EA] shadow-[0_2px_10px_rgba(0,0,0,0.03)] overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] border-collapse text-left">
+              <table className="w-full min-w-[660px] sm:min-w-[760px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-black/[0.06]">
-                    <th className="sticky left-0 z-10 bg-white p-4 w-40 align-bottom">
+                    <th className="sticky left-0 z-10 bg-white p-3 sm:p-4 w-28 sm:w-40 align-bottom border-r border-black/[0.04] sm:border-r-0">
                       <span className="text-label-caps uppercase tracking-wider text-neutral-400 font-semibold">
                         Bench
                       </span>
@@ -227,7 +227,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                     {tools.map((site) => (
                       <th
                         key={site.slug}
-                        className="p-4 align-bottom min-w-[190px]"
+                        className="p-3 sm:p-4 align-bottom min-w-[160px] sm:min-w-[190px]"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
@@ -265,11 +265,10 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                     {tools.map((site) => (
                       <td key={site.slug} className="p-4">
                         <span
-                          className={`inline-flex items-baseline gap-1 ${
-                            site.curatorScore === bestScore
+                          className={`inline-flex items-baseline gap-1 ${site.curatorScore === bestScore
                               ? "text-[#0D9488] font-bold"
                               : "text-[#1D1D1F] font-semibold"
-                          }`}
+                            }`}
                         >
                           {site.curatorScore.toFixed(1)}
                           <span className="text-[10px] font-normal text-neutral-400">
@@ -330,11 +329,10 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                       <td key={site.slug} className="p-4">
                         <div className="flex flex-col gap-1">
                           <span
-                            className={`inline-flex items-center gap-1 text-[11px] ${
-                              site.zeroTrackers
+                            className={`inline-flex items-center gap-1 text-[11px] ${site.zeroTrackers
                                 ? "text-emerald-700"
                                 : "text-neutral-400"
-                            }`}
+                              }`}
                           >
                             <ShieldCheck className="w-3.5 h-3.5" />
                             {site.zeroTrackers

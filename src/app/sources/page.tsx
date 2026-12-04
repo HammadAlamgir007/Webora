@@ -20,6 +20,12 @@ const SOURCES = [
     licence: { name: "CC0 1.0", href: "https://creativecommons.org/publicdomain/zero/1.0/" },
   },
   {
+    name: "Curlie.org",
+    href: "https://curlie.org/",
+    use: "Human-edited web directory categories, titles, and editorial descriptions across all general website categories.",
+    licence: { name: "CC BY 3.0", href: "https://creativecommons.org/licenses/by/3.0/" },
+  },
+  {
     name: "Majestic Million",
     href: "https://majestic.com/reports/majestic-million",
     use: "Popularity rank, used to order imported websites. Data © Majestic.",

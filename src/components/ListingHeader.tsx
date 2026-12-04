@@ -4,15 +4,24 @@ import React from "react";
 export function ListingHeader({
   title,
   summary,
+  icon,
   children,
 }: {
   title: string;
   summary: string;
+  icon?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
     <header className="mb-8">
-      <h1 className="text-display-hero text-[#141416] mb-3">{title}</h1>
+      {icon ? (
+        <div className="flex flex-wrap items-center gap-3.5 mb-3">
+          {icon}
+          <h1 className="text-display-hero text-[#141416]">{title}</h1>
+        </div>
+      ) : (
+        <h1 className="text-display-hero text-[#141416] mb-3">{title}</h1>
+      )}
       <p className="text-body-lg text-[#42424a] max-w-2xl">{summary}</p>
       {children}
     </header>

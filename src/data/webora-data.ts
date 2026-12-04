@@ -89,7 +89,18 @@ export interface CategoryItem {
   shortDesc: string;
   longDesc: string;
   toolCount: number;
-  icon: "sparkles" | "terminal" | "pen" | "clock" | "film" | "file" | "landmark" | "shield" | "wrench";
+  icon:
+    | "sparkles"
+    | "terminal"
+    | "pen"
+    | "clock"
+    | "film"
+    | "file"
+    | "landmark"
+    | "shield"
+    | "wrench"
+    | "shopping"
+    | "newspaper";
   accentBg: string;
   accentText: string;
   volumeLabel: string;
@@ -124,9 +135,9 @@ export const CATEGORIES: CategoryItem[] = [
     slug: "ai-machine-intelligence",
     name: "AI Tools",
     shortDesc:
-      "High-priority directory of AI writing, coding, image, video, audio, productivity, automation, education, marketing & OSINT tools.",
+      "AI chat, writing assistants, coding agents, image & video generators, automation, and local models.",
     longDesc:
-      "High-priority featured index covering foundational LLMs, AI writing assistants, autonomous coding agents, image and video generators, audio synthesis, workflow automation, education, marketing, OSINT research, and local offline inference.",
+      "High-priority directory covering AI chatbots, coding assistants, image and video generators, audio synthesis, research helpers, automation, and offline LLMs.",
     toolCount: 412,
     icon: "sparkles",
     accentBg: "bg-[#CCFBF1]/80",
@@ -134,8 +145,8 @@ export const CATEGORIES: CategoryItem[] = [
     volumeLabel: "FEATURED PRIORITY INDEX • VOL. 08",
     benchmarkPassRate: "94.8%",
     benchmarkDelta: "+3.2% this quarter",
-    updatedAgo: "Updated 20 mins ago",
-    curator: "Elena Rostova",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
     isFeatured: true,
     priorityLabel: "High Priority · Featured",
     subcategories: [
@@ -154,41 +165,36 @@ export const CATEGORIES: CategoryItem[] = [
     ],
     evaluationCriteria: [
       {
-        title: "1. Hallucination Thresholds",
+        title: "1. Practical Accuracy",
         description:
-          "Tools claiming factual search or scientific analysis must meet an 85%+ verified provenance score across 250 test prompts containing edge-case citations.",
+          "Tools focused on search and research are checked for reliable citations and transparent sourcing.",
       },
       {
-        title: "2. Sovereign Data Retention",
+        title: "2. Data & Privacy Terms",
         description:
-          "We explicitly flag whether user prompts and uploaded documents are funneled into model fine-tuning. Priority ranking is given to local runtime execution or documented zero-retention APIs.",
+          "We note whether uploaded files or prompts are excluded from training or can run locally.",
       },
       {
-        title: "3. Latency & Honest Pricing",
+        title: "3. Honest Pricing",
         description:
-          "We reject tools masquerading standard API wrappers behind aggressive lock-in subscriptions. Evaluation accounts for time-to-first-token (TTFT) and token pricing clarity.",
+          "Free tiers and paid limits are stated clearly without hidden paywalls.",
       },
     ],
     faqs: [
       {
-        question: "How are local offline models ranked against commercial cloud models?",
-        answer:
-          "Local models are benchmarked on Apple Silicon (M2/M3 Max) and consumer GPUs for tokens-per-second, quantization quality, and zero-network integrity, rather than raw parameter count alone.",
-      },
-      {
         question: "Can tool creators pay to rank higher in this category?",
         answer:
-          "No. Webora enforces strict editorial immunity. Fast-track reviews only expedite verification turnaround; rankings and Curator Scores are determined solely by technical benchmarks.",
+          "No. Siftly never accepts payment to boost rankings or Curator Scores.",
       },
     ],
   },
   {
     slug: "developer-tooling",
-    name: "Developer Tooling",
+    name: "Developer Tools",
     shortDesc:
-      "Cloud sandboxes, API workbenches, headless databases, and CI/CD harnesses.",
+      "Code editors, IDEs, UI kits, API clients, databases, issue tracking, and CLI tools.",
     longDesc:
-      "High-craft developer environments, issue trackers, local API clients, and instant cloud runtimes engineered for keyboard-first speed and zero bloat.",
+      "Practical software engineering websites and tools including code editors, UI component libraries, API clients, hosted databases, and issue trackers.",
     toolCount: 580,
     icon: "terminal",
     accentBg: "bg-slate-100",
@@ -196,48 +202,38 @@ export const CATEGORIES: CategoryItem[] = [
     volumeLabel: "INDEX REPOSITORY • VOL. 02",
     benchmarkPassRate: "96.4%",
     benchmarkDelta: "+4.1% this quarter",
-    updatedAgo: "Updated 14 mins ago",
-    curator: "Marcus Thorne",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
     subcategories: [
       "All Dev Tools",
-      "Issue Tracking & PM",
       "Code Editors & IDEs",
+      "UI & Frontend Kits",
       "API Clients",
+      "Project & Issue Tracking",
       "Databases & Auth",
       "Terminals & CLI",
     ],
     evaluationCriteria: [
       {
-        title: "1. Sub-50ms Interaction Budget",
+        title: "1. Speed & Reliability",
         description:
-          "Developer tools must feel native and responsive. We measure cold-start times, command palette latency, and optimistic state updates.",
+          "Selected for fast everyday coding workflows, clean docs, and dependable uptime.",
       },
       {
-        title: "2. Open Standards & Portability",
+        title: "2. Open Standards",
         description:
-          "Tools storing state in plain text, Git-friendly formats, or standard SQL schemas earn higher sovereignty scores.",
-      },
-      {
-        title: "3. Zero Dark-Pattern Telemetry",
-        description:
-          "Every binary and web workbench is inspected for undisclosed analytics beacons and mandatory cloud lock-in.",
+          "Preference for tools that support Git, SQL, and standard portable formats.",
       },
     ],
-    faqs: [
-      {
-        question: "Are Electron apps penalized in Developer Tooling?",
-        answer:
-          "Not automatically—Linear and VS Code forks score highly when they optimize memory and local caching—but native Rust, Zig, and Swift tools receive recognition for minimal RAM footprint.",
-      },
-    ],
+    faqs: [],
   },
   {
     slug: "design-typography",
-    name: "Design & Typography",
+    name: "Design & Creative",
     shortDesc:
-      "Vector studios, color harmonizers, spatial prototyping, and type foundries.",
+      "UI design suites, whiteboards, typography, color tools, photography, and visual arts.",
     longDesc:
-      "Precision design canvases, curated UI pattern archives, neural color generators, and independent type foundries for product designers.",
+      "Websites for product design, vector drawing, font discovery, photography, illustration, and creative inspiration.",
     toolCount: 340,
     icon: "pen",
     accentBg: "bg-orange-50",
@@ -245,47 +241,36 @@ export const CATEGORIES: CategoryItem[] = [
     volumeLabel: "INDEX REPOSITORY • VOL. 04",
     benchmarkPassRate: "92.1%",
     benchmarkDelta: "+2.4% this quarter",
-    updatedAgo: "Updated 1 hour ago",
-    curator: "Aria Vance",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
     subcategories: [
       "All Design Tools",
-      "UI Pattern Archives",
+      "UI & Prototyping",
       "Vector & Whiteboards",
-      "Color & Palettes",
-      "Typography & Fonts",
+      "Color & Fonts",
+      "Photography & Visual Arts",
     ],
     evaluationCriteria: [
       {
-        title: "1. Canvas Rendering Fidelity",
+        title: "1. Clean Exports",
         description:
-          "WebGL and Canvas2D tools are tested with 1,000+ vector nodes to verify 60fps+ pan and zoom performance.",
+          "Supports standard formats such as SVG, PNG, CSS tokens, or Figma files.",
       },
       {
-        title: "2. Clean Export Pipelines",
+        title: "2. Clear Licensing",
         description:
-          "SVG, Figma, and CSS token exports must produce clean, semantic markup without proprietary bloat.",
-      },
-      {
-        title: "3. Licensing Transparency",
-        description:
-          "Font foundries and asset libraries are audited for clear commercial and personal licensing terms.",
+          "Font and asset libraries clearly state personal and commercial usage terms.",
       },
     ],
-    faqs: [
-      {
-        question: "Do you index free font foundries?",
-        answer:
-          "Yes, both open-source OFL foundries and independent commercial foundries with transparent webfont licensing are indexed.",
-      },
-    ],
+    faqs: [],
   },
   {
     slug: "productivity-focus",
-    name: "Productivity & Focus",
+    name: "Productivity & Work",
     shortDesc:
-      "Calm calendars, keyboard-first task runners, and distraction blockers.",
+      "Notes, knowledge bases, calm calendars, launchers, writing apps, and reading tools.",
     longDesc:
-      "Keyboard-driven launchers, distraction-free writing environments, and calm scheduling tools built to protect deep work.",
+      "Websites and desktop apps that help you organize notes, manage tasks, publish writing, and focus without clutter.",
     toolCount: 490,
     icon: "clock",
     accentBg: "bg-emerald-50",
@@ -293,88 +278,31 @@ export const CATEGORIES: CategoryItem[] = [
     volumeLabel: "INDEX REPOSITORY • VOL. 05",
     benchmarkPassRate: "93.5%",
     benchmarkDelta: "+1.9% this quarter",
-    updatedAgo: "Updated 35 mins ago",
-    curator: "Kevin Lin",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
     subcategories: [
       "All Productivity",
+      "Notes & Knowledge",
       "Launchers & Command Bars",
-      "Knowledge & Notes",
       "Writing & Publishing",
-      "Ambient Focus",
+      "Reading & Focus",
     ],
     evaluationCriteria: [
       {
-        title: "1. Zero Notification Spam",
+        title: "1. Fast Daily Workflows",
         description:
-          "Tools must respect user attention without manipulative streaks, badges, or upsell modals.",
-      },
-      {
-        title: "2. Offline-First Resilience",
-        description:
-          "Notes, tasks, and launchers should continue functioning seamlessly when disconnected from the internet.",
-      },
-      {
-        title: "3. Keyboard Ergonomics",
-        description:
-          "Every primary workflow should be reachable without lifting hands from the home row.",
-      },
-    ],
-    faqs: [
-      {
-        question: "Why are some popular SaaS task apps missing?",
-        answer:
-          "We exclude tools that gate basic export functionality or inject intrusive tracking pixels into shared workspaces.",
-      },
-    ],
-  },
-  {
-    slug: "media-video-production",
-    name: "Media & Video Production",
-    shortDesc:
-      "Browser-based video timelines, lossless compressors, and screen recorders.",
-    longDesc:
-      "Precision screen capture utilities, WebAssembly media encoders, and calm audio/video production suites.",
-    toolCount: 215,
-    icon: "film",
-    accentBg: "bg-purple-50",
-    accentText: "text-purple-700",
-    volumeLabel: "INDEX REPOSITORY • VOL. 07",
-    benchmarkPassRate: "91.0%",
-    benchmarkDelta: "+2.8% this quarter",
-    updatedAgo: "Updated 2 hours ago",
-    curator: "Elena Rostova",
-    subcategories: [
-      "All Media Tools",
-      "Screen Capture",
-      "Image Optimization",
-      "Video & Audio",
-    ],
-    evaluationCriteria: [
-      {
-        title: "1. Lossless & Perceptual Quality",
-        description:
-          "Media optimizers are benchmarked with SSIM and VMAF scores to ensure compression never degrades visual clarity.",
-      },
-      {
-        title: "2. Client-Side Processing",
-        description:
-          "Tools leveraging WebCodecs or WASM FFmpeg locally receive top marks for privacy and speed.",
-      },
-      {
-        title: "3. Watermark-Free Base Tiers",
-        description:
-          "Free tiers must remain genuinely usable without slapping aggressive watermarks over exported media.",
+          "Low-friction capture, clean keyboard navigation, and portable markdown/text exports.",
       },
     ],
     faqs: [],
   },
   {
     slug: "documents-knowledge",
-    name: "Documents & Knowledge",
+    name: "Documents & PDF",
     shortDesc:
-      "Privacy-first PDF swiss knives, local markdown vaults, and note graphs.",
+      "PDF editors, file compressors, format converters, typesetting, and spreadsheets.",
     longDesc:
-      "Client-side PDF workbenches, mathematical typesetting compilers, and local-first knowledge bases that keep your files on your machine.",
+      "Everyday websites to merge, split, compress, edit, convert, and typeset PDFs, office documents, and academic papers.",
     toolCount: 185,
     icon: "file",
     accentBg: "bg-sky-50",
@@ -382,114 +310,30 @@ export const CATEGORIES: CategoryItem[] = [
     volumeLabel: "INDEX REPOSITORY • VOL. 03",
     benchmarkPassRate: "95.2%",
     benchmarkDelta: "+5.1% this quarter",
-    updatedAgo: "Updated 12 mins ago",
-    curator: "Elena Rostova",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
     subcategories: [
       "All Document Tools",
       "PDF Compression & Editing",
-      "Markdown & Vaults",
       "Typesetting & LaTeX",
-      "Academic Research",
+      "Spreadsheets & Docs",
     ],
     evaluationCriteria: [
       {
-        title: "1. Zero Server Storage Guarantee",
+        title: "1. Privacy & Clean Downloads",
         description:
-          "PDF and document utilities are audited for network requests; client-side WASM and self-hosted tools are prioritized.",
-      },
-      {
-        title: "2. Vector & Text Integrity",
-        description:
-          "Compression must preserve selectable text, bookmarks, and PDF/A compliance wherever possible.",
-      },
-      {
-        title: "3. No Download Traps",
-        description:
-          "Zero deceptive 'Download' ad buttons, artificial 30-second queues, or forced account creation.",
-      },
-    ],
-    faqs: [
-      {
-        question: "How do you verify 'Client-Side / Zero Upload' claims?",
-        answer:
-          "Our engineers inspect browser DevTools network tabs and packet captures during file processing to confirm zero outbound document payloads.",
-      },
-    ],
-  },
-  {
-    slug: "business-ledger",
-    name: "Business & Ledger",
-    shortDesc:
-      "Micro-invoicing, equity modeling, international payouts, and tax automation.",
-    longDesc:
-      "Calm financial infrastructure, cookie-less web analytics, and merchant-of-record platforms for independent founders and small teams.",
-    toolCount: 160,
-    icon: "landmark",
-    accentBg: "bg-amber-50",
-    accentText: "text-amber-800",
-    volumeLabel: "INDEX REPOSITORY • VOL. 09",
-    benchmarkPassRate: "90.4%",
-    benchmarkDelta: "+1.5% this quarter",
-    updatedAgo: "Updated 4 hours ago",
-    curator: "Marcus Thorne",
-    subcategories: ["All Business", "Analytics", "Payments & Tax", "Scheduling"],
-    evaluationCriteria: [
-      {
-        title: "1. Transparent Fee Structures",
-        description:
-          "No hidden FX markups or surprise enterprise-only security gates.",
-      },
-      {
-        title: "2. GDPR & Privacy Compliance",
-        description:
-          "Analytics tools must operate without cross-site tracking cookies.",
-      },
-    ],
-    faqs: [],
-  },
-  {
-    slug: "privacy-encryption",
-    name: "Privacy & Encryption",
-    shortDesc:
-      "Zero-knowledge relays, metadata scrubbers, disposable credentials, and audits.",
-    longDesc:
-      "Open-source cryptography tools, privacy-first search engines, and zero-knowledge collaboration spaces.",
-    toolCount: 120,
-    icon: "shield",
-    accentBg: "bg-zinc-100",
-    accentText: "text-zinc-800",
-    volumeLabel: "INDEX REPOSITORY • VOL. 10",
-    benchmarkPassRate: "97.1%",
-    benchmarkDelta: "+2.0% this quarter",
-    updatedAgo: "Updated 45 mins ago",
-    curator: "Aria Vance",
-    subcategories: [
-      "All Privacy Tools",
-      "Private Search",
-      "Encrypted Collaboration",
-      "Metadata & Relays",
-    ],
-    evaluationCriteria: [
-      {
-        title: "1. Verifiable Cryptography",
-        description:
-          "End-to-end encrypted tools must publish clear security whitepapers or open-source client code.",
-      },
-      {
-        title: "2. Independent Audits",
-        description:
-          "Priority given to services audited by recognized third-party security firms.",
+          "No deceptive ad buttons, wait timers, or unnecessary account walls for basic file tasks.",
       },
     ],
     faqs: [],
   },
   {
     slug: "everyday-micro-utilities",
-    name: "Everyday Micro-Utilities",
+    name: "Online Utilities",
     shortDesc:
-      "Instant calculators, unit converters, regex testers, and lightweight formatters.",
+      "Image optimizers, converters, calculators, web checkers, and quick everyday utilities.",
     longDesc:
-      "Single-purpose web utilities that load in milliseconds, solve one problem brilliantly, and get out of your way.",
+      "Fast single-purpose websites for compressing images, converting formats, checking links, calculations, and everyday online tasks.",
     toolCount: 325,
     icon: "wrench",
     accentBg: "bg-blue-50",
@@ -497,30 +341,62 @@ export const CATEGORIES: CategoryItem[] = [
     volumeLabel: "INDEX REPOSITORY • VOL. 06",
     benchmarkPassRate: "96.0%",
     benchmarkDelta: "+3.7% this quarter",
-    updatedAgo: "Updated 18 mins ago",
-    curator: "Kevin Lin",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
     subcategories: [
-      "All Micro-Utilities",
-      "Code & Snippets",
-      "Converters",
-      "Regex & JSON",
+      "All Utilities",
+      "Image & File Optimizers",
+      "Converters & Calculators",
+      "Web & Quick Tools",
     ],
     evaluationCriteria: [
       {
-        title: "1. Instant Load (<300ms)",
+        title: "1. Instant Usability",
         description:
-          "Micro-utilities should never require heavy frameworks or login walls to format JSON or generate a code screenshot.",
+          "Works directly in the browser without forced signups or heavy bloat.",
+      },
+    ],
+    faqs: [],
+  },
+  {
+    slug: "media-video-production",
+    name: "Media & Streaming",
+    shortDesc:
+      "Video & music streaming platforms, movies, podcasts, screen capture, and video editors.",
+    longDesc:
+      "Trusted destinations for watching movies and TV, listening to music and radio, capturing screens, and editing audio or video.",
+    toolCount: 215,
+    icon: "film",
+    accentBg: "bg-purple-50",
+    accentText: "text-purple-700",
+    volumeLabel: "INDEX REPOSITORY • VOL. 07",
+    benchmarkPassRate: "91.0%",
+    benchmarkDelta: "+2.8% this quarter",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
+    subcategories: [
+      "All Media",
+      "Movies & Streaming",
+      "Music & Audio",
+      "Screen Capture",
+      "Video & Audio Editors",
+    ],
+    evaluationCriteria: [
+      {
+        title: "1. Official Platforms & Clean Exports",
+        description:
+          "Includes official streaming destinations and reliable editors without intrusive watermarks.",
       },
     ],
     faqs: [],
   },
   {
     slug: "education-learning",
-    name: "Education & Learning",
+    name: "Education & Books",
     shortDesc:
-      "Spaced repetition, mentored coding practice, and ad-free structured self-study.",
+      "Online courses, digital libraries, ebooks, coding practice, science, and open research.",
     longDesc:
-      "Independent learning tools that respect attention: mastery-based curricula, offline memory systems, and human feedback loops without surveillance-based engagement metrics.",
+      "High-value websites for learning new skills, reading free books, exploring science and museums, and accessing open academic research.",
     toolCount: 214,
     icon: "pen",
     accentBg: "bg-emerald-50",
@@ -528,45 +404,149 @@ export const CATEGORIES: CategoryItem[] = [
     volumeLabel: "INDEX REPOSITORY • VOL. 11",
     benchmarkPassRate: "92.6%",
     benchmarkDelta: "+2.8% this quarter",
-    updatedAgo: "Updated 1 hour ago",
-    curator: "Aiko Kimura",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
     subcategories: [
-      "All Learning Tools",
-      "Spaced Repetition",
+      "All Education",
+      "Courses & STEM",
       "Coding Practice",
-      "STEM & Science",
-      "Languages",
-      "Test Prep",
+      "Books & Libraries",
+      "Science & Research",
     ],
     evaluationCriteria: [
       {
-        title: "1. Attention Respect",
+        title: "1. Accessible Knowledge",
         description:
-          "No streak coercion, gambling-style notifications, or ad interruptions inside a learning session.",
-      },
-      {
-        title: "2. Durable Progress",
-        description:
-          "Learners must be able to export notes, decks, or completed work in a portable format.",
-      },
-      {
-        title: "3. Verified Instruction",
-        description:
-          "Curriculum claims are checked against published syllabi and independent educator review.",
+          "Clear free tiers, verified open libraries, and structured learning resources.",
       },
     ],
-    faqs: [
+    faqs: [],
+  },
+  {
+    slug: "business-ledger",
+    name: "Business & Finance",
+    shortDesc:
+      "Accounting, invoicing, personal finance, analytics, payments, and company tools.",
+    longDesc:
+      "Websites for managing invoices, tracking personal finances, viewing privacy-friendly analytics, and running small businesses.",
+    toolCount: 160,
+    icon: "landmark",
+    accentBg: "bg-amber-50",
+    accentText: "text-amber-800",
+    volumeLabel: "INDEX REPOSITORY • VOL. 09",
+    benchmarkPassRate: "90.4%",
+    benchmarkDelta: "+1.5% this quarter",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
+    subcategories: [
+      "All Business",
+      "Accounting & Invoicing",
+      "Personal Finance",
+      "Analytics & Operations",
+    ],
+    evaluationCriteria: [
       {
-        question: "Are free learning platforms actually free?",
-        answer:
-          "We distinguish donation-supported nonprofits from freemium products with paywalled progress. Each entry states exactly what the free tier includes and what requires payment.",
-      },
-      {
-        question: "Why include spaced repetition software?",
-        answer:
-          "Retention is the bottleneck in self-study. Tools with transparent scheduling models and portable decks consistently outperform engagement-optimised quiz apps in our reviews.",
+        title: "1. Clear Pricing",
+        description:
+          "Transparent plans and straightforward exports without hidden fees.",
       },
     ],
+    faqs: [],
+  },
+  {
+    slug: "privacy-encryption",
+    name: "Privacy & Security",
+    shortDesc:
+      "Password managers, encrypted email & cloud storage, private search, VPNs, and cybersecurity.",
+    longDesc:
+      "Security-focused websites and tools for protecting accounts, encrypting files, searching privately, and reducing online tracking.",
+    toolCount: 120,
+    icon: "shield",
+    accentBg: "bg-zinc-100",
+    accentText: "text-zinc-800",
+    volumeLabel: "INDEX REPOSITORY • VOL. 10",
+    benchmarkPassRate: "97.1%",
+    benchmarkDelta: "+2.0% this quarter",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
+    subcategories: [
+      "All Privacy Tools",
+      "Password Managers",
+      "Encrypted Email & Storage",
+      "Private Search & VPN",
+      "Cybersecurity",
+    ],
+    evaluationCriteria: [
+      {
+        title: "1. Verifiable Security",
+        description:
+          "Preference for open-source clients and published independent audits.",
+      },
+    ],
+    faqs: [],
+  },
+  {
+    slug: "shopping-commerce",
+    name: "Shopping & Stores",
+    shortDesc:
+      "Trusted online marketplaces, retail stores, bookshops, tech retailers, and regional shops.",
+    longDesc:
+      "Official online shopping websites and regional storefronts across books, electronics, everyday goods, and marketplaces.",
+    toolCount: 280,
+    icon: "shopping",
+    accentBg: "bg-rose-50",
+    accentText: "text-rose-700",
+    volumeLabel: "INDEX REPOSITORY • VOL. 12",
+    benchmarkPassRate: "93.0%",
+    benchmarkDelta: "+2.1% this quarter",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
+    subcategories: [
+      "All Shopping",
+      "Online Marketplaces",
+      "Books & Media Stores",
+      "Tech & Retail",
+    ],
+    evaluationCriteria: [
+      {
+        title: "1. Official Storefronts",
+        description:
+          "Only direct official retailer and marketplace domains are listed.",
+      },
+    ],
+    faqs: [],
+  },
+  {
+    slug: "news-games-sports",
+    name: "News, Games & Sports",
+    shortDesc:
+      "Live sports broadcasters & scores, browser games, independent journalism, reference, and travel.",
+    longDesc:
+      "General-interest web destinations covering news, reference encyclopedias, live sports schedules, browser games, health, and travel.",
+    toolCount: 300,
+    icon: "newspaper",
+    accentBg: "bg-indigo-50",
+    accentText: "text-indigo-700",
+    volumeLabel: "INDEX REPOSITORY • VOL. 13",
+    benchmarkPassRate: "94.0%",
+    benchmarkDelta: "+1.8% this quarter",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
+    subcategories: [
+      "All Topics",
+      "News & Journalism",
+      "Sports & Live Scores",
+      "Browser & Indie Games",
+      "Reference & Travel",
+    ],
+    evaluationCriteria: [
+      {
+        title: "1. Official & Trusted Sources",
+        description:
+          "Direct publishers, official leagues, and legitimate browser platforms.",
+      },
+    ],
+    faqs: [],
   },
 ];
 
@@ -585,8 +565,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "For engineering teams suffering under heavyweight platforms like legacy Jira, Linear eliminates modal delays, page refreshes, and context switching. By establishing a rigid, opinionated cadence around Cycles (automated recurring timeboxes) rather than open-ended kanban sprawl, it aligns developers directly with shipping cadence.",
     ],
     categorySlug: "developer-tooling",
-    categoryName: "Developer Tooling",
-    subcategory: "Project Management",
+    categoryName: "Developer Tools",
+    subcategory: "Project & Issue Tracking",
     pricingModel: "Freemium",
     pricingBadge: "Free Tier Available",
     platforms: ["Web", "macOS", "iOS"],
@@ -870,8 +850,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Instead of fictional Dribbble concepts, Mobbin documents actual shipped interfaces, letting product designers study proven UX patterns in seconds.",
     ],
     categorySlug: "design-typography",
-    categoryName: "Design & Typography",
-    subcategory: "UI Pattern Archives",
+    categoryName: "Design & Creative",
+    subcategory: "UI & Prototyping",
     pricingModel: "Freemium",
     pricingBadge: "Free / Pro",
     platforms: ["Web", "Figma Plugin"],
@@ -926,7 +906,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Raycast turns the keyboard into a universal control plane for your entire computer and cloud stack, saving hundreds of context switches every day.",
     ],
     categorySlug: "productivity-focus",
-    categoryName: "Productivity & Focus",
+    categoryName: "Productivity & Work",
     subcategory: "Launchers & Command Bars",
     pricingModel: "Freemium",
     pricingBadge: "100% Free Core",
@@ -983,7 +963,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "CleanShot X eliminates desktop clutter from screenshots, automatically hides desktop icons during capture, and produces studio-grade product visuals in two clicks.",
     ],
     categorySlug: "media-video-production",
-    categoryName: "Media & Video Production",
+    categoryName: "Media & Streaming",
     subcategory: "Screen Capture",
     pricingModel: "One-time Buy",
     pricingBadge: "One-time / Cloud",
@@ -1544,7 +1524,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Most online PDF tools upload your sensitive contracts and tax forms to remote servers. Stirling-PDF runs locally via Docker or client-side WebAssembly so documents never leave your control.",
     ],
     categorySlug: "documents-knowledge",
-    categoryName: "Documents & Knowledge",
+    categoryName: "Documents & PDF",
     subcategory: "PDF Compression & Editing",
     pricingModel: "Open Source",
     pricingBadge: "Free & Open-Source",
@@ -1615,7 +1595,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Ideal when you need a fast one-off conversion on a borrowed machine with no installation.",
     ],
     categorySlug: "documents-knowledge",
-    categoryName: "Documents & Knowledge",
+    categoryName: "Documents & PDF",
     subcategory: "PDF Compression & Editing",
     pricingModel: "Free",
     pricingBadge: "100% Free Utility",
@@ -1666,7 +1646,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Replaces expensive Adobe Acrobat licenses for everyday PDF editing and heavy local file compression.",
     ],
     categorySlug: "documents-knowledge",
-    categoryName: "Documents & Knowledge",
+    categoryName: "Documents & PDF",
     subcategory: "PDF Compression & Editing",
     pricingModel: "Free",
     pricingBadge: "Free Desktop App + Web",
@@ -1718,7 +1698,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Consistent, battle-tested PDF processing for everyday office tasks with predictable compression presets.",
     ],
     categorySlug: "documents-knowledge",
-    categoryName: "Documents & Knowledge",
+    categoryName: "Documents & PDF",
     subcategory: "PDF Compression & Editing",
     pricingModel: "Freemium",
     pricingBadge: "Freemium Cloud",
@@ -1772,7 +1752,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Delivers sub-frame input latency and native OS integration without sacrificing modern terminal protocol support.",
     ],
     categorySlug: "developer-tooling",
-    categoryName: "Developer Tooling",
+    categoryName: "Developer Tools",
     subcategory: "Terminals & CLI",
     pricingModel: "Open Source",
     pricingBadge: "MIT Open Source",
@@ -1825,7 +1805,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Proves code editors don't need to be sluggish Electron apps—opening massive files and navigating projects feels instantaneous.",
     ],
     categorySlug: "developer-tooling",
-    categoryName: "Developer Tooling",
+    categoryName: "Developer Tools",
     subcategory: "Code Editors & IDEs",
     pricingModel: "Open Source",
     pricingBadge: "GPL / Apache",
@@ -1877,7 +1857,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Gives developers managed Postgres without proprietary NoSQL lock-in.",
     ],
     categorySlug: "developer-tooling",
-    categoryName: "Developer Tooling",
+    categoryName: "Developer Tools",
     subcategory: "Databases & Auth",
     pricingModel: "Freemium",
     pricingBadge: "Open Source / Cloud",
@@ -1931,7 +1911,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Compiles academic papers, resumes, and technical books in milliseconds instead of seconds.",
     ],
     categorySlug: "documents-knowledge",
-    categoryName: "Documents & Knowledge",
+    categoryName: "Documents & PDF",
     subcategory: "Typesetting & LaTeX",
     pricingModel: "Open Source",
     pricingBadge: "Apache 2.0",
@@ -1983,7 +1963,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Perfect for system architecture sketches without fighting rigid flowchart connectors.",
     ],
     categorySlug: "design-typography",
-    categoryName: "Design & Typography",
+    categoryName: "Design & Creative",
     subcategory: "Vector & Whiteboards",
     pricingModel: "Open Source",
     pricingBadge: "MIT / Free Core",
@@ -2036,7 +2016,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Ends Postman's forced cloud accounts by keeping API collections version-controlled right beside your source code.",
     ],
     categorySlug: "developer-tooling",
-    categoryName: "Developer Tooling",
+    categoryName: "Developer Tools",
     subcategory: "API Clients",
     pricingModel: "Open Source",
     pricingBadge: "MIT Open Source",
@@ -2089,8 +2069,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Zero vendor lock-in: your cognitive archive remains 100% readable in plain text 50 years from now.",
     ],
     categorySlug: "productivity-focus",
-    categoryName: "Productivity & Focus",
-    subcategory: "Knowledge & Notes",
+    categoryName: "Productivity & Work",
+    subcategory: "Notes & Knowledge",
     pricingModel: "Freemium",
     pricingBadge: "Free Local Core",
     platforms: ["macOS", "Windows", "Linux", "iOS", "Android"],
@@ -2145,7 +2125,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Removes every formatting toolbar and sidebar distraction so you can focus purely on sentence craft.",
     ],
     categorySlug: "productivity-focus",
-    categoryName: "Productivity & Focus",
+    categoryName: "Productivity & Work",
     subcategory: "Writing & Publishing",
     pricingModel: "One-time Buy",
     pricingBadge: "One-time Buy",
@@ -2198,8 +2178,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Decouples thoughtful reading from algorithmic social feeds and syncs every highlight automatically.",
     ],
     categorySlug: "productivity-focus",
-    categoryName: "Productivity & Focus",
-    subcategory: "Knowledge & Notes",
+    categoryName: "Productivity & Work",
+    subcategory: "Reading & Focus",
     pricingModel: "Commercial",
     pricingBadge: "Subscription",
     platforms: ["Web", "iOS", "Android"],
@@ -2249,8 +2229,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Helps researchers synthesize dense papers spatially rather than trapping ideas inside nested folders.",
     ],
     categorySlug: "productivity-focus",
-    categoryName: "Productivity & Focus",
-    subcategory: "Knowledge & Notes",
+    categoryName: "Productivity & Work",
+    subcategory: "Notes & Knowledge",
     pricingModel: "Commercial",
     pricingBadge: "Subscription",
     platforms: ["Web", "macOS", "Windows", "iOS"],
@@ -2302,8 +2282,8 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Proves that when users pay for search instead of advertisers, search results return to high-signal signal.",
     ],
     categorySlug: "privacy-encryption",
-    categoryName: "Privacy & Encryption",
-    subcategory: "Private Search",
+    categoryName: "Privacy & Security",
+    subcategory: "Private Search & VPN",
     pricingModel: "Freemium",
     pricingBadge: "Paid / Ad-Free",
     platforms: ["Web", "Safari / Chrome"],
@@ -2357,7 +2337,7 @@ const CORE_WEBSITES: WebsiteItem[] = [
       "Lets creators write and schedule thoughtfully without getting pulled into infinite social feeds.",
     ],
     categorySlug: "productivity-focus",
-    categoryName: "Productivity & Focus",
+    categoryName: "Productivity & Work",
     subcategory: "Writing & Publishing",
     pricingModel: "Freemium",
     pricingBadge: "Freemium",
@@ -2411,9 +2391,9 @@ const CORE_WEBSITES: WebsiteItem[] = [
     whyItMatters: [
       "Saves teams days of boilerplate layout work while keeping 100% ownership of component code.",
     ],
-    categorySlug: "everyday-micro-utilities",
-    categoryName: "Everyday Micro-Utilities",
-    subcategory: "Code & Snippets",
+    categorySlug: "developer-tooling",
+    categoryName: "Developer Tools",
+    subcategory: "UI & Frontend Kits",
     pricingModel: "Open Source",
     pricingBadge: "MIT Open Source",
     platforms: ["Web"],
@@ -2638,7 +2618,7 @@ export const ADMIN_SUBMISSIONS: AdminSubmission[] = [
     statusTone: "emerald",
     checkBadge: "Passed All Automated Checks",
     category: "Developer Tools > Terminals & CLI",
-    tags: ["Developer Tooling", "Zig / C++", "MIT License"],
+    tags: ["Developer Tools", "Zig / C++", "MIT License"],
     submitter: "@mitchellh",
     submittedAgo: "Submitted 3 hours ago • Awaiting sign-off",
     iconBg: "bg-[#1D1D1F]",
@@ -2661,7 +2641,7 @@ export const ADMIN_SUBMISSIONS: AdminSubmission[] = [
     status: "Under Review",
     statusTone: "amber",
     checkBadge: "Pending Verification",
-    category: "Privacy & Encryption > Private Search",
+    category: "Privacy & Security > Private Search & VPN",
     tags: ["Search & Discovery", "Paid / Ad-Free"],
     submitter: "@vladimir_k",
     submittedAgo: "Submitted 6 hours ago • In queue",
@@ -2685,8 +2665,8 @@ export const ADMIN_SUBMISSIONS: AdminSubmission[] = [
     status: "Community Verified",
     statusTone: "slate",
     checkBadge: "Security Passed",
-    category: "Design & Typography > Whiteboards",
-    tags: ["Design & Typography", "MIT License"],
+    category: "Design & Creative > Vector & Whiteboards",
+    tags: ["Design & Creative", "MIT License"],
     submitter: "@dwelle",
     submittedAgo: "Submitted 1 day ago • Verified",
     iconBg: "bg-amber-50",

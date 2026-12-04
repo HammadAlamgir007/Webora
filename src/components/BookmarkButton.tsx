@@ -19,6 +19,7 @@ export function BookmarkButton({
   return (
     <button
       type="button"
+      data-sound="pop"
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

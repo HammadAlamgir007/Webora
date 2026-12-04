@@ -101,10 +101,10 @@ export function DirectoryView() {
       </section>
 
       {/* Controls */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 pb-4">
+      <section className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pb-4">
         <div className="bg-white rounded-[22px] border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-3 flex flex-col gap-3">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
               <button
                 type="button"
                 onClick={() => setCategory("all")}
@@ -130,8 +130,8 @@ export function DirectoryView() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2 flex-shrink-0">
-              <div className="relative flex-1 lg:flex-none">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-shrink-0">
+              <div className="relative w-full sm:w-auto sm:flex-1 lg:flex-none">
                 <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"

@@ -181,7 +181,7 @@ export const PHASES: PhaseItem[] = [
     ],
     milestones: [
       {
-        label: "Education & Learning category",
+        label: "Education & Books category",
         detail:
           "Spaced repetition, mentored coding practice, and ad-free STEM curricula.",
       },

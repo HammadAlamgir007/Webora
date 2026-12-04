@@ -64,19 +64,20 @@ export function FeaturedWebsites({
           </Link>
           <Link
             href="/directory"
-            className="inline-flex items-center gap-1 text-[#0D9488] hover:underline"
+            className="group inline-flex items-center gap-1 text-[#0D9488] hover:underline"
           >
             View all tools
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 arrow-slide" aria-hidden="true" />
           </Link>
         </div>
       </div>
 
-      <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {featured.map((tool) => (
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        {featured.map((tool, idx) => (
           <li
             key={tool.slug}
-            className="flex flex-col justify-between rounded-[22px] border border-black/[0.07] bg-white p-5 hover-lift shadow-[0_2px_10px_rgba(20,20,22,0.025)]"
+            style={{ "--enter-delay": `${idx * 40}ms` } as React.CSSProperties}
+            className="animate-card-enter flex flex-col justify-between rounded-[20px] sm:rounded-[22px] border border-black/[0.07] bg-white p-4 sm:p-5 hover-lift shadow-[0_2px_10px_rgba(20,20,22,0.025)]"
           >
             <div>
               <div className="flex items-start justify-between gap-3 mb-3.5">

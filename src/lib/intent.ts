@@ -21,6 +21,8 @@ export interface PlaceResults {
   skipped: string[];
 }
 
+const SHORT_TERMS = new Set(["ai", "tv", "ui", "os", "3d", "js", "go"]);
+
 const FILLER = new Set(
   ("i am me my we want need to a an the some any find show for in on of and or with without " +
     "from where how can online website websites site sites platform platforms best new " +
@@ -64,7 +66,7 @@ export function parseIntent(query: string): Intent {
     freeOnly: /\bfree\b/.test(text),
     noInstall,
     wantsDownload: !noInstall && /\bdownload/.test(text),
-    words: words.filter((w) => w.length > 2 && !FILLER.has(w)),
+    words: words.filter((w) => (w.length > 2 || SHORT_TERMS.has(w)) && !FILLER.has(w)),
   };
 }
 

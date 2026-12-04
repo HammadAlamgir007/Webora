@@ -78,7 +78,7 @@ async function ActivityListing({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-8 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -88,7 +88,7 @@ async function ActivityListing({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-label-md text-neutral-500 mb-4">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-label-md text-neutral-500 mb-4">
         <Link href="/" className="hover:text-[#141416]">
           Home
         </Link>

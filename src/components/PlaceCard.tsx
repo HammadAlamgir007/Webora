@@ -3,13 +3,22 @@ import { ArrowUpRight, Download, MapPin } from "lucide-react";
 import type { Listing } from "@/data/listing";
 import { ToolLogo } from "./ToolLogo";
 
-export function PlaceCard({ place }: { place: Listing }) {
+export function PlaceCard({
+  place,
+  index = 0,
+}: {
+  place: Listing;
+  index?: number;
+}) {
   const names = place.countryNames ?? [];
   const availability =
     names.length > 3 ? `${names.slice(0, 3).join(", ")} and more` : names.join(", ");
 
   return (
-    <article className="flex h-full flex-col rounded-[22px] border border-black/[0.07] bg-white p-5 hover-lift">
+    <article
+      style={{ "--enter-delay": `${Math.min(index, 8) * 30}ms` } as React.CSSProperties}
+      className="animate-card-enter flex h-full flex-col rounded-[20px] sm:rounded-[22px] border border-black/[0.07] bg-white p-4 sm:p-5 hover-lift"
+    >
       <div className="flex items-start gap-3">
         <ToolLogo
           site={{
@@ -72,10 +81,10 @@ export function PlaceCard({ place }: { place: Listing }) {
         href={place.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="apple-press mt-auto pt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D9488] hover:underline"
+        className="group apple-press mt-auto pt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D9488] hover:underline"
       >
         Visit official site
-        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+        <ArrowUpRight className="w-3.5 h-3.5 arrow-lift" aria-hidden="true" />
         <span className="sr-only"> for {place.name}, opens in a new tab</span>
       </a>
     </article>
@@ -85,8 +94,12 @@ export function PlaceCard({ place }: { place: Listing }) {
 export function PlaceGrid({ places }: { places: Listing[] }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
-      {places.map((place) => (
-        <PlaceCard key={`${place.source}:${place.domain}:${place.name}`} place={place} />
+      {places.map((place, index) => (
+        <PlaceCard
+          key={`${place.source}:${place.domain}:${place.name}`}
+          place={place}
+          index={index}
+        />
       ))}
     </div>
   );

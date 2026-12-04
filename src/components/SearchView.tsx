@@ -25,7 +25,11 @@ import {
 const SUGGESTED_INTENTS = [
   { label: "Client-side only (private)", filter: "client-side" },
   { label: "Compress PDF", query: "compress pdf" },
+  { label: "AI tools", query: "ai tools" },
   { label: "Local AI models", query: "ollama" },
+  { label: "Read free books", query: "read free books" },
+  { label: "Developer tools", query: "developer" },
+  { label: "Design tools", query: "design" },
   { label: "Free open-source", filter: "open-source" },
 ];
 
@@ -111,10 +115,10 @@ export function SearchView() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-6 sm:py-8">
       {/* Top breadcrumb & telemetry */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div className="flex items-center gap-2 text-label-md text-neutral-500">
+        <div className="flex flex-wrap items-center gap-2 text-label-md text-neutral-500">
           <Link href="/" className="hover:text-[#1D1D1F]">
             Index
           </Link>
@@ -172,8 +176,12 @@ export function SearchView() {
           <button
             key={intent.label}
             type="button"
+            data-sound="key"
             onClick={() => {
-              if (intent.query) setInputValue(intent.query);
+              if (intent.query) {
+                setInputValue(intent.query);
+                setActiveFilter("all");
+              }
               if (intent.filter === "client-side") setActiveFilter("client-side");
               if (intent.filter === "open-source") setActiveFilter("open-source");
             }}
@@ -186,7 +194,7 @@ export function SearchView() {
 
       {/* Filter Bar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/[0.06] mb-6">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 pb-1 sm:pb-0">
           {[
             { id: "all", label: `All (${results.length})` },
             { id: "open-source", label: "Free & Open Source" },
@@ -201,7 +209,7 @@ export function SearchView() {
                   tab.id as "all" | "open-source" | "client-side" | "freemium"
                 )
               }
-              className={`apple-press px-3.5 py-1.5 rounded-full text-label-md transition-colors cursor-pointer ${activeFilter === tab.id
+              className={`apple-press shrink-0 px-3.5 py-1.5 rounded-full text-label-md transition-colors cursor-pointer ${activeFilter === tab.id
                 ? "bg-[#1D1D1F] text-white"
                 : "bg-white text-[#414753] border border-black/[0.07] hover:text-[#1D1D1F]"
                 }`}
@@ -277,51 +285,9 @@ export function SearchView() {
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-[#F2F7FF] border border-[#0D9488]/15 p-4 mb-4">
-                <p className="text-label-caps uppercase text-[#0F766E] mb-1">
-                  Curator Task Fit
-                </p>
-                <p className="text-body-md text-[#1D1D1F] leading-relaxed">
-                  {topMatch.tagline}
-                </p>
-              </div>
-
-              {topMatch.benchmarks && (
-                <div className="rounded-2xl bg-[#F9F9FB] border border-black/[0.05] p-4 mb-4">
-                  <div className="flex items-center justify-between text-[11px] mb-2">
-                    <span className="font-semibold uppercase tracking-wider text-neutral-500">
-                      {topMatch.benchmarks.title}
-                    </span>
-                    <span className="font-mono font-semibold text-[#0D9488]">
-                      {topMatch.benchmarks.subtitle}
-                    </span>
-                  </div>
-                  <div className="space-y-2.5">
-                    {topMatch.benchmarks.bars.map((bar) => (
-                      <div key={bar.label}>
-                        <div className="flex justify-between text-xs text-neutral-600 mb-1">
-                          <span>{bar.label}</span>
-                          <span
-                            className={`font-mono ${bar.highlight
-                              ? "text-[#0D9488] font-semibold"
-                              : ""
-                              }`}
-                          >
-                            {bar.valueLabel}
-                          </span>
-                        </div>
-                        <div className="h-2 rounded-full bg-neutral-200 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${bar.highlight ? "bg-[#0D9488]" : "bg-neutral-500"
-                              }`}
-                            style={{ width: `${bar.percent}%` }}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+              <p className="text-body-md text-[#414753] leading-relaxed mb-4">
+                {topMatch.tagline}
+              </p>
 
               <div className="flex flex-wrap gap-2 mb-5">
                 {topMatch.tags.map((tag) => (
@@ -337,14 +303,14 @@ export function SearchView() {
 
               <div className="pt-4 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-3">
                 <span className="text-label-md text-neutral-400">
-                  Vetted: {topMatch.lastChecked} • {topMatch.footerNote}
+                  {topMatch.categoryName} · {topMatch.subcategory}
                 </span>
                 <div className="flex items-center gap-2">
                   <Link
                     href={`/website/${topMatch.slug}`}
                     className="apple-press px-4 py-2 rounded-full border border-black/[0.1] text-label-md font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
                   >
-                    Inspect Tech Specs
+                    Details
                   </Link>
                   <a
                     href={topMatch.url}
@@ -361,10 +327,11 @@ export function SearchView() {
           )}
 
           {/* Secondary Ranked Results */}
-          {secondaryResults.map((tool) => (
+          {secondaryResults.map((tool, idx) => (
             <div
               key={tool.slug}
-              className="apple-card-hover bg-white rounded-[22px] p-5 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+              style={{ "--enter-delay": `${Math.min(idx, 8) * 35}ms` } as React.CSSProperties}
+              className="animate-card-enter apple-card-hover bg-white rounded-[20px] sm:rounded-[22px] p-4 sm:p-5 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="flex items-start gap-3.5">

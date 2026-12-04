@@ -3,10 +3,28 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Search } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
+import { playTransitionSound } from "@/lib/sound";
 
-const PLACEHOLDERS = ["compress a PDF", "learn a language", "take notes"];
-const CHIPS = ["Read free books", "Compress a PDF", "Watch live football"];
+const PLACEHOLDERS = [
+  "compress a PDF",
+  "find AI tools",
+  "learn a language",
+  "watch live football",
+  "browse privately",
+  "take notes",
+];
+
+const CHIPS = [
+  "Read free books",
+  "Compress a PDF",
+  "Watch live football",
+  "AI tools",
+  "Watch movies",
+  "Learn coding",
+  "Private browser",
+  "Listen to music",
+];
 
 const searchHref = (query: string) => `/search?q=${encodeURIComponent(query)}`;
 
@@ -14,6 +32,8 @@ interface Suggestion {
   name: string;
   domain: string;
   url: string;
+  internal?: boolean;
+  meta?: string;
 }
 
 export function HeroSearch() {
@@ -77,6 +97,7 @@ export function HeroSearch() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
+    playTransitionSound();
     router.push(query.trim() ? searchHref(query.trim()) : "/search");
   };
 
@@ -91,7 +112,7 @@ export function HeroSearch() {
       >
         <form
           onSubmit={handleSearch}
-          className="flex items-center gap-2.5 rounded-2xl border border-black/[0.12] bg-white p-2 pl-4 shadow-[0_2px_10px_rgba(20,20,22,0.04)] transition-shadow duration-200 focus-within:border-[#064E3B]/45 focus-within:shadow-[0_0_0_3px_rgba(6,78,59,0.12),0_16px_40px_-18px_rgba(6,78,59,0.28)]"
+          className="flex items-center gap-2 sm:gap-2.5 rounded-2xl border border-black/[0.12] bg-white p-1.5 pl-3 sm:p-2 sm:pl-4 shadow-[0_2px_10px_rgba(20,20,22,0.04)] transition-all duration-200 focus-within:border-[#064E3B]/45 focus-within:shadow-[0_0_0_3px_rgba(6,78,59,0.12),0_16px_40px_-18px_rgba(6,78,59,0.28)]"
         >
           <Search className="h-4 w-4 flex-shrink-0 text-[#55555e]" aria-hidden="true" />
           <input
@@ -102,7 +123,7 @@ export function HeroSearch() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={PLACEHOLDERS[example]}
             aria-label="Say what you want to do"
-            className="w-full min-w-0 bg-transparent py-2 text-[15px] text-[#141416] placeholder:text-[#71717a] focus:outline-none"
+            className="w-full min-w-0 bg-transparent py-2 text-[14px] sm:text-[15px] text-[#141416] placeholder:text-[#71717a] focus:outline-none"
           />
           <kbd
             aria-hidden="true"
@@ -112,40 +133,84 @@ export function HeroSearch() {
           </kbd>
           <button
             type="submit"
-            className="apple-press flex-shrink-0 cursor-pointer rounded-xl bg-[#064E3B] px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-[#065F46] transition-colors"
+            className="apple-press flex-shrink-0 cursor-pointer rounded-xl bg-[#064E3B] px-4 py-2 sm:px-5 sm:py-2.5 text-[13px] sm:text-[14px] font-semibold text-white hover:bg-[#065F46] transition-colors"
           >
             Search
           </button>
         </form>
 
         {open && suggestions.length > 0 && (
-          <ul className="absolute left-0 right-0 top-full z-30 mt-2 rounded-2xl border border-black/10 bg-white p-2 shadow-[0_24px_56px_-16px_rgba(20,20,22,0.2)]">
-            {suggestions.map((place) => (
-              <li key={place.url}>
-                <a
-                  href={place.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-baseline gap-3 rounded-xl px-4 py-2.5 hover:bg-black/[0.04]"
+          <div className="animate-dropdown-in absolute left-0 right-0 top-full z-30 mt-2 rounded-2xl border border-black/10 bg-white p-2 shadow-[0_24px_56px_-16px_rgba(20,20,22,0.2)]">
+            <ul className="max-h-[52vh] sm:max-h-72 overflow-y-auto">
+              {suggestions.map((place) => (
+                <li key={`${place.url}-${place.domain}`}>
+                  {place.internal ? (
+                    <Link
+                      href={place.url}
+                      data-sound="pop"
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 hover:bg-black/[0.04]"
+                    >
+                      <span className="flex items-baseline gap-2.5 min-w-0">
+                        <span className="font-medium text-[#141416] truncate">{place.name}</span>
+                        <span className="truncate text-[13px] text-[#71717a]">{place.domain}</span>
+                      </span>
+                      {place.meta && (
+                        <span className="hidden sm:inline-block shrink-0 text-[11px] text-[#0F766E] font-medium">
+                          {place.meta}
+                        </span>
+                      )}
+                    </Link>
+                  ) : (
+                    <a
+                      href={place.url}
+                      data-sound="pop"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 rounded-xl px-4 py-2.5 hover:bg-black/[0.04]"
+                    >
+                      <span className="flex items-baseline gap-2.5 min-w-0">
+                        <span className="font-medium text-[#141416] truncate">{place.name}</span>
+                        <span className="truncate text-[13px] text-[#71717a]">{place.domain}</span>
+                      </span>
+                      {place.meta && (
+                        <span className="hidden sm:inline-block shrink-0 text-[11px] text-[#71717a]">
+                          {place.meta}
+                        </span>
+                      )}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+            {query.trim() && (
+              <div className="mt-1 pt-1 border-t border-black/[0.06]">
+                <Link
+                  href={searchHref(query.trim())}
+                  data-sound="key"
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-4 py-2 text-[13px] font-medium text-[#064E3B] hover:bg-[#F0FDFA]"
                 >
-                  <span className="font-medium text-[#141416]">{place.name}</span>
-                  <span className="truncate text-[#71717a]">{place.domain}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+                  <span>Search all results for &ldquo;{query.trim()}&rdquo;</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            )}
+          </div>
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-4 sm:mt-5 mx-auto max-w-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
         <span className="text-[11px] font-mono uppercase tracking-wider text-[#71717a] mr-1">
           Try:
         </span>
-        {CHIPS.map((chip) => (
+        {CHIPS.map((chip, idx) => (
           <Link
             key={chip}
             href={searchHref(chip)}
-            className="rounded-lg border border-black/[0.1] bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#141416] hover:border-[#064E3B]/40 hover:text-[#064E3B] transition-colors"
+            data-sound="key"
+            style={{ "--enter-delay": `${idx * 25}ms` } as React.CSSProperties}
+            className="animate-card-enter apple-press rounded-lg border border-black/[0.1] bg-white px-3 py-1 sm:px-3.5 sm:py-1.5 text-[12px] sm:text-[13px] font-medium text-[#141416] hover:border-[#064E3B]/40 hover:text-[#064E3B] hover:-translate-y-0.5 transition-all"
           >
             {chip}
           </Link>

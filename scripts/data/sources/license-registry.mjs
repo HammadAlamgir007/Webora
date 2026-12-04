@@ -13,6 +13,14 @@ export const LICENSE_REGISTRY = {
     commercialUseAllowed: true,
     licenseReviewStatus: "approved",
   },
+  curlie: {
+    sourceName: "curlie",
+    displayName: "Curlie Directory",
+    sourceLicense: "CC BY 3.0",
+    attribution: "Directory data: Curlie.org (CC BY 3.0)",
+    commercialUseAllowed: true,
+    licenseReviewStatus: "approved",
+  },
   classification_csv: {
     sourceName: "classification_csv",
     displayName: "Website Classification Dataset",

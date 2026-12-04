@@ -22,25 +22,29 @@ export function HomeCollections() {
 
         <Link
           href="/collections"
-          className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D9488] hover:underline"
+          className="group inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D9488] hover:underline"
         >
           All collections
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          <ArrowRight className="w-3.5 h-3.5 arrow-slide" aria-hidden="true" />
         </Link>
       </div>
 
-      <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {stacks.map((stack) => {
+      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
+        {stacks.map((stack, idx) => {
           const stackTools = stack.toolSlugs
             .map((slug) => getWebsiteBySlug(slug))
             .filter((item): item is NonNullable<typeof item> => Boolean(item))
             .slice(0, 4);
 
           return (
-            <li key={stack.slug}>
+            <li
+              key={stack.slug}
+              style={{ "--enter-delay": `${idx * 50}ms` } as React.CSSProperties}
+              className="animate-card-enter"
+            >
               <Link
                 href="/collections"
-                className="flex h-full flex-col justify-between rounded-[22px] border border-black/[0.07] bg-white p-5 hover-lift"
+                className="group flex h-full flex-col justify-between rounded-[20px] sm:rounded-[22px] border border-black/[0.07] bg-white p-4 sm:p-5 hover-lift"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
@@ -61,19 +65,19 @@ export function HomeCollections() {
                 </div>
 
                 <div className="pt-3.5 border-t border-black/[0.05] flex items-center justify-between gap-3">
-                  <div className="flex items-center -space-x-1.5">
+                  <div className="flex items-center -space-x-1.5 group-hover:-space-x-0.5 transition-all duration-300">
                     {stackTools.map((tool) => (
                       <ToolLogo
                         key={tool.slug}
                         site={tool}
                         size="xs"
-                        className="ring-2 ring-white rounded-lg"
+                        className="ring-2 ring-white rounded-lg transition-transform duration-300 group-hover:scale-105"
                       />
                     ))}
                   </div>
                   <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0D9488]">
                     Open stack
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowRight className="w-3.5 h-3.5 arrow-slide" aria-hidden="true" />
                   </span>
                 </div>
               </Link>

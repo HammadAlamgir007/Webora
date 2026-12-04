@@ -6,12 +6,18 @@ import {
   CATEGORIES,
   getCategoryBySlug,
   getWebsitesByCategory,
-  WEBSITES,
 } from "@/data/webora-data";
+import type { ActivitySlug } from "@/data/activities";
 import { CategoryView } from "@/components/CategoryView";
+import { PlaceGrid } from "@/components/PlaceCard";
 import { OpenListings } from "@/components/OpenListings";
-import { openListings } from "@/server/listings";
+import { curatedListings, openListings } from "@/server/listings";
 import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
+
+const FALLBACK_PLACE_ACTIVITIES: Record<string, ActivitySlug[]> = {
+  "shopping-commerce": ["shopping"],
+  "news-games-sports": ["sports", "games", "fun"],
+};
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -49,7 +55,14 @@ export default async function CategoryDetailPage({
   if (!category) notFound();
 
   const categoryTools = getWebsitesByCategory(slug);
-  const tools = categoryTools.length > 0 ? categoryTools : WEBSITES.slice(0, 6);
+  const placeActs = FALLBACK_PLACE_ACTIVITIES[slug] ?? [];
+  const curatedPlaces =
+    categoryTools.length === 0 && placeActs.length > 0
+      ? (await curatedListings()).filter((p) =>
+          p.activities.some((a) => placeActs.includes(a))
+        )
+      : [];
+
   const openCat = await openListings({ category: slug });
   const relatedCategories = CATEGORIES.filter((c) => c.slug !== slug).slice(0, 4);
 
@@ -62,18 +75,26 @@ export default async function CategoryDetailPage({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${category.name} tools`,
+    name: `${category.name} websites`,
     description: category.shortDesc,
     url: absoluteUrl(`/categories/${category.slug}`),
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: tools.length,
-      itemListElement: tools.map((tool, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: tool.name,
-        url: absoluteUrl(`/website/${tool.slug}`),
-      })),
+      numberOfItems: categoryTools.length + curatedPlaces.length,
+      itemListElement:
+        categoryTools.length > 0
+          ? categoryTools.map((tool, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: tool.name,
+              url: absoluteUrl(`/website/${tool.slug}`),
+            }))
+          : curatedPlaces.slice(0, 20).map((place, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: place.name,
+              url: place.url,
+            })),
     },
   };
 
@@ -87,8 +108,8 @@ export default async function CategoryDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <div className="max-w-7xl mx-auto px-5 md:px-8 pt-6">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-label-md text-neutral-500">
+      <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pt-6">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-label-md text-neutral-500">
           <Link href="/" className="hover:text-[#1D1D1F]">
             Home
           </Link>
@@ -102,11 +123,20 @@ export default async function CategoryDetailPage({
       </div>
 
       <Suspense fallback={null}>
-        <CategoryView category={category} tools={tools} />
+        <CategoryView category={category} tools={categoryTools} />
       </Suspense>
 
+      {curatedPlaces.length > 0 && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pb-8">
+          <h2 className="text-headline-lg text-[#141416] mb-4">
+            Curated {category.name} picks ({curatedPlaces.length})
+          </h2>
+          <PlaceGrid places={curatedPlaces} />
+        </section>
+      )}
+
       {openCat.total > 0 && (
-        <div className="max-w-7xl mx-auto px-5 md:px-8 pb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pb-12">
           <OpenListings
             key={`open-cat-${category.slug}`}
             initial={openCat}
@@ -115,7 +145,7 @@ export default async function CategoryDetailPage({
         </div>
       )}
 
-      <aside className="max-w-7xl mx-auto px-5 md:px-8 pb-14 pt-6 border-t border-black/[0.06]">
+      <aside className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pb-14 pt-6 border-t border-black/[0.06]">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 className="text-headline-md text-[#141416]">
             Explore more categories

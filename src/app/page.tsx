@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { CATEGORIES, getWebsitesByCategory } from "@/data/webora-data";
+import { PLACES } from "@/data/places";
+import type { ActivitySlug } from "@/data/activities";
 import { openCategoryCounts, openListings } from "@/server/listings";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { ActivityGrid, CountryGrid } from "@/components/DiscoveryGrids";
@@ -11,8 +13,13 @@ import { FeaturedWebsites } from "@/components/FeaturedWebsites";
 import { HomeCollections } from "@/components/HomeCollections";
 import { LandingHero } from "@/components/LandingHero";
 
-const SECTION = "max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-18";
-const HEADING = "text-display-section text-[#141416] mb-7";
+const EXTRA_PLACE_ACTIVITIES: Record<string, ActivitySlug[]> = {
+  "shopping-commerce": ["shopping"],
+  "news-games-sports": ["sports", "games", "fun"],
+};
+
+const SECTION = "max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-10 sm:py-14 md:py-18";
+const HEADING = "text-display-section text-[#141416] mb-5 sm:mb-7";
 
 export default async function HomePage() {
   const [popularPage, openCounts] = await Promise.all([
@@ -35,28 +42,35 @@ export default async function HomePage() {
       <section className={`${SECTION} border-t border-black/[0.06]`}>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
           <h2 className="text-display-section text-[#141416]">
-            Software by category
+            Websites by category
           </h2>
           <Link
             href="/categories"
-            className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D9488] hover:underline"
+            className="group inline-flex items-center gap-1 text-[13px] font-semibold text-[#0D9488] hover:underline"
           >
             Browse all {CATEGORIES.length} categories
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            <ArrowRight className="w-3.5 h-3.5 arrow-slide" aria-hidden="true" />
           </Link>
         </div>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
-          {CATEGORIES.map((category) => {
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-3.5">
+          {CATEGORIES.map((category, idx) => {
+            const placeActs = EXTRA_PLACE_ACTIVITIES[category.slug] ?? [];
+            const extraCurated =
+              placeActs.length > 0
+                ? PLACES.filter((p) => p.activities.some((a) => placeActs.includes(a))).length
+                : 0;
             const count =
               getWebsitesByCategory(category.slug).length +
+              extraCurated +
               (openCounts[category.slug] ?? 0);
             const subs = category.subcategories.slice(1, 3);
 
             return (
               <li
                 key={category.slug}
-                className={`flex h-full flex-col justify-between rounded-[20px] border p-4 hover-lift ${
+                style={{ "--enter-delay": `${Math.min(idx, 9) * 30}ms` } as React.CSSProperties}
+                className={`animate-card-enter flex h-full flex-col justify-between rounded-[20px] border p-4 hover-lift ${
                   category.isFeatured
                     ? "border-[#0D9488]/35 bg-gradient-to-br from-[#F0FDFA]/80 via-white to-[#FFF7ED]/40"
                     : "border-black/[0.07] bg-white"
@@ -78,7 +92,7 @@ export default async function HomePage() {
                       </span>
                     ) : (
                       <span className="px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[11px] font-medium text-[#0F766E]">
-                        {count > 0 ? count : category.toolCount} tools
+                        {count > 0 ? count : category.toolCount} sites
                       </span>
                     )}
                   </div>

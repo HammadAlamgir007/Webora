@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ACTIVITIES, COUNTRIES, getCountry } from "@/data/activities";
 import { curatedListings, openListings } from "@/server/listings";
 import { ListingHeader, ListingSkeleton } from "@/components/ListingHeader";
+import { CountryFlag } from "@/components/CountryFlag";
 import { PlaceGrid, UncheckedNote } from "@/components/PlaceCard";
 import { OpenListings } from "@/components/OpenListings";
 import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
@@ -81,7 +82,7 @@ async function CountryListing({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-8 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -91,7 +92,7 @@ async function CountryListing({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-label-md text-neutral-500 mb-4">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-label-md text-neutral-500 mb-4">
         <Link href="/" className="hover:text-[#141416]">
           Home
         </Link>
@@ -104,6 +105,7 @@ async function CountryListing({
       </nav>
 
       <ListingHeader
+        icon={<CountryFlag code={country.code} size="lg" />}
         title={`Websites in ${country.name}`}
         summary={`${local.length} curated and ${open.total} open-data websites verified or recorded for ${country.name}.`}
       >
@@ -138,9 +140,10 @@ async function CountryListing({
             <Link
               key={other.code}
               href={`/countries/${other.code}`}
-              className="px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] font-medium text-[#141416] hover:border-[#0D9488]"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-[13px] font-medium text-[#141416] hover:border-[#0D9488]"
             >
-              {other.name}
+              <CountryFlag code={other.code} size="sm" />
+              <span>{other.name}</span>
             </Link>
           ))}
         </div>
