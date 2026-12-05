@@ -1,0 +1,338 @@
+[
+  {
+    "url": "https://uptodown.com",
+    "name": "Uptodown",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Multi-platform app marketplace offering official desktop installers and Android APK downloads."
+  },
+  {
+    "url": "https://f-droid.org",
+    "name": "F-Droid",
+    "category": "software-downloads",
+    "activities": ["coding", "privacy"],
+    "summary": "Official catalog of free and open-source Android apps built and signed from verifiable source."
+  },
+  {
+    "url": "https://apkmirror.com",
+    "name": "APKMirror",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Archive of developer-signed official Android APK releases checked by cryptographic signature."
+  },
+  {
+    "url": "https://obtainium.imranr.dev",
+    "name": "Obtainium",
+    "category": "software-downloads",
+    "activities": ["coding", "privacy"],
+    "summary": "Open-source Android app updater fetching releases directly from official GitHub, GitLab, and F-Droid pages."
+  },
+  {
+    "url": "https://flathub.org",
+    "name": "Flathub",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Official Flatpak app directory for installing sandboxed Linux desktop applications."
+  },
+  {
+    "url": "https://ninite.com",
+    "name": "Ninite",
+    "category": "software-downloads",
+    "activities": ["documents"],
+    "summary": "Batch installer and updater for official Windows desktop applications without bundled adware."
+  },
+  {
+    "url": "https://fosshub.com",
+    "name": "FOSSHub",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Fast mirrors for clean, official releases of open-source desktop software."
+  },
+  {
+    "url": "https://alternativeto.net",
+    "name": "AlternativeTo",
+    "category": "software-downloads",
+    "activities": ["coding", "documents"],
+    "summary": "Crowdsourced discovery index to compare desktop, web, and mobile software alternatives."
+  },
+  {
+    "url": "https://brew.sh",
+    "name": "Homebrew",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Popular command-line software package manager directory for macOS and Linux."
+  },
+  {
+    "url": "https://winget.run",
+    "name": "winget.run",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Searchable web directory of official Windows Package Manager packages and install commands."
+  },
+  {
+    "url": "https://snapcraft.io",
+    "name": "Snapcraft",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Official Linux Snap store hosting desktop apps, server utilities, and developer tools."
+  },
+  {
+    "url": "https://majorgeeks.com",
+    "name": "MajorGeeks",
+    "category": "software-downloads",
+    "activities": ["documents"],
+    "summary": "Long-running Windows utility and system software download catalog."
+  },
+  {
+    "url": "https://mubi.com",
+    "name": "MUBI",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"],
+    "summary": "Curated global streaming platform for independent, classic, and festival cinema."
+  },
+  {
+    "url": "https://therokuchannel.roku.com",
+    "name": "The Roku Channel",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"],
+    "summary": "Free ad-supported movies, series, and live TV channels available in the browser."
+  },
+  {
+    "url": "https://viki.com",
+    "name": "Rakuten Viki",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"],
+    "summary": "Licensed Asian dramas, movies, and variety series with community subtitles."
+  },
+  {
+    "url": "https://jiocinema.com",
+    "name": "JioCinema",
+    "category": "media-video-production",
+    "activities": ["movies", "sports", "streaming"],
+    "summary": "Official Indian OTT platform for films, series, and live sports coverage."
+  },
+  {
+    "url": "https://zee5.com",
+    "name": "ZEE5",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"],
+    "summary": "Official OTT streaming destination for Indian movies, shows, and live TV channels."
+  },
+  {
+    "url": "https://sonyliv.com",
+    "name": "SonyLIV",
+    "category": "media-video-production",
+    "activities": ["movies", "sports", "streaming"],
+    "summary": "Official streaming platform featuring movies, originals, and live international sports."
+  },
+  {
+    "url": "https://hoichoi.tv",
+    "name": "Hoichoi",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"],
+    "summary": "Licensed Bengali OTT streaming library of films and original web series."
+  },
+  {
+    "url": "https://aryzap.com",
+    "name": "ARY ZAP",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming", "sports"],
+    "summary": "Official streaming portal for Pakistani dramas, live television, and cricket."
+  },
+  {
+    "url": "https://reelgood.com",
+    "name": "Reelgood",
+    "category": "media-video-production",
+    "activities": ["movies"],
+    "summary": "Streaming guide showing which official OTT platform carries any film or series."
+  },
+  {
+    "url": "https://letterboxd.com",
+    "name": "Letterboxd",
+    "category": "media-video-production",
+    "activities": ["movies", "fun"],
+    "summary": "Film discovery community, watchlists, reviews, and streaming availability tracking."
+  },
+  {
+    "url": "https://chocolatey.org",
+    "name": "Chocolatey",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://scoop.sh",
+    "name": "Scoop",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://portableapps.com",
+    "name": "PortableApps.com",
+    "category": "software-downloads",
+    "activities": ["documents", "coding"]
+  },
+  {
+    "url": "https://sourceforge.net",
+    "name": "SourceForge",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://filehippo.com",
+    "name": "FileHippo",
+    "category": "software-downloads",
+    "activities": ["documents"]
+  },
+  {
+    "url": "https://macupdate.com",
+    "name": "MacUpdate",
+    "category": "software-downloads",
+    "activities": ["documents"]
+  },
+  {
+    "url": "https://softpedia.com",
+    "name": "Softpedia",
+    "category": "software-downloads",
+    "activities": ["documents"]
+  },
+  {
+    "url": "https://appimagehub.com",
+    "name": "AppImageHub",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://store.kde.org",
+    "name": "KDE Store",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://gnome-look.org",
+    "name": "GNOME Look",
+    "category": "software-downloads",
+    "activities": ["coding"],
+    "summary": "Linux desktop catalog for GNOME shell themes, GTK apps, icons, and extensions."
+  },
+  {
+    "url": "https://izzysoft.de",
+    "name": "IzzyOnDroid",
+    "category": "software-downloads",
+    "activities": ["coding", "privacy"],
+    "summary": "F-Droid compatible Android APK repository hosting verified open-source mobile apps."
+  },
+  {
+    "url": "https://npmjs.com",
+    "name": "npm",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://pypi.org",
+    "name": "PyPI",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://crates.io",
+    "name": "crates.io",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://hub.docker.com",
+    "name": "Docker Hub",
+    "category": "software-downloads",
+    "activities": ["coding"]
+  },
+  {
+    "url": "https://max.com",
+    "name": "Max",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://peacocktv.com",
+    "name": "Peacock",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming", "sports"]
+  },
+  {
+    "url": "https://paramountplus.com",
+    "name": "Paramount+",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://arte.tv",
+    "name": "ARTE",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming", "learning"]
+  },
+  {
+    "url": "https://xumo.tv",
+    "name": "Xumo Play",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://shudder.com",
+    "name": "Shudder",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://criterionchannel.com",
+    "name": "The Criterion Channel",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://curiositystream.com",
+    "name": "CuriosityStream",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming", "learning"]
+  },
+  {
+    "url": "https://nebula.tv",
+    "name": "Nebula",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming", "learning"]
+  },
+  {
+    "url": "https://aha.video",
+    "name": "aha",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://sunnxt.com",
+    "name": "Sun NXT",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://vix.com",
+    "name": "ViX",
+    "category": "media-video-production",
+    "activities": ["movies", "streaming"]
+  },
+  {
+    "url": "https://themoviedb.org",
+    "name": "TMDB",
+    "category": "media-video-production",
+    "activities": ["movies"]
+  },
+  {
+    "url": "https://trakt.tv",
+    "name": "Trakt",
+    "category": "media-video-production",
+    "activities": ["movies"]
+  },
+  {
+    "url": "https://mydramalist.com",
+    "name": "MyDramaList",
+    "category": "media-video-production",
+    "activities": ["movies", "fun"]
+  }
+]

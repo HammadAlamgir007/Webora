@@ -14,6 +14,7 @@ import { pathToFileURL } from "node:url";
 import { PLACES } from "../../../src/data/places.ts";
 import { collectWikidata } from "../sources/wikidata.mjs";
 import { collectCurlie } from "../sources/curlie.mjs";
+import { collectUrlCatalog } from "../sources/url-catalog.mjs";
 import { collectClassificationCsv } from "../sources/classification-csv.mjs";
 import { collectTranco } from "../sources/tranco.mjs";
 import { collectGithub } from "../sources/github.mjs";
@@ -21,6 +22,7 @@ import { collectCommonCrawl } from "../sources/commoncrawl.mjs";
 import { collectCloudflareRadar } from "../sources/cloudflare-radar.mjs";
 import { collectOpenLibrary } from "../sources/open-library.mjs";
 import { collectOpenAlex } from "../sources/openalex.mjs";
+import { collectNcbi } from "../sources/ncbi.mjs";
 import { loadMajesticRanks } from "../sources/majestic.mjs";
 import { isCommerciallyCleared } from "../sources/license-registry.mjs";
 import { mergeCandidates, normalizeSourceRecord } from "../normalize/normalize-listing.mjs";
@@ -32,6 +34,22 @@ const MODERATION_PATH = "data/moderation.json";
 
 function loadCuratedAndHidden() {
   const curatedDomains = new Set(PLACES.map((p) => p.domain.toLowerCase().replace(/^www\./, "")));
+  for (const dataPath of [
+    "src/data/webora-data.ts",
+    "src/data/webora-expansion.ts",
+    "src/data/ai-tools-catalog.ts",
+    "src/data/quick-catalog.ts",
+    "src/data/pro-catalog.ts",
+  ]) {
+    if (!existsSync(dataPath)) continue;
+    const text = readFileSync(dataPath, "utf8");
+    for (const match of text.matchAll(/\bdomain:\s*"([^"]+)"/g)) {
+      curatedDomains.add(match[1].toLowerCase().replace(/^www\./, ""));
+    }
+    for (const match of text.matchAll(/\burl:\s*"https?:\/\/(?:www\.)?([^/"?\s]+)/g)) {
+      curatedDomains.add(match[1].toLowerCase());
+    }
+  }
   const hiddenDomains = new Set();
   if (existsSync(MODERATION_PATH)) {
     const mod = JSON.parse(readFileSync(MODERATION_PATH, "utf8"));
@@ -81,6 +99,7 @@ export async function runIngestion({ fetchRemote = false } = {}) {
   const adapterRunners = [
     ["wikidata", () => collectWikidata({ fetchRemote })],
     ["curlie", () => collectCurlie()],
+    ["url_catalog", () => collectUrlCatalog()],
     ["classification_csv", () => collectClassificationCsv()],
     ["tranco", () => collectTranco()],
     ["github", () => collectGithub({ fetchRemote })],
@@ -88,6 +107,7 @@ export async function runIngestion({ fetchRemote = false } = {}) {
     ["cloudflare_radar", () => collectCloudflareRadar({ fetchRemote })],
     ["open_library", () => collectOpenLibrary()],
     ["openalex", () => collectOpenAlex({ fetchRemote })],
+    ["ncbi", () => collectNcbi({ fetchRemote })],
   ];
 
   const adapterSummaries = [];

@@ -1,10 +1,11 @@
 {
- "retrieved": "2026-12-04",
+ "retrieved": "2026-12-05",
  "linksChecked": false,
  "credits": [
   "Website details: Wikidata (CC0)",
   "Directory data: Curlie.org (CC BY 3.0)",
-  "Popularity rank: Majestic Million (CC BY 3.0)"
+  "Popularity rank: Majestic Million (CC BY 3.0)",
+  "Website URLs & public site titles"
  ],
  "listings": [
   {
@@ -205,12 +206,13 @@
    "name": "SourceForge",
    "domain": "sourceforge.net",
    "url": "https://sourceforge.net/",
-   "summary": "Resources for open source developers and a directory of in-development open source software.",
+   "summary": "SourceForge is the complete software discovery platform. SourceForge is the largest B2B software review and comparison site in the world, and features the largest business software directory, as well as free & fast open source software downloads and development.",
    "activities": [
     "coding"
    ],
    "categories": [
-    "developer-tooling"
+    "developer-tooling",
+    "software-downloads"
    ],
    "countries": [],
    "rank": 82
@@ -372,22 +374,6 @@
    ],
    "countries": [],
    "rank": 116
-  },
-  {
-   "id": "curlie-374831-bing.com",
-   "name": "Bing",
-   "domain": "bing.com",
-   "url": "https://bing.com/",
-   "summary": "Search engine developed by Microsoft. Features web, image, video, local, news, and product search.",
-   "activities": [
-    "documents",
-    "fun"
-   ],
-   "categories": [
-    "everyday-micro-utilities"
-   ],
-   "countries": [],
-   "rank": 117
   },
   {
    "id": "Q21283184",
@@ -560,7 +546,7 @@
   },
   {
    "id": "Q229883",
-   "name": "Pmc",
+   "name": "PubMed Central (PMC)",
    "domain": "pmc.ncbi.nlm.nih.gov",
    "url": "https://pmc.ncbi.nlm.nih.gov/",
    "summary": "Repository of freely accessible biomedical journal articles",
@@ -573,22 +559,6 @@
    ],
    "countries": [],
    "rank": 174
-  },
-  {
-   "id": "curlie-376498-chatgpt.com",
-   "name": "ChatGPT",
-   "domain": "chatgpt.com",
-   "url": "https://chatgpt.com/",
-   "summary": "An AI chatbot using natural language processing to create humanlike conversational dialogue.",
-   "activities": [
-    "coding",
-    "learning"
-   ],
-   "categories": [
-    "ai-machine-intelligence"
-   ],
-   "countries": [],
-   "rank": 175
   },
   {
    "id": "Q488298",
@@ -761,22 +731,6 @@
    ],
    "countries": [],
    "rank": 229
-  },
-  {
-   "id": "curlie-374815-scholar.google.com",
-   "name": "Google Scholar",
-   "domain": "scholar.google.com",
-   "url": "https://scholar.google.com/",
-   "summary": "Provides a search of scholarly literature across many disciplines and sources, including theses, books, abstracts and articles.",
-   "activities": [
-    "documents",
-    "fun"
-   ],
-   "categories": [
-    "everyday-micro-utilities"
-   ],
-   "countries": [],
-   "rank": 230
   },
   {
    "id": "curlie-953724-tripadvisor.com",
@@ -1300,7 +1254,8 @@
     "coding"
    ],
    "categories": [
-    "developer-tooling"
+    "developer-tooling",
+    "software-downloads"
    ],
    "countries": [],
    "rank": 499
@@ -1584,20 +1539,20 @@
    "rank": 654
   },
   {
-   "id": "curlie-374815-semanticscholar.org",
-   "name": "Semantic Scholar",
-   "domain": "semanticscholar.org",
-   "url": "https://semanticscholar.org/",
-   "summary": "Search engine that indexes peer-reviewed research papers.",
+   "id": "url-pypi.org",
+   "name": "PyPI",
+   "domain": "pypi.org",
+   "url": "https://pypi.org/",
+   "summary": "The Python Package Index (PyPI) is a repository of software for the Python programming language.",
    "activities": [
-    "documents",
-    "fun"
+    "coding"
    ],
    "categories": [
-    "everyday-micro-utilities"
+    "software-downloads",
+    "developer-tooling"
    ],
    "countries": [],
-   "rank": 659
+   "rank": 662
   },
   {
    "id": "Q15614041",
@@ -1632,22 +1587,6 @@
    ],
    "countries": [],
    "rank": 677
-  },
-  {
-   "id": "curlie-376505-perplexity.ai",
-   "name": "Perplexity",
-   "domain": "perplexity.ai",
-   "url": "https://perplexity.ai/",
-   "summary": "Platform that uses artificial intelligence to answer questions and provide information in an interactive and contextual way.",
-   "activities": [
-    "coding",
-    "learning"
-   ],
-   "categories": [
-    "ai-machine-intelligence"
-   ],
-   "countries": [],
-   "rank": 693
   },
   {
    "id": "curlie-998872-thetimes.co.uk",
@@ -2038,21 +1977,6 @@
    "rank": 885
   },
   {
-   "id": "curlie-276243-zapier.com",
-   "name": "Zapier",
-   "domain": "zapier.com",
-   "url": "https://zapier.com/",
-   "summary": "Automation made for social media. Connect your applications to automate your work.",
-   "activities": [
-    "documents"
-   ],
-   "categories": [
-    "business-ledger"
-   ],
-   "countries": [],
-   "rank": 889
-  },
-  {
    "id": "curlie-1036151-tradingview.com",
    "name": "TradingView",
    "domain": "tradingview.com",
@@ -2161,23 +2085,6 @@
    "rank": 931
   },
   {
-   "id": "Q5410132",
-   "name": "Fiverr",
-   "domain": "fiverr.com",
-   "url": "https://fiverr.com/",
-   "summary": "Online marketplace for freelance services",
-   "activities": [
-    "shopping"
-   ],
-   "categories": [
-    "shopping-commerce"
-   ],
-   "countries": [
-    "il"
-   ],
-   "rank": 944
-  },
-  {
    "id": "Q10561064",
    "name": "Libsyn",
    "domain": "libsyn.com",
@@ -2257,21 +2164,6 @@
    ],
    "countries": [],
    "rank": 1008
-  },
-  {
-   "id": "Q4043898",
-   "name": "Medscape",
-   "domain": "medscape.com",
-   "url": "https://medscape.com/",
-   "summary": "Health and Fitness website (medscape.com)",
-   "activities": [
-    "learning"
-   ],
-   "categories": [],
-   "countries": [
-    "us"
-   ],
-   "rank": 1010
   },
   {
    "id": "curlie-274835-ssa.gov",
@@ -2646,21 +2538,6 @@
    "rank": 1234
   },
   {
-   "id": "curlie-276243-buffer.com",
-   "name": "Buffer",
-   "domain": "buffer.com",
-   "url": "https://buffer.com/",
-   "summary": "Offering tools and channels for content creation and distribution.",
-   "activities": [
-    "documents"
-   ],
-   "categories": [
-    "business-ledger"
-   ],
-   "countries": [],
-   "rank": 1239
-  },
-  {
    "id": "curlie-471133-uefa.com",
    "name": "Uefa.com",
    "domain": "uefa.com",
@@ -2781,6 +2658,23 @@
    "rank": 1375
   },
   {
+   "id": "url-arte.tv",
+   "name": "ARTE",
+   "domain": "arte.tv",
+   "url": "https://arte.tv/",
+   "summary": "Explore ARTE at arte.tv.",
+   "activities": [
+    "movies",
+    "streaming",
+    "learning"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [],
+   "rank": 1385
+  },
+  {
    "id": "curlie-451823-popsci.com",
    "name": "Popular Science",
    "domain": "popsci.com",
@@ -2809,6 +2703,21 @@
    ],
    "countries": [],
    "rank": 1396
+  },
+  {
+   "id": "curlie-381103-7-zip.org",
+   "name": "7-Zip",
+   "domain": "7-zip.org",
+   "url": "https://7-zip.org/",
+   "summary": "An open source file archiver with a high compression ratio. GUI and command line options. GNU LGPL license.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 1397
   },
   {
    "id": "Q53710259",
@@ -2922,23 +2831,6 @@
    ],
    "countries": [],
    "rank": 1463
-  },
-  {
-   "id": "curlie-804867-midjourney.com",
-   "name": "Midjourney",
-   "domain": "midjourney.com",
-   "url": "https://midjourney.com/",
-   "summary": "An independent research lab. A generative artificial intelligence program and service.",
-   "activities": [
-    "learning",
-    "coding"
-   ],
-   "categories": [
-    "education-learning",
-    "ai-machine-intelligence"
-   ],
-   "countries": [],
-   "rank": 1469
   },
   {
    "id": "Q188104",
@@ -3141,6 +3033,21 @@
    "rank": 1645
   },
   {
+   "id": "url-softpedia.com",
+   "name": "Softpedia",
+   "domain": "softpedia.com",
+   "url": "https://softpedia.com/",
+   "summary": "Explore Softpedia at softpedia.com.",
+   "activities": [
+    "documents"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 1646
+  },
+  {
    "id": "curlie-965868-ticketmaster.com",
    "name": "Ticketmaster USA",
    "domain": "ticketmaster.com",
@@ -3315,22 +3222,6 @@
    ],
    "countries": [],
    "rank": 1773
-  },
-  {
-   "id": "curlie-374829-wolframalpha.com",
-   "name": "Wolfram|Alpha",
-   "domain": "wolframalpha.com",
-   "url": "https://wolframalpha.com/",
-   "summary": "Computational knowledge engine that draws on multiple sources to answer user queries directly.",
-   "activities": [
-    "documents",
-    "fun"
-   ],
-   "categories": [
-    "everyday-micro-utilities"
-   ],
-   "countries": [],
-   "rank": 1781
   },
   {
    "id": "curlie-1009214-bitcoin.org",
@@ -3875,6 +3766,21 @@
    "rank": 2238
   },
   {
+   "id": "curlie-277665-pearson.com",
+   "name": "Pearson Learning",
+   "domain": "pearson.com",
+   "url": "https://pearson.com/",
+   "summary": "Produces educational resources for PreK to adult.",
+   "activities": [
+    "documents"
+   ],
+   "categories": [
+    "business-ledger"
+   ],
+   "countries": [],
+   "rank": 2239
+  },
+  {
    "id": "curlie-374352-emojipedia.org",
    "name": "Emojipedia",
    "domain": "emojipedia.org",
@@ -4129,36 +4035,6 @@
    "rank": 2457
   },
   {
-   "id": "curlie-1031278-f-droid.org",
-   "name": "F-Droid",
-   "domain": "f-droid.org",
-   "url": "https://f-droid.org/",
-   "summary": "An alternative software repository comprising only free, open source software.",
-   "activities": [
-    "coding"
-   ],
-   "categories": [
-    "developer-tooling"
-   ],
-   "countries": [],
-   "rank": 2459
-  },
-  {
-   "id": "curlie-373999-audacityteam.org",
-   "name": "Audacity",
-   "domain": "audacityteam.org",
-   "url": "https://audacityteam.org/",
-   "summary": "Free, open source, cross-platform audio software.",
-   "activities": [
-    "coding"
-   ],
-   "categories": [
-    "developer-tooling"
-   ],
-   "countries": [],
-   "rank": 2471
-  },
-  {
    "id": "Q609913",
    "name": "bol",
    "domain": "bol.com",
@@ -4187,22 +4063,6 @@
    ],
    "countries": [],
    "rank": 2497
-  },
-  {
-   "id": "Q124313865",
-   "name": "Suno",
-   "domain": "suno.com",
-   "url": "https://suno.com/",
-   "summary": "AI music generator",
-   "activities": [
-    "coding"
-   ],
-   "categories": [
-    "ai-machine-intelligence",
-    "developer-tooling"
-   ],
-   "countries": [],
-   "rank": 2503
   },
   {
    "id": "Q90834311",
@@ -4251,22 +4111,6 @@
     "us"
    ],
    "rank": 2513
-  },
-  {
-   "id": "curlie-391812-letterboxd.com",
-   "name": "Letterboxd",
-   "domain": "letterboxd.com",
-   "url": "https://letterboxd.com/",
-   "summary": "A social network for film lovers. Make lists and share reviews.",
-   "activities": [
-    "streaming",
-    "movies"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [],
-   "rank": 2523
   },
   {
    "id": "curlie-423936-bartleby.com",
@@ -4965,6 +4809,25 @@
    "rank": 3167
   },
   {
+   "id": "Q45287179",
+   "name": "BitChute",
+   "domain": "bitchute.com",
+   "url": "https://bitchute.com/",
+   "summary": "UK online video platform (2017-)",
+   "activities": [
+    "streaming",
+    "movies"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [
+    "us",
+    "gb"
+   ],
+   "rank": 3169
+  },
+  {
    "id": "Q102046570",
    "name": "Odysee",
    "domain": "odysee.com",
@@ -4994,6 +4857,21 @@
    ],
    "countries": [],
    "rank": 3184
+  },
+  {
+   "id": "url-themoviedb.org",
+   "name": "TMDB",
+   "domain": "themoviedb.org",
+   "url": "https://themoviedb.org/",
+   "summary": "The Movie Database (TMDB) is a popular, user editable database for movies and TV shows.",
+   "activities": [
+    "movies"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [],
+   "rank": 3196
   },
   {
    "id": "curlie-480999-studentaid.gov",
@@ -5679,7 +5557,8 @@
     "coding"
    ],
    "categories": [
-    "developer-tooling"
+    "developer-tooling",
+    "software-downloads"
    ],
    "countries": [],
    "rank": 3826
@@ -6228,6 +6107,42 @@
    "rank": 4218
   },
   {
+   "id": "Q2371298",
+   "name": "lib.ru",
+   "domain": "lib.ru",
+   "url": "https://lib.ru/",
+   "summary": "Oldest electronic library in the Russian Internet segment",
+   "activities": [
+    "books",
+    "learning"
+   ],
+   "categories": [
+    "education-learning"
+   ],
+   "countries": [
+    "ru"
+   ],
+   "rank": 4226
+  },
+  {
+   "id": "Q3284046",
+   "name": "Wii no Ma",
+   "domain": "nintendo.co.jp",
+   "url": "https://nintendo.co.jp/",
+   "summary": "Video-on-demand service channel by Nintendo",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 4230
+  },
+  {
    "id": "curlie-379573-sanity.io",
    "name": "Sanity",
    "domain": "sanity.io",
@@ -6618,6 +6533,21 @@
    ],
    "countries": [],
    "rank": 4688
+  },
+  {
+   "id": "url-crates.io",
+   "name": "crates.io",
+   "domain": "crates.io",
+   "url": "https://crates.io/",
+   "summary": "Explore crates.io at crates.io.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 4689
   },
   {
    "id": "curlie-804127-earthsky.org",
@@ -7118,24 +7048,6 @@
    "rank": 5107
   },
   {
-   "id": "Q123114992",
-   "name": "QuillBot",
-   "domain": "quillbot.com",
-   "url": "https://quillbot.com/",
-   "summary": "AI-assisted writing tool",
-   "activities": [
-    "coding"
-   ],
-   "categories": [
-    "ai-machine-intelligence",
-    "developer-tooling"
-   ],
-   "countries": [
-    "us"
-   ],
-   "rank": 5114
-  },
-  {
    "id": "Q7711621",
    "name": "Blaze Media",
    "domain": "theblaze.com",
@@ -7278,6 +7190,41 @@
    ],
    "countries": [],
    "rank": 5323
+  },
+  {
+   "id": "Q117084855",
+   "name": "Kick",
+   "domain": "kick.com",
+   "url": "https://kick.com/",
+   "summary": "Australian livestreaming site",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [
+    "au"
+   ],
+   "rank": 5334
+  },
+  {
+   "id": "Q117768884",
+   "name": "DMM.com",
+   "domain": "dmm.com",
+   "url": "https://dmm.com/",
+   "summary": "Japanese website",
+   "activities": [
+    "shopping",
+    "documents"
+   ],
+   "categories": [
+    "documents-knowledge",
+    "shopping-commerce"
+   ],
+   "countries": [],
+   "rank": 5346
   },
   {
    "id": "curlie-965865-cirquedusoleil.com",
@@ -7576,24 +7523,6 @@
    "rank": 5595
   },
   {
-   "id": "Q693730",
-   "name": "Mubi",
-   "domain": "mubi.com",
-   "url": "https://mubi.com/",
-   "summary": "Streaming Services website (mubi.com)",
-   "activities": [
-    "movies",
-    "streaming"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [
-    "gb"
-   ],
-   "rank": 5612
-  },
-  {
    "id": "curlie-383765-movieweb.com",
    "name": "MovieWeb",
    "domain": "movieweb.com",
@@ -7889,6 +7818,22 @@
    "rank": 5861
   },
   {
+   "id": "url-portableapps.com",
+   "name": "PortableApps.com",
+   "domain": "portableapps.com",
+   "url": "https://portableapps.com/",
+   "summary": "Explore PortableApps.com at portableapps.com.",
+   "activities": [
+    "documents",
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 5926
+  },
+  {
    "id": "Q1539868",
    "name": "Thomann",
    "domain": "thomann.de",
@@ -8178,21 +8123,6 @@
    "rank": 6152
   },
   {
-   "id": "Q29705355",
-   "name": "SE Ranking",
-   "domain": "seranking.com",
-   "url": "https://seranking.com/",
-   "summary": "SEO software",
-   "activities": [
-    "documents"
-   ],
-   "categories": [
-    "documents-knowledge"
-   ],
-   "countries": [],
-   "rank": 6161
-  },
-  {
    "id": "curlie-391807-sundance.org",
    "name": "Sundance Institute",
    "domain": "sundance.org",
@@ -8257,21 +8187,6 @@
    ],
    "countries": [],
    "rank": 6199
-  },
-  {
-   "id": "Q322400",
-   "name": "Ableton Live",
-   "domain": "ableton.com",
-   "url": "https://ableton.com/",
-   "summary": "Music sequencer software and digital audio workstation",
-   "activities": [
-    "coding"
-   ],
-   "categories": [
-    "developer-tooling"
-   ],
-   "countries": [],
-   "rank": 6203
   },
   {
    "id": "curlie-379935-alpinelinux.org",
@@ -8588,21 +8503,6 @@
     "pt"
    ],
    "rank": 6541
-  },
-  {
-   "id": "curlie-1031278-apkmirror.com",
-   "name": "APKMirror",
-   "domain": "apkmirror.com",
-   "url": "https://apkmirror.com/",
-   "summary": "APK files organized into categories, with previous versions available.",
-   "activities": [
-    "coding"
-   ],
-   "categories": [
-    "developer-tooling"
-   ],
-   "countries": [],
-   "rank": 6545
   },
   {
    "id": "curlie-968093-readspeaker.com",
@@ -9004,13 +8904,14 @@
   },
   {
    "id": "Q67765302",
-   "name": "Peacocktv",
+   "name": "Peacock",
    "domain": "peacocktv.com",
    "url": "https://peacocktv.com/",
-   "summary": "American video streaming service",
+   "summary": "Explore Peacock at peacocktv.com.",
    "activities": [
     "movies",
-    "streaming"
+    "streaming",
+    "sports"
    ],
    "categories": [
     "media-video-production"
@@ -9475,7 +9376,8 @@
     "coding"
    ],
    "categories": [
-    "developer-tooling"
+    "developer-tooling",
+    "software-downloads"
    ],
    "countries": [],
    "rank": 7693
@@ -9594,6 +9496,21 @@
    "rank": 7873
   },
   {
+   "id": "url-filehippo.com",
+   "name": "FileHippo",
+   "domain": "filehippo.com",
+   "url": "https://filehippo.com/",
+   "summary": "Explore FileHippo at filehippo.com.",
+   "activities": [
+    "documents"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 7874
+  },
+  {
    "id": "curlie-281169-home.saxo",
    "name": "Saxo Bank",
    "domain": "home.saxo",
@@ -9607,6 +9524,22 @@
    ],
    "countries": [],
    "rank": 7884
+  },
+  {
+   "id": "url-majorgeeks.com",
+   "name": "MajorGeeks",
+   "domain": "majorgeeks.com",
+   "url": "https://majorgeeks.com/",
+   "summary": "Long-running Windows utility and system software download catalog.",
+   "activities": [
+    "documents",
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 7895
   },
   {
    "id": "curlie-471480-mancity.com",
@@ -9737,23 +9670,6 @@
    "rank": 7999
   },
   {
-   "id": "Q43089335",
-   "name": "Flathub",
-   "domain": "flathub.org",
-   "url": "https://flathub.org/",
-   "summary": "The de facto standard repository for software packaged with Flatpak.",
-   "activities": [
-    "documents",
-    "coding"
-   ],
-   "categories": [
-    "developer-tooling",
-    "documents-knowledge"
-   ],
-   "countries": [],
-   "rank": 8006
-  },
-  {
    "id": "curlie-1036151-tether.to",
    "name": "Tether",
    "domain": "tether.to",
@@ -9784,24 +9700,6 @@
     "gb"
    ],
    "rank": 8017
-  },
-  {
-   "id": "Q7929430",
-   "name": "Viki",
-   "domain": "viki.com",
-   "url": "https://viki.com/",
-   "summary": "American video streaming service",
-   "activities": [
-    "movies",
-    "streaming"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [
-    "us"
-   ],
-   "rank": 8053
   },
   {
    "id": "curlie-812297-23andme.com",
@@ -10282,22 +10180,6 @@
    "rank": 8575
   },
   {
-   "id": "curlie-374829-shodan.io",
-   "name": "Shodan",
-   "domain": "shodan.io",
-   "url": "https://shodan.io/",
-   "summary": "Search and explore the Internet-connected devices. Also provides a public API that allows other tools to access all of Shodan's data.",
-   "activities": [
-    "documents",
-    "fun"
-   ],
-   "categories": [
-    "everyday-micro-utilities"
-   ],
-   "countries": [],
-   "rank": 8583
-  },
-  {
    "id": "curlie-273842-bdc.ca",
    "name": "Business Development Bank of Canada",
    "domain": "bdc.ca",
@@ -10326,6 +10208,21 @@
    ],
    "countries": [],
    "rank": 8619
+  },
+  {
+   "id": "url-chocolatey.org",
+   "name": "Chocolatey",
+   "domain": "chocolatey.org",
+   "url": "https://chocolatey.org/",
+   "summary": "Chocolatey is software management automation for Windows that wraps installers, executables, zips, and scripts into compiled packages. Chocolatey integrates w/SCCM, Puppet, Chef, etc. Chocolatey is trusted by businesses to manage software deployments.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 8633
   },
   {
    "id": "curlie-1035554-digitalmarketinginstitute.com",
@@ -10686,6 +10583,22 @@
    "rank": 9175
   },
   {
+   "id": "Q67032839",
+   "name": "Monoskop",
+   "domain": "monoskop.org",
+   "url": "https://monoskop.org/",
+   "summary": "Wiki for arts and studies",
+   "activities": [
+    "books",
+    "learning"
+   ],
+   "categories": [
+    "education-learning"
+   ],
+   "countries": [],
+   "rank": 9187
+  },
+  {
    "id": "Q2943530",
    "name": "Cdiscount",
    "domain": "cdiscount.com",
@@ -10840,6 +10753,36 @@
    "rank": 9356
   },
   {
+   "id": "curlie-379538-cyberduck.io",
+   "name": "Cyberduck",
+   "domain": "cyberduck.io",
+   "url": "https://cyberduck.io/",
+   "summary": "Libre FTP, SFTP, WebDAV, S3, Azure and OpenStack Swift browser for Mac and Windows. Available for Linux too.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "developer-tooling"
+   ],
+   "countries": [],
+   "rank": 9372
+  },
+  {
+   "id": "curlie-380315-truenas.com",
+   "name": "TrueNAS",
+   "domain": "truenas.com",
+   "url": "https://truenas.com/",
+   "summary": "Open Source Storage Platform based on FreeBSD that supports sharing across Windows, Apple, and UNIX-like systems.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "developer-tooling"
+   ],
+   "countries": [],
+   "rank": 9401
+  },
+  {
    "id": "curlie-484116-charlotte.edu",
    "name": "University of North Carolina at Charlotte",
    "domain": "charlotte.edu",
@@ -10901,6 +10844,21 @@
    "rank": 9502
   },
   {
+   "id": "curlie-1032893-xfce.org",
+   "name": "Xfce",
+   "domain": "xfce.org",
+   "url": "https://xfce.org/",
+   "summary": "Lightweight desktop environment for various Unix systems, easy to use and configure, Xfce is based on GTK+. Description, downloads, screenshots, links, credits. [Open Source, GPL]",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "developer-tooling"
+   ],
+   "countries": [],
+   "rank": 9507
+  },
+  {
    "id": "curlie-437249-atari.com",
    "name": "Atari",
    "domain": "atari.com",
@@ -10914,6 +10872,21 @@
    ],
    "countries": [],
    "rank": 9548
+  },
+  {
+   "id": "Q946027",
+   "name": "Icecast",
+   "domain": "icecast.org",
+   "url": "https://icecast.org/",
+   "summary": "Multimedia streaming server",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "developer-tooling"
+   ],
+   "countries": [],
+   "rank": 9555
   },
   {
    "id": "Q138337615",
@@ -10992,19 +10965,21 @@
    "rank": 9631
   },
   {
-   "id": "curlie-478401-fieldmuseum.org",
-   "name": "The Field Museum",
-   "domain": "fieldmuseum.org",
-   "url": "https://fieldmuseum.org/",
-   "summary": "Founded in 1893, one of the world's great natural history museums, with a world-renowned scientific staff and collections of more than 20 million specimens and cultural objects. Includes web site…",
+   "id": "Q4929348",
+   "name": "Blue Letter Bible",
+   "domain": "blueletterbible.org",
+   "url": "https://blueletterbible.org/",
+   "summary": "Initiative of Sowing Circle, a US-based Christian ministry, who has created a Study Bible in both CD format and for the Internet",
    "activities": [
-    "learning"
+    "coding"
    ],
    "categories": [
-    "education-learning"
+    "developer-tooling"
    ],
-   "countries": [],
-   "rank": 9819
+   "countries": [
+    "us"
+   ],
+   "rank": 9834
   },
   {
    "id": "curlie-425220-gaiaonline.com",
@@ -11147,6 +11122,22 @@
    ],
    "countries": [],
    "rank": 10097
+  },
+  {
+   "id": "url-max.com",
+   "name": "Max",
+   "domain": "max.com",
+   "url": "https://max.com/",
+   "summary": "Explore Max at max.com.",
+   "activities": [
+    "movies",
+    "streaming"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [],
+   "rank": 10129
   },
   {
    "id": "Q134411852",
@@ -11822,6 +11813,21 @@
    "rank": 12117
   },
   {
+   "id": "Q1430691",
+   "name": "Erowid",
+   "domain": "erowid.org",
+   "url": "https://erowid.org/",
+   "summary": "Website",
+   "activities": [
+    "learning"
+   ],
+   "categories": [],
+   "countries": [
+    "us"
+   ],
+   "rank": 12132
+  },
+  {
    "id": "curlie-449247-square-enix-games.com",
    "name": "Square Enix.",
    "domain": "square-enix-games.com",
@@ -12195,22 +12201,6 @@
    ],
    "countries": [],
    "rank": 13907
-  },
-  {
-   "id": "curlie-376505-elicit.com",
-   "name": "Elicit",
-   "domain": "elicit.com",
-   "url": "https://elicit.com/",
-   "summary": "Bibliographic research assistant using artificial intelligence to write a research summary.",
-   "activities": [
-    "coding",
-    "learning"
-   ],
-   "categories": [
-    "ai-machine-intelligence"
-   ],
-   "countries": [],
-   "rank": 13961
   },
   {
    "id": "curlie-274524-bcbs.com",
@@ -13218,7 +13208,7 @@
   },
   {
    "id": "Q111560476",
-   "name": "Vix",
+   "name": "ViX",
    "domain": "vix.com",
    "url": "https://vix.com/",
    "summary": "American video streaming service",
@@ -13471,6 +13461,21 @@
     "fr"
    ],
    "rank": 17951
+  },
+  {
+   "id": "Q117311945",
+   "name": "Fab",
+   "domain": "fab.com",
+   "url": "https://fab.com/",
+   "summary": "Digital asset marketplace by Epic Games",
+   "activities": [
+    "shopping"
+   ],
+   "categories": [
+    "shopping-commerce"
+   ],
+   "countries": [],
+   "rank": 17966
   },
   {
    "id": "curlie-271982-bdo.com",
@@ -14472,6 +14477,37 @@
    "rank": 21565
   },
   {
+   "id": "url-mydramalist.com",
+   "name": "MyDramaList",
+   "domain": "mydramalist.com",
+   "url": "https://mydramalist.com/",
+   "summary": "Explore MyDramaList at mydramalist.com.",
+   "activities": [
+    "movies",
+    "fun"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [],
+   "rank": 21577
+  },
+  {
+   "id": "url-trakt.tv",
+   "name": "Trakt",
+   "domain": "trakt.tv",
+   "url": "https://trakt.tv/",
+   "summary": "Explore Trakt at trakt.tv.",
+   "activities": [
+    "movies"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [],
+   "rank": 21680
+  },
+  {
    "id": "curlie-378961-fontstruct.com",
    "name": "FontStruct",
    "domain": "fontstruct.com",
@@ -14534,6 +14570,22 @@
     "us"
    ],
    "rank": 21830
+  },
+  {
+   "id": "Q119822361",
+   "name": "Gan Jing World",
+   "domain": "ganjingworld.com",
+   "url": "https://ganjingworld.com/",
+   "summary": "Online video platform",
+   "activities": [
+    "streaming",
+    "movies"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [],
+   "rank": 21978
   },
   {
    "id": "Q116453953",
@@ -14689,10 +14741,12 @@
    "url": "https://packagecontrol.io/",
    "summary": "The Sublime Text package manager to find, install and keep packages up-to-date.",
    "activities": [
-    "documents"
+    "documents",
+    "coding"
    ],
    "categories": [
-    "documents-knowledge"
+    "documents-knowledge",
+    "software-downloads"
    ],
    "countries": [],
    "rank": 22753
@@ -14730,6 +14784,24 @@
     "us"
    ],
    "rank": 23039
+  },
+  {
+   "id": "Q1789306",
+   "name": "Rhapsody",
+   "domain": "rhapsody.com",
+   "url": "https://rhapsody.com/",
+   "summary": "Music streaming subscription service",
+   "activities": [
+    "streaming",
+    "movies"
+   ],
+   "categories": [
+    "media-video-production"
+   ],
+   "countries": [
+    "us"
+   ],
+   "rank": 23297
   },
   {
    "id": "Q2688579",
@@ -14780,6 +14852,21 @@
    ],
    "countries": [],
    "rank": 23427
+  },
+  {
+   "id": "curlie-281156-cmcmarkets.com",
+   "name": "CMC Markets",
+   "domain": "cmcmarkets.com",
+   "url": "https://cmcmarkets.com/",
+   "summary": "Offers financial spread betting on stock markets, shares, Forex and indices. Profile and services.",
+   "activities": [
+    "documents"
+   ],
+   "categories": [
+    "business-ledger"
+   ],
+   "countries": [],
+   "rank": 23534
   },
   {
    "id": "Q7395748",
@@ -15162,6 +15249,21 @@
    "rank": 24880
   },
   {
+   "id": "url-gnome-look.org",
+   "name": "GNOME Look",
+   "domain": "gnome-look.org",
+   "url": "https://gnome-look.org/",
+   "summary": "Linux desktop catalog for GNOME shell themes, GTK apps, icons, and extensions.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 24981
+  },
+  {
    "id": "Q138510223",
    "name": "Bbaw",
    "domain": "bbaw.de",
@@ -15460,21 +15562,6 @@
    ],
    "countries": [],
    "rank": 26541
-  },
-  {
-   "id": "Q28502393",
-   "name": "EDpuzzle",
-   "domain": "edpuzzle.com",
-   "url": "https://edpuzzle.com/",
-   "summary": "Web platform for creating interactive video lessons",
-   "activities": [
-    "learning"
-   ],
-   "categories": [],
-   "countries": [
-    "us"
-   ],
-   "rank": 26799
   },
   {
    "id": "curlie-277745-rrd.com",
@@ -16516,24 +16603,6 @@
    "rank": 32539
   },
   {
-   "id": "Q51328854",
-   "name": "ZEE5",
-   "domain": "zee5.com",
-   "url": "https://zee5.com/",
-   "summary": "Indian video on demand service run by Zee Entertainment Enterprises",
-   "activities": [
-    "movies",
-    "streaming"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [
-    "in"
-   ],
-   "rank": 32607
-  },
-  {
    "id": "Q116690573",
    "name": "DAYS NEO",
    "domain": "daysneo.com",
@@ -16708,22 +16777,6 @@
    "rank": 33947
   },
   {
-   "id": "curlie-406451-jonimitchell.com",
-   "name": "Joni Mitchell",
-   "domain": "jonimitchell.com",
-   "url": "https://jonimitchell.com/",
-   "summary": "The official website for the renowned singer-songwriter who has written classic songs such as \"Clouds\" and \"The Circle Game.\"",
-   "activities": [
-    "streaming",
-    "movies"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [],
-   "rank": 33952
-  },
-  {
    "id": "Q127164126",
    "name": "Rue du Commerce website",
    "domain": "rueducommerce.fr",
@@ -16752,22 +16805,6 @@
    ],
    "countries": [],
    "rank": 34217
-  },
-  {
-   "id": "Q63121152",
-   "name": "The Criterion Channel",
-   "domain": "criterionchannel.com",
-   "url": "https://criterionchannel.com/",
-   "summary": "Streaming Services website (criterionchannel.com)",
-   "activities": [
-    "movies",
-    "streaming"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [],
-   "rank": 34225
   },
   {
    "id": "curlie-274659-financialprofessionals.org",
@@ -16833,54 +16870,6 @@
    "rank": 34653
   },
   {
-   "id": "curlie-395645-3newsnow.com",
-   "name": "KMTV",
-   "domain": "3newsnow.com",
-   "url": "https://3newsnow.com/",
-   "summary": "Omaha. Includes news, sports, weather, jobs, staff biographies, and station history. [CBS]",
-   "activities": [
-    "streaming",
-    "movies"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [],
-   "rank": 34886
-  },
-  {
-   "id": "curlie-393000-jeopardy.com",
-   "name": "Jeopardy!",
-   "domain": "jeopardy.com",
-   "url": "https://jeopardy.com/",
-   "summary": "Official website, with information about the show, including how to be a contestant, as well as an online version of the show.",
-   "activities": [
-    "streaming",
-    "movies"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [],
-   "rank": 35248
-  },
-  {
-   "id": "curlie-417612-vermontpublic.org",
-   "name": "Vermont Public",
-   "domain": "vermontpublic.org",
-   "url": "https://vermontpublic.org/",
-   "summary": "News, program schedules, and information about Vermont's statewide public radio network.",
-   "activities": [
-    "streaming",
-    "movies"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [],
-   "rank": 35275
-  },
-  {
    "id": "curlie-374529-positivessl.com",
    "name": "Comodo CA Limited",
    "domain": "positivessl.com",
@@ -16924,22 +16913,6 @@
    ],
    "countries": [],
    "rank": 35451
-  },
-  {
-   "id": "curlie-408629-sigurros.com",
-   "name": "Sigur Rós",
-   "domain": "sigurros.com",
-   "url": "https://sigurros.com/",
-   "summary": "Official site. Band news, audio/video clips, discography, and message board.",
-   "activities": [
-    "streaming",
-    "movies"
-   ],
-   "categories": [
-    "media-video-production"
-   ],
-   "countries": [],
-   "rank": 35472
   },
   {
    "id": "curlie-967643-purple.com",
@@ -17220,6 +17193,23 @@
    "rank": 38898
   },
   {
+   "id": "curlie-381107-bleachbit.org",
+   "name": "BleachBit",
+   "domain": "bleachbit.org",
+   "url": "https://bleachbit.org/",
+   "summary": "Quickly frees disk space and guards privacy. Free cache, delete cookies, clear Internet history, shred temporary files, delete logs, and discard junk you didn't know was there. Software by Andrew…",
+   "activities": [
+    "coding",
+    "privacy"
+   ],
+   "categories": [
+    "software-downloads",
+    "privacy-encryption"
+   ],
+   "countries": [],
+   "rank": 39535
+  },
+  {
    "id": "curlie-374658-jasminedirectory.com",
    "name": "Jasmine Directory",
    "domain": "jasminedirectory.com",
@@ -17375,6 +17365,21 @@
    "rank": 41174
   },
   {
+   "id": "curlie-374437-onespan.com",
+   "name": "OneSpan",
+   "domain": "onespan.com",
+   "url": "https://onespan.com/",
+   "summary": "Specializes in digital identity and anti-fraud solutions that create exceptional and secure experiences.",
+   "activities": [
+    "privacy"
+   ],
+   "categories": [
+    "privacy-encryption"
+   ],
+   "countries": [],
+   "rank": 41208
+  },
+  {
    "id": "curlie-1035552-bruceclay.com",
    "name": "Bruce Clay",
    "domain": "bruceclay.com",
@@ -17514,6 +17519,22 @@
    "rank": 42545
   },
   {
+   "id": "Q788083",
+   "name": "The Unarchiver",
+   "domain": "theunarchiver.com",
+   "url": "https://theunarchiver.com/",
+   "summary": "Free data decompression frontend of libxad for OS X, Linux.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads",
+    "developer-tooling"
+   ],
+   "countries": [],
+   "rank": 42626
+  },
+  {
    "id": "curlie-427373-chatsworth.org",
    "name": "Chatsworth House",
    "domain": "chatsworth.org",
@@ -17527,6 +17548,21 @@
    ],
    "countries": [],
    "rank": 43007
+  },
+  {
+   "id": "url-scoop.sh",
+   "name": "Scoop",
+   "domain": "scoop.sh",
+   "url": "https://scoop.sh/",
+   "summary": "A command-line installer for Windows",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 43018
   },
   {
    "id": "curlie-412909-ilovetypography.com",
@@ -18001,6 +18037,21 @@
    "rank": 53343
   },
   {
+   "id": "curlie-381113-freeoffice.com",
+   "name": "FreeOffice",
+   "domain": "freeoffice.com",
+   "url": "https://freeoffice.com/",
+   "summary": "A free alternative to Microsoft Office. Works with Windows, Mac and Linux.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 53925
+  },
+  {
    "id": "Q99767792",
    "name": "Fantia",
    "domain": "fantia.jp",
@@ -18378,6 +18429,23 @@
    ],
    "countries": [],
    "rank": 61515
+  },
+  {
+   "id": "url-izzysoft.de",
+   "name": "IzzyOnDroid",
+   "domain": "izzysoft.de",
+   "url": "https://izzysoft.de/",
+   "summary": "F-Droid compatible Android APK repository hosting verified open-source mobile apps.",
+   "activities": [
+    "coding",
+    "privacy"
+   ],
+   "categories": [
+    "software-downloads",
+    "developer-tooling"
+   ],
+   "countries": [],
+   "rank": 61720
   },
   {
    "id": "curlie-1037276-pdf2go.com",
@@ -18805,6 +18873,21 @@
    "rank": 73094
   },
   {
+   "id": "curlie-381088-portablefreeware.com",
+   "name": "The Portable Freeware Collection",
+   "domain": "portablefreeware.com",
+   "url": "https://portablefreeware.com/",
+   "summary": "Started in 2004 for a quick way of searching through and sharing a collection of portable freeware.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 73322
+  },
+  {
    "id": "Q111177860",
    "name": "cluster",
    "domain": "cluster.mu",
@@ -18943,6 +19026,21 @@
    "rank": 77738
   },
   {
+   "id": "curlie-428115-eliesaab.com",
+   "name": "Elie Saab",
+   "domain": "eliesaab.com",
+   "url": "https://eliesaab.com/",
+   "summary": "Flash image gallery of collections and archives with collection inspirations and biographical information.",
+   "activities": [
+    "fun"
+   ],
+   "categories": [
+    "design-typography"
+   ],
+   "countries": [],
+   "rank": 77824
+  },
+  {
    "id": "curlie-379712-zim-wiki.org",
    "name": "Zim",
    "domain": "zim-wiki.org",
@@ -18988,6 +19086,21 @@
     "jp"
    ],
    "rank": 78320
+  },
+  {
+   "id": "curlie-381103-keka.io",
+   "name": "Keka",
+   "domain": "keka.io",
+   "url": "https://keka.io/",
+   "summary": "Free Mac OS X file archiver with the main compression core p7zip.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 78896
   },
   {
    "id": "curlie-276325-cmocouncil.org",
@@ -20604,6 +20717,21 @@
    "rank": 211239
   },
   {
+   "id": "curlie-378734-appagg.com",
+   "name": "AppAgg",
+   "domain": "appagg.com",
+   "url": "https://appagg.com/",
+   "summary": "Covers desktop and mobile games and applications.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 212205
+  },
+  {
    "id": "curlie-379631-roadmunk.com",
    "name": "Roadmunk",
    "domain": "roadmunk.com",
@@ -21356,6 +21484,26 @@
    "rank": 340260
   },
   {
+   "id": "Q98101125",
+   "name": "Mildom",
+   "domain": "mildom.com",
+   "url": "https://mildom.com/",
+   "summary": "Listed via wikidata.",
+   "activities": [
+    "streaming",
+    "documents",
+    "movies"
+   ],
+   "categories": [
+    "documents-knowledge",
+    "media-video-production"
+   ],
+   "countries": [
+    "jp"
+   ],
+   "rank": 360136
+  },
+  {
    "id": "Q130844248",
    "name": "AWRD",
    "domain": "awrd.com",
@@ -21526,6 +21674,21 @@
    "rank": 431990
   },
   {
+   "id": "url-appimagehub.com",
+   "name": "AppImageHub",
+   "domain": "appimagehub.com",
+   "url": "https://appimagehub.com/",
+   "summary": "A community where developers and artists share applications, themes and other content",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 473125
+  },
+  {
    "id": "Q141348724",
    "name": "YourImageShare",
    "domain": "yourimageshare.com",
@@ -21554,6 +21717,36 @@
    ],
    "countries": [],
    "rank": 482115
+  },
+  {
+   "id": "url-store.kde.org",
+   "name": "KDE Store",
+   "domain": "store.kde.org",
+   "url": "https://store.kde.org/",
+   "summary": "Explore KDE Store at store.kde.org.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 499999
+  },
+  {
+   "id": "url-hub.docker.com",
+   "name": "Docker Hub",
+   "domain": "hub.docker.com",
+   "url": "https://hub.docker.com/",
+   "summary": "Welcome to the world's largest container registry built for developers and open source contributors to find, use, and share their container images. Build, push and pull.",
+   "activities": [
+    "coding"
+   ],
+   "categories": [
+    "software-downloads"
+   ],
+   "countries": [],
+   "rank": 499999
   }
  ]
 }

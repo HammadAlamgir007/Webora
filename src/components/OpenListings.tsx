@@ -34,29 +34,31 @@ export function OpenListings({
   };
 
   return (
-    <section className="mt-12">
-      <h2 className="text-headline-lg text-[#141416] mb-1">
-        More from open data ({initial.total})
-      </h2>
-      <p className="text-[13px] text-[#71717a] mb-5">
-        Imported from Wikidata and not checked by Siftly.{" "}
-        <Link href="/sources" className="underline hover:text-[#141416]">
-          About our data
-        </Link>
-      </p>
+    <section className="mt-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h2 className="text-headline-lg text-[#141416]">
+          More from open data ({initial.total})
+        </h2>
+        <p className="text-[12px] text-[#71717a]">
+          Imported from open data and not checked by Siftly.{" "}
+          <Link href="/sources" className="underline hover:text-[#141416]">
+            About our data
+          </Link>
+        </p>
+      </div>
       <PlaceGrid places={items} />
       {items.length < initial.total && (
         <button
           type="button"
           onClick={showMore}
           disabled={state === "loading"}
-          className="apple-press mt-5 px-5 py-2.5 rounded-full bg-white border border-black/[0.08] text-[13px] font-semibold text-[#141416] cursor-pointer disabled:opacity-50"
+          className="apple-press mt-4 px-4 py-2 rounded-full bg-white border border-black/[0.08] text-[12.5px] font-semibold text-[#141416] cursor-pointer disabled:opacity-50"
         >
           {state === "loading" ? "Loading…" : "Show more"}
         </button>
       )}
       {state === "failed" && (
-        <p role="alert" className="mt-3 text-[13px] text-[#9b3f00]">
+        <p role="alert" className="mt-2.5 text-[12.5px] text-[#9b3f00]">
           Could not load more. Please try again.
         </p>
       )}

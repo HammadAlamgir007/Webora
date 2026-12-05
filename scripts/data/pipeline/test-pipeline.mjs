@@ -10,6 +10,7 @@ import { isPublicSafeHost, normalizeUrl } from "../normalize/normalize-domain.mj
 import { mergeCandidates, normalizeSourceRecord } from "../normalize/normalize-listing.mjs";
 import { isCommerciallyCleared } from "../sources/license-registry.mjs";
 import { classifyCandidate } from "../enrichment/classify-listings.mjs";
+import { extractSchemaOrgJsonLd } from "../enrichment/fetch-metadata.mjs";
 import { calculateDiscoveryScore, calculateEditorialQualityScore } from "../enrichment/calculate-quality.mjs";
 
 test("SSRF safety blocks localhost, private IPs, and link-local hosts", () => {
@@ -31,13 +32,44 @@ test("URL normalization strips www, fragments, and tracking params", () => {
   assert.equal(parsed.isDeepLink, true);
 });
 
-test("Candidate normalization blocks adult/piracy domains and shared host pages", () => {
-  const blocked = normalizeSourceRecord({
+test("Candidate normalization filters unsafe descriptions, preserves legitimate words, and guards shared host pages", () => {
+  const blockedContent = normalizeSourceRecord({
     sourceName: "wikidata",
-    name: "Bad Site",
-    website: "https://sci-hub.se/",
+    name: "Example Stream",
+    description: "Discontinued adult film streaming service",
+    website: "https://example-stream.org/",
   });
-  assert.equal(blocked.rejectedReason, "blocked");
+  assert.equal(blockedContent.rejectedReason, "blocked");
+
+  for (const legitimateRecord of [
+    {
+      name: "Pearson Learning",
+      description: "Produces educational resources for PreK to adult.",
+      website: "https://pearson.com/",
+    },
+    {
+      name: "OneSpan",
+      description: "Specializes in digital identity and anti-fraud solutions.",
+      website: "https://onespan.com/",
+    },
+    {
+      name: "FIRST",
+      description: "For Inspiration and Recognition of Science and Technology.",
+      website: "https://firstinspires.org/",
+    },
+    {
+      name: "Kick",
+      description: "Australian livestreaming site",
+      website: "https://kick.com/",
+    },
+  ]) {
+    const res = normalizeSourceRecord({
+      sourceName: "curlie",
+      ...legitimateRecord,
+    });
+    assert.equal(res.rejectedReason, undefined);
+    assert.ok(res.candidate);
+  }
 
   const shared = normalizeSourceRecord({
     sourceName: "wikidata",
@@ -104,4 +136,35 @@ test("Classification and scoring keep discovery score separate from editorial qu
     freshness: 100,
   });
   assert.equal(editorialScore, 89.75);
+});
+
+test("Schema.org JSON-LD extraction and profession assignment enrich candidates accurately", () => {
+  const html = `<html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SiteCrawler","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script></head></html>`;
+  const parsed = extractSchemaOrgJsonLd(html);
+  assert.ok(parsed);
+  assert.equal(parsed.type, "SoftwareApplication");
+  assert.equal(parsed.name, "SiteCrawler");
+  assert.equal(parsed.explicitPrice, "USD 0");
+
+  const seoTool = classifyCandidate({
+    name: "Backlink Checker",
+    description: "Keyword research and backlink SEO audit platform with SERP rank tracking.",
+    tags: [],
+    activities: [],
+    categories: [],
+    sources: [],
+  });
+  assert.ok(seoTool.professions.includes("seo-specialists"));
+  assert.ok(seoTool.confidenceScore >= 0.45 && seoTool.confidenceScore <= 1);
+  assert.equal(seoTool.websiteStatus, "candidate");
+
+  const medTool = classifyCandidate({
+    name: "MedRef",
+    description: "Clinical guidelines, biomedical PubMed citations, and medical calculator reference.",
+    tags: [],
+    activities: [],
+    categories: [],
+    sources: [],
+  });
+  assert.ok(medTool.professions.includes("doctors-healthcare"));
 });

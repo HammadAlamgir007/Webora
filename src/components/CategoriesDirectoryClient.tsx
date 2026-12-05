@@ -45,22 +45,22 @@ export function CategoriesDirectoryClient({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
-      <header className="pb-8 border-b border-black/[0.06] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-5 sm:py-6">
+      <header className="pb-5 border-b border-black/[0.06] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F7] text-[12px] font-medium text-[#414753] mb-4">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11.5px] font-medium text-[#414753] mb-2">
             <Sparkles className="w-3.5 h-3.5 text-[#0F766E]" />
             <span>
               {entries.length} categories · {totalSubcategories} subcategories ·{" "}
               {totalListedTools} evaluated tools
             </span>
           </div>
-          <h1 className="text-display-hero text-[#1D1D1F] mb-3">
+          <h1 className="text-display-hero text-[#1D1D1F] mb-1.5">
             Software categories
           </h1>
-          <p className="text-body-lg text-[#414753] max-w-2xl">
-            Browse every curated category and jump directly into a subcategory
-            to compare vetted tools, pricing models, and benchmarks.
+          <p className="text-[14px] text-[#414753] max-w-2xl">
+            Browse every category and jump into any subcategory to compare tools
+            and pricing models.
           </p>
         </div>
 
@@ -105,60 +105,60 @@ export function CategoriesDirectoryClient({
           </button>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-8">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 pt-4">
           {filteredEntries.map(({ category, listedCount, trendingCount }) => {
             const subs = category.subcategories.slice(1);
             return (
               <li
                 key={category.slug}
-                className={`flex flex-col justify-between rounded-[22px] border p-6 hover-lift shadow-[0_2px_8px_rgba(0,0,0,0.02)] ${
+                className={`flex flex-col justify-between gap-2.5 rounded-2xl border p-3.5 hover-lift shadow-[0_2px_6px_rgba(0,0,0,0.02)] ${
                   category.isFeatured
-                    ? "border-[#0D9488]/35 bg-gradient-to-br from-[#F0FDFA]/70 via-white to-[#FFF7ED]/40 md:col-span-2 lg:col-span-3"
+                    ? "border-[#0D9488]/35 bg-gradient-to-br from-[#F0FDFA]/70 via-white to-[#FFF7ED]/40 sm:col-span-2 lg:col-span-4"
                     : "border-[#E5E5EA] bg-white"
                 }`}
               >
                 <div>
-                  <div className="flex items-start justify-between gap-3 mb-4">
-                    <div className="flex items-center gap-3">
+                  <div className="flex items-start justify-between gap-2 mb-2.5">
+                    <div className="flex items-center gap-2">
                       <Link
                         href={`/categories/${category.slug}`}
-                        className={`w-11 h-11 rounded-2xl ${category.accentBg} ${category.accentText} flex items-center justify-center flex-shrink-0`}
+                        className={`w-9 h-9 rounded-xl ${category.accentBg} ${category.accentText} flex items-center justify-center flex-shrink-0`}
                         aria-label={category.name}
                       >
-                        <CategoryIcon icon={category.icon} className="w-5 h-5" />
+                        <CategoryIcon icon={category.icon} className="w-4 h-4" />
                       </Link>
                       {category.priorityLabel && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-[11px] font-semibold text-white">
-                          <Sparkles className="w-3 h-3" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-[10.5px] font-semibold text-white">
+                          <Sparkles className="w-2.5 h-2.5" aria-hidden="true" />
                           {category.priorityLabel}
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1">
                       {trendingCount > 0 && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF7ED] text-[11px] font-medium text-[#EA580C]">
-                          <TrendingUp className="w-3 h-3" />
-                          {trendingCount} trending
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[10.5px] font-medium text-[#EA580C]">
+                          <TrendingUp className="w-2.5 h-2.5" />
+                          {trendingCount}
                         </span>
                       )}
-                      <span className="px-2.5 py-1 rounded-full bg-[#F0FDFA] text-[11px] font-medium text-[#0F766E]">
+                      <span className="px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[10.5px] font-medium text-[#0F766E]">
                         {listedCount > 0 ? listedCount : category.toolCount} tools
                       </span>
                     </div>
                   </div>
 
                   <Link href={`/categories/${category.slug}`} className="group block">
-                    <h2 className="text-headline-md text-[#1D1D1F] group-hover:text-[#0D9488] transition-colors mb-2">
+                    <h2 className="text-[15.5px] font-semibold text-[#1D1D1F] group-hover:text-[#0D9488] transition-colors mb-1">
                       {category.name}
                     </h2>
                   </Link>
-                  <p className="text-body-sm text-[#414753] mb-4">
+                  <p className="text-[12px] leading-snug text-[#414753] line-clamp-2 mb-2.5">
                     {category.shortDesc}
                   </p>
 
                   {subs.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-5">
+                    <div className="flex flex-wrap gap-1 mb-1">
                       {subs.map((sub) => {
                         const isMatch =
                           normalizedQuery.length > 0 &&
@@ -167,7 +167,7 @@ export function CategoriesDirectoryClient({
                           <Link
                             key={sub}
                             href={`/categories/${category.slug}?sub=${encodeURIComponent(sub)}`}
-                            className={`px-2.5 py-1 rounded-full text-[12px] font-medium transition-colors ${
+                            className={`px-2 py-0.5 rounded-full text-[11px] font-medium transition-colors ${
                               isMatch
                                 ? "bg-[#CCFBF1] text-[#0F766E]"
                                 : "bg-[#F5F5F7] text-[#414753] hover:bg-[#E5E5EA] hover:text-[#1D1D1F]"

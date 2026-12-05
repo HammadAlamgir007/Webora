@@ -34,6 +34,11 @@ import {
 
 const NAV_LINKS = [
   {
+    href: "/professions",
+    label: "Professions",
+    match: (p: string) => p.startsWith("/professions"),
+  },
+  {
     href: "/categories/ai-machine-intelligence",
     label: "AI Tools",
     match: (p: string) => p.startsWith("/categories/ai-machine-intelligence"),
@@ -327,31 +332,6 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
               )}
             </button>
 
-            <button
-              type="button"
-              data-sound="none"
-              onClick={() => toggleSoundMuted()}
-              aria-pressed={soundMuted}
-              className="apple-press flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416] cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-2.5">
-                {soundMuted ? (
-                  <VolumeX className="w-4 h-4 text-[#71717a]" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
-                )}
-                <span>UI Sounds (iPhone tap)</span>
-              </span>
-              <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                  soundMuted
-                    ? "bg-[#f2f2f4] text-[#71717a]"
-                    : "bg-[#F0FDFA] text-[#0F766E]"
-                }`}
-              >
-                {soundMuted ? "Muted" : "On"}
-              </span>
-            </button>
             <Link
               href="/submit"
               className="apple-press hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[12px] font-semibold tracking-tight hover:from-[#115E59] hover:to-[#0F766E] shadow-[0_2px_10px_rgba(13,148,136,0.22)]"
@@ -416,31 +396,6 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                 </Link>
               ))}
             </div>
-            <button
-              type="button"
-              data-sound="none"
-              onClick={() => toggleSoundMuted()}
-              aria-pressed={soundMuted}
-              className="apple-press flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416] cursor-pointer"
-            >
-              <span className="inline-flex items-center gap-2.5">
-                {soundMuted ? (
-                  <VolumeX className="w-4 h-4 text-[#71717a]" aria-hidden="true" />
-                ) : (
-                  <Volume2 className="w-4 h-4 text-[#0F766E]" aria-hidden="true" />
-                )}
-                <span>UI Sounds (iPhone tap)</span>
-              </span>
-              <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                  soundMuted
-                    ? "bg-[#f2f2f4] text-[#71717a]"
-                    : "bg-[#F0FDFA] text-[#0F766E]"
-                }`}
-              >
-                {soundMuted ? "Muted" : "On"}
-              </span>
-            </button>
             <Link
               href="/submit"
               className="apple-press mt-1 flex items-center justify-center gap-2 py-3.5 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[14px] font-semibold shadow-sm"
@@ -459,19 +414,19 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
         <PageTransition>{children}</PageTransition>
       </main>
 
-      <footer className="w-full bg-white border-t border-black/[0.07] py-10 px-5 md:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <footer className="w-full bg-white border-t border-black/[0.07] py-6 px-3 sm:px-5 lg:px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <Link href="/" className="inline-flex items-center group" aria-label="Siftly home">
             <WeboraLogo size="md" />
           </Link>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[#55555e]">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] text-[#55555e]">
             {FOOTER_LINKS.map((item) => (
               <Link key={item.href} href={item.href} className="hover:text-[#141416]">
                 {item.label}
               </Link>
             ))}
           </nav>
-          <p className="text-[12px] text-[#71717a]">© 2026 Siftly</p>
+          <p className="text-[11.5px] text-[#71717a]">© 2026 Siftly · The Internet, Curated.</p>
         </div>
       </footer>
 

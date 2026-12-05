@@ -7,23 +7,23 @@ import { ArrowRight, Search } from "lucide-react";
 import { playTransitionSound } from "@/lib/sound";
 
 const PLACEHOLDERS = [
+  "find keywords for my website",
   "compress a PDF",
-  "find AI tools",
-  "learn a language",
-  "watch live football",
-  "browse privately",
-  "take notes",
+  "medical calculator or research papers",
+  "record music or remove background noise",
+  "add subtitles to a video",
+  "download Android APKs",
 ];
 
 const CHIPS = [
-  "Read free books",
+  "Find keywords",
+  "Check backlinks",
+  "Medical papers",
+  "Record music online",
+  "Add subtitles",
   "Compress a PDF",
-  "Watch live football",
-  "AI tools",
-  "Watch movies",
-  "Learn coding",
-  "Private browser",
-  "Listen to music",
+  "Download APK apps",
+  "Free OTT & movies",
 ];
 
 const searchHref = (query: string) => `/search?q=${encodeURIComponent(query)}`;

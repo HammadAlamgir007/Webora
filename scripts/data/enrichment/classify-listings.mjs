@@ -10,6 +10,12 @@ const KEYWORD_RULES = [
   },
   {
     pattern:
+      /\b(uptodown|f-droid|apkmirror|flathub|ninite|fosshub|alternativeto|apk|software download|app store|package manager|flatpak|winget|homebrew)\b/i,
+    activities: ["coding"],
+    categories: ["software-downloads"],
+  },
+  {
+    pattern:
       /\b(developer tool|ide|github|programming language|software framework|compiler|open-source|code editor|web application|application software)\b/i,
     activities: ["coding"],
     categories: ["developer-tooling"],
@@ -78,6 +84,28 @@ const KEYWORD_RULES = [
   { pattern: /\b(anime|manga)\b/i, activities: ["anime"], categories: ["media-video-production"] },
 ];
 
+const PROFESSION_RULES = [
+  { pattern: /\b(seo|keyword research|backlink|serp|search console|structured data|schema markup|rank track)\b/i, professions: ["seo-specialists", "digital-marketers"], useCase: "seo & search visibility" },
+  { pattern: /\b(medical|clinical|pubmed|biomedical|radiology|drug interaction|pharmacology|hospital|mdcalc|cochrane)\b/i, professions: ["doctors-healthcare", "researchers"], useCase: "clinical & medical research" },
+  { pattern: /\b(daw|audio workstation|beatmaking|music distribution|spotify for artists|mastering|synth|music production|loops|samples)\b/i, professions: ["musicians"], useCase: "music production & distribution" },
+  { pattern: /\b(video edit|subtitles|transcription|background removal|photo edit|pdf edit|retouching|color grading)\b/i, professions: ["editors-creators"], useCase: "media & document editing" },
+  { pattern: /\b(ide|git|code hosting|compiler|api client|developer tool|database|deploy|next\.?js|debugging)\b/i, professions: ["developers"], useCase: "software engineering" },
+  { pattern: /\b(cybersecurity|owasp|pentest|vulnerability|breach check|ctf|threat|vpn|encryption)\b/i, professions: ["cybersecurity"], useCase: "security analysis & training" },
+  { pattern: /\b(wirefram|prototyp|ui design|design system|figma|dribbble)\b/i, professions: ["ui-ux-designers"], useCase: "interface & UX design" },
+  { pattern: /\b(grammar|readability|proofread|blog publishing|copywriting)\b/i, professions: ["writers-authors"], useCase: "writing & editing" },
+  { pattern: /\b(email marketing|newsletter|crm|social media scheduling)\b/i, professions: ["digital-marketers"], useCase: "marketing campaigns" },
+  { pattern: /\b(raw photo|photography|stock photo)\b/i, professions: ["photographers"], useCase: "photography workflow" },
+  { pattern: /\b(citation|academic paper|journal|bibliograph|scholar|openalex)\b/i, professions: ["researchers"], useCase: "academic research" },
+  { pattern: /\b(classroom|quiz|lesson|curriculum|flashcard)\b/i, professions: ["teachers-educators"], useCase: "teaching & instruction" },
+  { pattern: /\b(accounting|invoicing|bookkeeping|payroll|ledger)\b/i, professions: ["accountants-finance"], useCase: "accounting & finance" },
+  { pattern: /\b(legal|court opinion|statute|docket|contract|e-sign)\b/i, professions: ["lawyers-legal"], useCase: "legal research & contracts" },
+  { pattern: /\b(cad|3d model|architecture|blueprint|blender|sketchup)\b/i, professions: ["architects-engineers"], useCase: "CAD & 3D engineering" },
+  { pattern: /\b(freelance|client portfolio|contract escrow)\b/i, professions: ["freelancers"], useCase: "freelance operations" },
+  { pattern: /\b(podcast|rss feed|remote recording)\b/i, professions: ["podcasters"], useCase: "podcast production" },
+  { pattern: /\b(translation|localization|cat tool|terminology)\b/i, professions: ["translators"], useCase: "translation & localization" },
+  { pattern: /\b(ecommerce|e-commerce|online store|shopify|woocommerce|storefront)\b/i, professions: ["ecommerce-sellers"], useCase: "online storefront operations" },
+];
+
 export function classifyCandidate(candidate) {
   const haystack = [
     candidate.name,
@@ -90,6 +118,8 @@ export function classifyCandidate(candidate) {
 
   const activities = new Set(candidate.activities ?? []);
   const categories = new Set(candidate.categories ?? []);
+  const professions = new Set(candidate.professions ?? []);
+  const useCases = new Set(candidate.useCases ?? []);
 
   for (const rule of KEYWORD_RULES) {
     if (rule.pattern.test(haystack)) {
@@ -98,9 +128,24 @@ export function classifyCandidate(candidate) {
     }
   }
 
+  for (const pRule of PROFESSION_RULES) {
+    if (pRule.pattern.test(haystack)) {
+      for (const p of pRule.professions) professions.add(p);
+      useCases.add(pRule.useCase);
+    }
+  }
+
+  const signalCount = categories.size + professions.size + (candidate.rank ? 1 : 0);
+  const confidenceScore = Math.min(1, Number((0.45 + signalCount * 0.1).toFixed(2)));
+
   return {
     ...candidate,
     activities: [...activities],
     categories: [...categories],
+    professions: [...professions],
+    useCases: [...useCases],
+    websiteStatus: candidate.websiteStatus ?? "candidate",
+    verificationMethod: candidate.verificationMethod ?? "automated-taxonomy-match",
+    confidenceScore,
   };
 }

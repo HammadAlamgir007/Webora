@@ -1,31 +1,12 @@
 /**
  * Websites that are never published, whatever a data source says.
- * Add a domain here when you find one that should not be listed.
+ * Intentionally empty so valid domains are not excluded by a static domain list.
  */
-export const BLOCKED_DOMAINS = new Set([
-  // Adult
-  "adulttime.com", "bongacams.com", "dmm.co.jp", "dmm.com", "fleshlight.com",
-  "hustlerhollywood.com", "kinkstore.com", "makelovenotporn.tv", "mgstage.com",
-  "mydirtyhobby.com", "pinklabel.tv", "sexlikereal.com", "wifeysworld.com",
-  // Piracy or disputed copyright
-  "aldebaran.ru", "annas-archive.org", "chitanka.info", "fictionbook.ru", "flibusta.is",
-  "lib.ru", "libgen.is", "monoskop.org", "myp2p.eu", "rusf.ru", "sci-hub.se",
-  "ubu.com", "z-lib.org",
-  // Drugs, gambling streams, extremism or conspiracy material
-  "altcensored.com", "bitchute.com", "erowid.org", "ganjingworld.com",
-  "infowarsstore.com", "justbob.de", "kick.com",
-  // Closed or merged services
-  "ampya.com", "caffeine.tv", "dplay.com", "eurosportplayer.com", "fab.com",
-  "fandangonow.com", "filmstruck.com", "iflix.com", "lionsgateplus.com",
-  "mildom.com", "modells.com", "mtviggy.com", "openbazaar.org", "primephonic.com",
-  "rhapsody.com", "seeso.com", "smashcast.tv", "songza.com", "starplus.com", "voot.com",
-  // An archived copy is not the website itself; nintendo.co.jp's entry has closed
-  "nintendo.co.jp", "web.archive.org",
-]);
+export const BLOCKED_DOMAINS = new Set([]);
 
-/** Words in a name, description or domain that block a listing. */
+/** Words in a name or description that block unsafe, scam, or discontinued listings without false-positiving legitimate words like "inspiration" or "anti-fraud". */
 export const BLOCKED_TEXT =
-  /porn|erotic|\badult\b|\bsex\b|sex ?toy|bdsm|escort|casino|gambling|betting|pirat|torrent|warez|shadow library|cannabis|firearm|fraud|\bscam\b|discontinued|defunct/i;
+  /\b(?:porn|erotic|camming|bdsm|escort)\b|\bporn|\badult[- ](?:oriented|film|movie|video|manga|companion|ai companion|store|site|website|content|entertainment|time)\b|\bsex\b|sex ?toy|online ?casino|gambling|sports betting|(?<!anti[- ]|against |prevent |stop |from .{0,40})\b(?:pirac|pirat)|\b(?:warez|cracked)\b|shadow library|mod ?apk|cannabis|firearm|(?<!anti[- ])\bfraud(?:ulent)?\b|\bscam\b|discontinued|defunct/i;
 
 /** On these hosts a deeper address is someone's page, not their own website. */
 export const SHARED_HOSTS = new Set([

@@ -23,13 +23,15 @@ import {
 } from "@/data/webora-data";
 
 const SUGGESTED_INTENTS = [
-  { label: "Client-side only (private)", filter: "client-side" },
+  { label: "Find keywords", query: "find keywords for my website" },
+  { label: "Check backlinks", query: "check backlinks" },
+  { label: "Audit 500 pages", query: "audit 500 pages" },
+  { label: "Medical papers", query: "medical research papers" },
+  { label: "Medical calculator", query: "medical calculator" },
+  { label: "Record music online", query: "record music online" },
+  { label: "Add subtitles", query: "add subtitles to a video" },
   { label: "Compress PDF", query: "compress pdf" },
-  { label: "AI tools", query: "ai tools" },
-  { label: "Local AI models", query: "ollama" },
-  { label: "Read free books", query: "read free books" },
-  { label: "Developer tools", query: "developer" },
-  { label: "Design tools", query: "design" },
+  { label: "Client-side only", filter: "client-side" },
   { label: "Free open-source", filter: "open-source" },
 ];
 
@@ -108,6 +110,21 @@ export function SearchView() {
 
   const topMatch = results[0];
   const secondaryResults = results.slice(1);
+  const dedupedIndexMatches = useMemo(() => {
+    if (!indexMatches?.items?.length) return [];
+    const shownDomains = new Set(
+      results.map((r) => r.domain.replace(/^www\./, "").toLowerCase())
+    );
+    const out = [];
+    for (const item of indexMatches.items) {
+      const dom = item.domain.replace(/^www\./, "").toLowerCase();
+      if (shownDomains.has(dom)) continue;
+      shownDomains.add(dom);
+      out.push(item);
+      if (out.length >= 6) break;
+    }
+    return out;
+  }, [indexMatches, results]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,7 +185,7 @@ export function SearchView() {
       </form>
 
       {/* Suggested Intents */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+      <div className="flex flex-wrap items-center justify-center gap-1.5 mb-3.5">
         <span className="text-label-caps uppercase text-neutral-400 mr-1">
           Suggested Intents:
         </span>
@@ -185,7 +202,7 @@ export function SearchView() {
               if (intent.filter === "client-side") setActiveFilter("client-side");
               if (intent.filter === "open-source") setActiveFilter("open-source");
             }}
-            className="apple-press px-3 py-1 rounded-full bg-white border border-black/[0.07] text-label-md text-[#414753] hover:text-[#1D1D1F] cursor-pointer"
+            className="apple-press px-2.5 py-0.5 rounded-full bg-white border border-black/[0.07] text-[12px] text-[#414753] hover:text-[#1D1D1F] cursor-pointer"
           >
             {intent.label}
           </button>
@@ -193,7 +210,7 @@ export function SearchView() {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/[0.06] mb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-black/[0.06] mb-4">
         <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 pb-1 sm:pb-0">
           {[
             { id: "all", label: `All (${results.length})` },
@@ -249,51 +266,51 @@ export function SearchView() {
       </div>
 
       {/* Main 2-column content */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-8 space-y-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-8 space-y-3">
           {/* Top Match Card */}
           {topMatch && (
-            <div className="bg-white rounded-[26px] p-6 border-2 border-[#0D9488]/30 shadow-[0_6px_24px_rgba(13,148,136,0.07)]">
-              <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
-                <div className="flex items-center gap-3">
-                  <ToolLogo site={topMatch} size="md" verified={topMatch.isVerified} />
+            <div className="bg-white rounded-2xl p-4 border-2 border-[#0D9488]/30 shadow-[0_6px_20px_rgba(13,148,136,0.06)]">
+              <div className="flex flex-wrap items-start justify-between gap-2.5 mb-2.5">
+                <div className="flex items-center gap-2.5">
+                  <ToolLogo site={topMatch} size="sm" verified={topMatch.isVerified} />
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <span className="px-2 py-0.5 rounded-full bg-[#0D9488] text-white text-[10px] font-semibold uppercase tracking-wider">
                         {topMatch.rankLabel ?? "TOP MATCH • VERIFIED 100%"}
                       </span>
                       {topMatch.isClientSide && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0F766E]">
-                          <ShieldCheck className="w-3.5 h-3.5" />
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#0F766E]">
+                          <ShieldCheck className="w-3 h-3" />
                           Audited Local Execution
                         </span>
                       )}
                     </div>
-                    <div className="flex items-baseline gap-2 mt-1">
-                      <h2 className="text-headline-md text-[#1D1D1F]">
+                    <div className="flex items-baseline gap-2 mt-0.5">
+                      <h2 className="text-[17px] font-semibold text-[#1D1D1F]">
                         {topMatch.name}
                       </h2>
-                      <span className="text-body-sm text-neutral-400 font-mono">
+                      <span className="text-[11.5px] text-neutral-400 font-mono">
                         {topMatch.domain}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <span className="px-3 py-1 rounded-full bg-[#F5F5F7] text-label-md font-medium text-[#1D1D1F]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] font-medium text-[#1D1D1F]">
                   {topMatch.pricingBadge}
                 </span>
               </div>
 
-              <p className="text-body-md text-[#414753] leading-relaxed mb-4">
+              <p className="text-[13px] text-[#414753] leading-snug mb-2.5">
                 {topMatch.tagline}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-5">
+              <div className="flex flex-wrap gap-1.5 mb-3">
                 {topMatch.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10.5px] font-medium"
                   >
                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     {tag}
@@ -301,14 +318,14 @@ export function SearchView() {
                 ))}
               </div>
 
-              <div className="pt-4 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-label-md text-neutral-400">
+              <div className="pt-2.5 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11.5px] text-neutral-400">
                   {topMatch.categoryName} · {topMatch.subcategory}
                 </span>
                 <div className="flex items-center gap-2">
                   <Link
                     href={`/website/${topMatch.slug}`}
-                    className="apple-press px-4 py-2 rounded-full border border-black/[0.1] text-label-md font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
+                    className="apple-press px-3 py-1.5 rounded-full border border-black/[0.1] text-[12px] font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
                   >
                     Details
                   </Link>
@@ -316,7 +333,7 @@ export function SearchView() {
                     href={topMatch.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="apple-press inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0D9488] text-white text-label-md font-medium hover:bg-[#005bb5]"
+                    className="apple-press inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#0D9488] text-white text-[12px] font-medium hover:bg-[#005bb5]"
                   >
                     <span>Open {topMatch.name}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -330,35 +347,35 @@ export function SearchView() {
           {secondaryResults.map((tool, idx) => (
             <div
               key={tool.slug}
-              style={{ "--enter-delay": `${Math.min(idx, 8) * 35}ms` } as React.CSSProperties}
-              className="animate-card-enter apple-card-hover bg-white rounded-[20px] sm:rounded-[22px] p-4 sm:p-5 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+              style={{ "--enter-delay": `${Math.min(idx, 8) * 30}ms` } as React.CSSProperties}
+              className="animate-card-enter apple-card-hover bg-white rounded-2xl p-3 sm:p-3.5 border border-[#E5E5EA] shadow-[0_2px_6px_rgba(0,0,0,0.02)]"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                <div className="flex items-start gap-3.5">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <ToolLogo site={tool} size="sm" verified={tool.isVerified} />
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <Link
                         href={`/website/${tool.slug}`}
-                        className="text-headline-sm text-[#1D1D1F] hover:text-[#0D9488]"
+                        className="text-[14.5px] font-semibold text-[#1D1D1F] hover:text-[#0D9488]"
                       >
                         {tool.name}
                       </Link>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] font-medium text-[#414753]">
+                      <span className="text-[11px] text-neutral-400 font-mono">
+                        {tool.domain}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[10.5px] font-medium text-[#414753]">
                         {tool.pricingBadge}
                       </span>
                     </div>
-                    <p className="text-body-sm text-neutral-400 font-mono mb-2">
-                      {tool.domain}
-                    </p>
-                    <p className="text-body-md text-[#414753] leading-relaxed mb-3">
+                    <p className="text-[12.5px] text-[#414753] leading-snug mt-1 mb-2">
                       {tool.tagline}
                     </p>
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1">
                       {tool.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] text-[#414753]"
+                          className="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[10.5px] text-[#414753]"
                         >
                           {tag}
                         </span>
@@ -367,23 +384,23 @@ export function SearchView() {
                   </div>
                 </div>
 
-                <div className="flex sm:flex-col items-center sm:items-end justify-between gap-3 flex-shrink-0">
-                  <span className="text-[11px] font-mono text-neutral-500 text-right">
+                <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 flex-shrink-0">
+                  <span className="text-[10.5px] font-mono text-neutral-500 text-right">
                     {tool.footerNote}
                   </span>
                   <div className="flex items-center gap-1.5">
                     <Link
                       href={`/website/${tool.slug}`}
                       aria-label={`Inspect ${tool.name}`}
-                      className="p-2 rounded-full border border-black/[0.08] text-neutral-500 hover:text-[#1D1D1F]"
+                      className="p-1.5 rounded-full border border-black/[0.08] text-neutral-500 hover:text-[#1D1D1F]"
                     >
-                      <Info className="w-4 h-4" />
+                      <Info className="w-3.5 h-3.5" />
                     </Link>
                     <a
                       href={tool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="apple-press inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8EA] text-label-md font-medium text-[#1D1D1F]"
+                      className="apple-press inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8EA] text-[12px] font-medium text-[#1D1D1F]"
                     >
                       <span>Visit</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -394,21 +411,21 @@ export function SearchView() {
             </div>
           ))}
 
-          {inputValue.trim() && indexMatches && indexMatches.items.length > 0 && (
-            <div className="pt-4">
-              <div className="flex items-center justify-between mb-3">
+          {inputValue.trim() && dedupedIndexMatches.length > 0 && (
+            <div className="pt-2">
+              <div className="flex items-center justify-between mb-2">
                 <h3 className="text-headline-md text-[#1D1D1F]">
-                  Matching websites from open index ({indexMatches.total})
+                  More websites from open index ({indexMatches?.total ?? dedupedIndexMatches.length})
                 </h3>
                 <Link
                   href="/sources"
-                  className="text-[12px] text-[#71717a] underline hover:text-[#1D1D1F]"
+                  className="text-[11.5px] text-[#71717a] underline hover:text-[#1D1D1F]"
                 >
                   Data sources
                 </Link>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {indexMatches.items.slice(0, 6).map((place) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {dedupedIndexMatches.map((place) => (
                   <PlaceCard
                     key={`${place.source}:${place.domain}:${place.name}`}
                     place={place}
@@ -420,31 +437,30 @@ export function SearchView() {
         </div>
 
         {/* Right Sidebar */}
-        <aside className="lg:col-span-4 space-y-5">
-          <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="w-8 h-8 rounded-full bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center">
-                <ShieldCheck className="w-4 h-4" />
+        <aside className="lg:col-span-4 space-y-3">
+          <div className="bg-white rounded-2xl p-4 border border-[#E5E5EA] shadow-[0_2px_6px_rgba(0,0,0,0.02)]">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-7 h-7 rounded-full bg-[#CCFBF1] text-[#0F766E] flex items-center justify-center">
+                <ShieldCheck className="w-3.5 h-3.5" />
               </div>
-              <h3 className="text-headline-sm text-[#1D1D1F]">
+              <h3 className="text-[14.5px] font-semibold text-[#1D1D1F]">
                 How Siftly Vets Tools
               </h3>
             </div>
-            <p className="text-body-sm text-[#414753] leading-relaxed mb-4">
-              Unlike generic ad-supported directories, Siftly engineers inspect
-              network traffic, verify data purge claims, and test output quality
-              under laboratory conditions.
+            <p className="text-[12px] text-[#414753] leading-snug mb-2.5">
+              Siftly reviews network behavior, data handling, and output quality so
+              you avoid subscription traps and bloatware.
             </p>
-            <ul className="space-y-3 text-body-sm text-[#414753] mb-4">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#0D9488] mt-0.5 flex-shrink-0" />
+            <ul className="space-y-1.5 text-[12px] text-[#414753] mb-2.5">
+              <li className="flex items-start gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488] mt-0.5 flex-shrink-0" />
                 <span>
                   <strong className="text-[#1D1D1F]">No Dark Patterns:</strong>{" "}
-                  Excludes sites that hide downloads behind subscription traps.
+                  Excludes subscription-trap downloads.
                 </span>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#0D9488] mt-0.5 flex-shrink-0" />
+              <li className="flex items-start gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488] mt-0.5 flex-shrink-0" />
                 <span>
                   <strong className="text-[#1D1D1F]">
                     Telemetry Verification:
@@ -452,8 +468,8 @@ export function SearchView() {
                   Client-side badges undergo network capture verification.
                 </span>
               </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#0D9488] mt-0.5 flex-shrink-0" />
+              <li className="flex items-start gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0D9488] mt-0.5 flex-shrink-0" />
                 <span>
                   <strong className="text-[#1D1D1F]">Output Integrity:</strong>{" "}
                   Retains selectable text, outlines, and high-DPI clarity.
@@ -462,36 +478,36 @@ export function SearchView() {
             </ul>
             <Link
               href="/about"
-              className="text-label-md font-medium text-[#0D9488] hover:underline"
+              className="text-[12px] font-medium text-[#0D9488] hover:underline"
             >
               Read our full curation handbook →
             </Link>
           </div>
 
-          <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA]">
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="text-headline-sm text-[#1D1D1F]">
+          <div className="bg-white rounded-2xl p-4 border border-[#E5E5EA]">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-[14.5px] font-semibold text-[#1D1D1F]">
                 Related Collections
               </h3>
               <Link
                 href="/collections"
-                className="text-[11px] font-semibold uppercase text-[#0D9488]"
+                className="text-[10.5px] font-semibold uppercase text-[#0D9488]"
               >
                 All
               </Link>
             </div>
-            <div className="space-y-2.5">
+            <div className="space-y-1.5">
               {CURATED_STACKS.slice(0, 3).map((stack) => (
                 <Link
                   key={stack.slug}
                   href="/collections"
-                  className="flex items-center justify-between p-3 rounded-2xl bg-[#F9F9FB] hover:bg-[#F1F1F4] transition-colors group"
+                  className="flex items-center justify-between p-2.5 rounded-xl bg-[#F9F9FB] hover:bg-[#F1F1F4] transition-colors group"
                 >
                   <div className="min-w-0 pr-2">
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
                       {stack.toolCount} Tools Curated
                     </p>
-                    <p className="text-body-sm font-semibold text-[#1D1D1F] truncate">
+                    <p className="text-[12.5px] font-semibold text-[#1D1D1F] truncate">
                       {stack.title}
                     </p>
                   </div>
@@ -501,13 +517,13 @@ export function SearchView() {
             </div>
           </div>
 
-          <div className="bg-[#FFFBEB] rounded-[24px] p-5 border border-amber-200/70">
-            <p className="text-label-caps uppercase text-amber-800 flex items-center gap-1.5 mb-1.5">
+          <div className="bg-[#FFFBEB] rounded-2xl p-3.5 border border-amber-200/70">
+            <p className="text-[10.5px] font-semibold uppercase text-amber-800 flex items-center gap-1.5 mb-1">
               <Lightbulb className="w-3.5 h-3.5" /> Curator Tip
             </p>
-            <p className="text-body-sm text-amber-950/80 leading-relaxed">
+            <p className="text-[12px] text-amber-950/80 leading-snug">
               If your PDF is primarily text and vector shapes, selecting
-              standard Ghostscript downsampling preserves all selectable text
+              standard Ghostscript downsampling preserves selectable text
               while reducing sizes by up to 85%.
             </p>
           </div>

@@ -72,6 +72,13 @@ function mapCurliePath(path) {
     return { category: "everyday-micro-utilities", activities: ["documents", "fun"] };
   }
   if (
+    /^Computers\/Software\/(Shareware|Freeware|Packaging|Installers|Mobile)|^Computers\/Systems\/.*\/Downloads/i.test(
+      path
+    )
+  ) {
+    return { category: "software-downloads", activities: ["coding"] };
+  }
+  if (
     /^Computers\/(Programming|Open_Source|Systems|Data_Formats|Software\/(Build|Operating_Systems|Databases|Configuration|Internet)|Internet\/Web_Design_and_Development)/i.test(
       path
     )

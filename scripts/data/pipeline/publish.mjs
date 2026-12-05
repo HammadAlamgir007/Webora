@@ -16,6 +16,7 @@ const OUT_PATH = "data/seed/open-listings.json";
 const CATEGORY_DEFAULT_ACTIVITIES = {
   "ai-machine-intelligence": ["coding"],
   "developer-tooling": ["coding"],
+  "software-downloads": ["coding"],
   "design-typography": ["fun"],
   "productivity-focus": ["documents"],
   "documents-knowledge": ["documents"],
@@ -50,7 +51,9 @@ export function publishSeed({ rankLimit = 500_000, maxPerCategory = 160 } = {}) 
       heldForLicense += 1;
       continue;
     }
-    if (!Number.isFinite(cand.rank) || cand.rank > rankLimit) {
+    const isSeedUrl = (cand.sources ?? []).some((s) => s.name === "url_catalog");
+    const effectiveRank = Number.isFinite(cand.rank) ? cand.rank : isSeedUrl ? 499_999 : null;
+    if (!isSeedUrl && (!Number.isFinite(effectiveRank) || effectiveRank > rankLimit)) {
       heldForRank += 1;
       continue;
     }
@@ -79,7 +82,7 @@ export function publishSeed({ rankLimit = 500_000, maxPerCategory = 160 } = {}) 
       activities,
       categories,
       countries: cand.countries ?? [],
-      rank: cand.rank,
+      rank: effectiveRank ?? 999_999,
     });
   }
 

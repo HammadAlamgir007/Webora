@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIES, WEBSITES } from "@/data/webora-data";
 import { ACTIVITIES, COUNTRIES } from "@/data/activities";
+import { PROFESSIONS } from "@/data/professions";
 import { CATALOG_LAST_MODIFIED, SITE_URL } from "@/lib/seo";
 
 /**
@@ -40,13 +41,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const discoveryRoutes: MetadataRoute.Sitemap = [
     "/do",
     "/countries",
+    "/professions",
     ...ACTIVITIES.map((activity) => `/do/${activity.slug}`),
     ...COUNTRIES.map((country) => `/countries/${country.code}`),
+    ...PROFESSIONS.map((prof) => `/professions/${prof.slug}`),
   ].map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: CATALOG_LAST_MODIFIED,
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: 0.85,
   }));
 
   return [...staticRoutes, ...discoveryRoutes, ...categoryRoutes, ...websiteRoutes];

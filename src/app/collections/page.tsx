@@ -87,7 +87,7 @@ export default function CollectionsPage() {
       </div>
 
       {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-black/[0.06] mb-8">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-black/[0.06] mb-5">
         <div className="flex flex-wrap items-center gap-2">
           {STACK_FILTERS.map((f) => (
             <button
@@ -110,8 +110,8 @@ export default function CollectionsPage() {
       </div>
 
       {/* Featured Stack Hero: Sovereign Developer Toolkit */}
-      <section className="bg-white rounded-[30px] p-6 md:p-8 border border-[#E5E5EA] shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-12">
-        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-8">
+      <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E5EA] shadow-[0_2px_12px_rgba(0,0,0,0.03)] mb-6">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 mb-3">
               <span className="px-2.5 py-0.5 rounded-full bg-[#CCFBF1] text-[#0F766E] text-[10px] font-semibold uppercase tracking-wider">
@@ -220,32 +220,32 @@ export default function CollectionsPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
           {filteredWorkbenches.map((stack) => (
             <div
               key={stack.slug}
-              className="apple-card-hover bg-white rounded-[24px] p-6 border border-[#E5E5EA] flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
+              className="apple-card-hover bg-white rounded-2xl p-3.5 border border-[#E5E5EA] flex flex-col justify-between gap-2 shadow-[0_2px_6px_rgba(0,0,0,0.02)]"
             >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-2.5 py-1 rounded-full bg-[#CCFBF1]/60 text-[#0F766E] text-[11px] font-medium">
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="px-2 py-0.5 rounded-full bg-[#CCFBF1]/60 text-[#0F766E] text-[10.5px] font-medium">
                     {stack.badge}
                   </span>
-                  <span className="text-[11px] text-neutral-400">
+                  <span className="text-[10.5px] text-neutral-400">
                     {stack.savesLabel}
                   </span>
                 </div>
-                <h3 className="text-headline-sm text-[#1D1D1F] mb-2">
+                <h3 className="text-[15px] font-semibold text-[#1D1D1F]">
                   {stack.title}
                 </h3>
-                <p className="text-body-sm text-[#414753] leading-relaxed mb-4">
+                <p className="text-[12px] text-[#414753] leading-snug line-clamp-2">
                   {stack.subtitle}
                 </p>
-                <div className="flex flex-wrap gap-1.5 mb-5">
+                <div className="flex flex-wrap gap-1 pt-0.5">
                   {stack.tags.map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] text-[#414753]"
+                      className="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[10.5px] text-[#414753]"
                     >
                       {t}
                     </span>
@@ -253,7 +253,7 @@ export default function CollectionsPage() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-label-md">
+              <div className="pt-2 border-t border-black/[0.05] flex items-center justify-between text-[11.5px]">
                 <span className="text-neutral-400">{stack.updatedLabel}</span>
                 <Link
                   href={`/website/${stack.toolSlugs[0] ?? WEBSITES[0].slug}`}

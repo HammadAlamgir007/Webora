@@ -78,7 +78,7 @@ async function ActivityListing({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-8 sm:py-10">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -88,7 +88,7 @@ async function ActivityListing({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-label-md text-neutral-500 mb-4">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12px] text-neutral-500 mb-2.5">
         <Link href="/" className="hover:text-[#141416]">
           Home
         </Link>
@@ -126,11 +126,11 @@ async function ActivityListing({
         params={{ activity: activity.slug }}
       />
 
-      <aside className="mt-14 pt-8 border-t border-black/[0.06] space-y-8">
+      <aside className="mt-8 pt-5 border-t border-black/[0.06] space-y-5">
         <div>
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <h2 className="text-headline-md text-[#141416]">Related activities</h2>
-            <div className="flex items-center gap-4 text-[13px] font-semibold text-[#0D9488]">
+            <div className="flex items-center gap-3.5 text-[12.5px] font-semibold text-[#0D9488]">
               <Link href="/categories" className="hover:underline">
                 Software categories
               </Link>
@@ -139,17 +139,17 @@ async function ActivityListing({
               </Link>
             </div>
           </div>
-          <ul className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <ul className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
             {relatedActivities.map((rel) => (
               <li key={rel.slug}>
                 <Link
                   href={`/do/${rel.slug}`}
-                  className="block rounded-[18px] border border-black/[0.07] bg-white p-4 hover-lift"
+                  className="block rounded-2xl border border-black/[0.07] bg-white p-3 hover-lift"
                 >
-                  <p className="text-[14px] font-semibold text-[#141416] mb-1">
+                  <p className="text-[13.5px] font-semibold text-[#141416] mb-0.5">
                     {rel.title}
                   </p>
-                  <p className="text-[12px] text-[#55555e] line-clamp-2">
+                  <p className="text-[11.5px] text-[#55555e] line-clamp-2">
                     {rel.summary}
                   </p>
                 </Link>
@@ -158,11 +158,11 @@ async function ActivityListing({
           </ul>
         </div>
 
-        <div className="rounded-[22px] border border-black/[0.06] bg-[#faf9f7] p-5">
-          <h2 className="text-headline-md text-[#141416] mb-3">
+        <div className="rounded-2xl border border-black/[0.06] bg-[#faf9f7] p-3.5">
+          <h2 className="text-[15px] font-semibold text-[#141416] mb-1.5">
             Explore software categories &amp; verification
           </h2>
-          <p className="text-[13px] text-[#42424a] mb-3">
+          <p className="text-[12.5px] text-[#42424a] mb-2.5">
             Looking for dedicated software tools instead of web services? Browse
             Siftly&apos;s evaluated categories or review our source methodology.
           </p>

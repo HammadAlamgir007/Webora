@@ -62,7 +62,7 @@ export function PlaceBrowser({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 mb-6">
+      <div className="flex flex-wrap items-center gap-1.5 mb-3.5">
         {conditions.map((condition) => (
           <button
             key={condition.id}
@@ -80,7 +80,7 @@ export function PlaceBrowser({
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value as CountryCode | "all")}
-              className="px-3 py-1.5 rounded-full bg-white border border-black/[0.08] text-[12px] text-[#141416] cursor-pointer"
+              className="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12px] text-[#141416] cursor-pointer"
             >
               <option value="all">All countries</option>
               {countries.map((c) => (
@@ -94,10 +94,10 @@ export function PlaceBrowser({
       </div>
 
       {groups.map((group) => (
-        <section key={group.title || "all"} className="mb-10">
+        <section key={group.title || "all"} className="mb-6">
           {group.title && (
-            <h2 className="text-headline-lg text-[#141416] mb-4 flex items-center gap-2.5">
-              {group.code && <CountryFlag code={group.code} size="md" />}
+            <h2 className="text-headline-lg text-[#141416] mb-2.5 flex items-center gap-2">
+              {group.code && <CountryFlag code={group.code} size="sm" />}
               <span>{group.title}</span>
             </h2>
           )}
@@ -106,7 +106,7 @@ export function PlaceBrowser({
       ))}
 
       {groups.length === 0 && (
-        <div className="rounded-[22px] border border-black/[0.07] bg-white p-8 text-center">
+        <div className="rounded-2xl border border-black/[0.07] bg-white p-5 text-center">
           <p className="text-[14px] text-[#42424a] mb-4">
             Nothing listed matches all of those choices yet.
           </p>

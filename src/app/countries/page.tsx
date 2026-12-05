@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function CountriesPage() {
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-5 sm:py-6">
       <ListingHeader
         title="Explore by country"
         summary="Find online stores, streaming services, bookstores and sport from around the world. We are starting with six countries."

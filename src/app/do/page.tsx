@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function ActivitiesPage() {
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-5 sm:py-6">
       <ListingHeader
         title="What do you want to do?"
         summary="Pick an activity and discover where to do it online."

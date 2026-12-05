@@ -26,6 +26,7 @@ const PAGE_BACKDROPS: Record<string, BackdropName> = {
   "/directory": "sand",
   "/do": "sky",
   "/phases": "lilac",
+  "/professions": "sage",
   "/search": "sky",
   "/submit": "peach",
   "/utilities": "sage",
@@ -54,5 +55,6 @@ export function backdropForPath(pathname: string): BackdropName {
   if (section === "categories" && slug) return backdropForCategory(slug);
   if (section === "do" && slug) return getActivity(slug)?.backdrop ?? "sky";
   if (section === "countries") return "sage";
+  if (section === "professions") return "sage";
   return PAGE_BACKDROPS[pathname] ?? "sky";
 }

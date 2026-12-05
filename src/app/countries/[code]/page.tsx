@@ -82,7 +82,7 @@ async function CountryListing({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-8 sm:py-10">
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -92,7 +92,7 @@ async function CountryListing({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-label-md text-neutral-500 mb-4">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12px] text-neutral-500 mb-2.5">
         <Link href="/" className="hover:text-[#141416]">
           Home
         </Link>
@@ -115,16 +115,16 @@ async function CountryListing({
       </ListingHeader>
 
       {sections.map(({ activity, places }) => (
-        <section key={activity.slug} className="mb-10">
-          <h2 className="text-headline-lg text-[#141416] mb-4">{activity.title}</h2>
+        <section key={activity.slug} className="mb-6">
+          <h2 className="text-headline-lg text-[#141416] mb-2.5">{activity.title}</h2>
           <PlaceGrid places={places} />
         </section>
       ))}
 
       <OpenListings key={country.code} initial={open} params={{ country: country.code }} />
 
-      <aside className="mt-14 pt-8 border-t border-black/[0.06]">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <aside className="mt-8 pt-5 border-t border-black/[0.06]">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <h2 className="text-headline-md text-[#141416]">
             Explore other countries
           </h2>

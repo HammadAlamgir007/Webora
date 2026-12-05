@@ -222,11 +222,19 @@ function checkListings(rep) {
   );
   const aiCatalog = readFileSync("src/data/ai-tools-catalog.ts", "utf8");
   const expansion = readFileSync("src/data/webora-expansion.ts", "utf8");
+  const quickCatalog = existsSync("src/data/quick-catalog.ts")
+    ? readFileSync("src/data/quick-catalog.ts", "utf8")
+    : "";
+  const proCatalog = existsSync("src/data/pro-catalog.ts")
+    ? readFileSync("src/data/pro-catalog.ts", "utf8")
+    : "";
 
   const toolSources = [
     { name: "CORE_WEBSITES", text: coreOnly },
     { name: "AI_CATALOG_WEBSITES", text: aiCatalog },
     { name: "EXPANSION_WEBSITES", text: expansion },
+    ...(quickCatalog ? [{ name: "QUICK_CATALOG_WEBSITES", text: quickCatalog }] : []),
+    ...(proCatalog ? [{ name: "PRO_CATALOG_WEBSITES", text: proCatalog }] : []),
   ];
 
   const seenSlugs = new Map();

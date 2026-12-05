@@ -11,6 +11,7 @@ import {
   Wrench,
   ShoppingBag,
   Newspaper,
+  Download,
 } from "lucide-react";
 import type { CategoryItem } from "@/data/webora-data";
 
@@ -44,5 +45,7 @@ export function CategoryIcon({
       return <ShoppingBag className={className} strokeWidth={1.75} />;
     case "newspaper":
       return <Newspaper className={className} strokeWidth={1.75} />;
+    case "download":
+      return <Download className={className} strokeWidth={1.75} />;
   }
 }

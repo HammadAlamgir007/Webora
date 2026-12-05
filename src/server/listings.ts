@@ -10,12 +10,13 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { ActivitySlug, CountryCode } from "@/data/activities";
 import type { Listing, ListingPage } from "@/data/listing";
 import { PLACES } from "@/data/places";
+import { WEBSITES } from "@/data/webora-data";
 import { findPlaces, parseIntent } from "@/lib/intent";
 import moderation from "../../data/moderation.json";
 import openSeed from "../../data/seed/open-listings.json";
 import { supabaseConfig, supabaseRequest } from "./supabase";
 
-export const OPEN_PAGE_SIZE = 12;
+export const OPEN_PAGE_SIZE = 24;
 const FETCH_SIZE = 1000;
 
 const FIELDS =
@@ -69,21 +70,42 @@ async function fromSupabase(): Promise<Row[]> {
   }
 }
 
+const CURATED_WEBSITE_DOMAINS = new Set<string>(
+  WEBSITES.map((w) => w.domain.replace(/^www\./, "").toLowerCase())
+);
+
 function fromFiles(): Row[] {
   const hidden = new Set<string>(moderation.hidden);
   const curated: Row[] = PLACES.map((place) => ({ ...place, source: "webora" }));
-  const open: Row[] = openSeed.listings.map((item) => ({
-    source: "wikidata",
-    name: item.name,
-    domain: item.domain,
-    url: item.url,
-    summary: item.summary,
-    offers: [],
-    activities: item.activities as ActivitySlug[],
-    categories: "categories" in item && Array.isArray(item.categories) ? item.categories : [],
-    countries: item.countries,
-  }));
-  return [...curated, ...open].filter((row) => !hidden.has(row.domain));
+  const curatedPlaceDomains = new Set(
+    curated.map((p) => p.domain.replace(/^www\./, "").toLowerCase())
+  );
+  const open: Row[] = [];
+  const seenOpen = new Set<string>();
+  for (const item of openSeed.listings) {
+    const dom = item.domain.replace(/^www\./, "").toLowerCase();
+    if (
+      hidden.has(item.domain) ||
+      curatedPlaceDomains.has(dom) ||
+      CURATED_WEBSITE_DOMAINS.has(dom) ||
+      seenOpen.has(dom)
+    ) {
+      continue;
+    }
+    seenOpen.add(dom);
+    open.push({
+      source: "wikidata",
+      name: item.name,
+      domain: item.domain,
+      url: item.url,
+      summary: item.summary,
+      offers: [],
+      activities: item.activities as ActivitySlug[],
+      categories: "categories" in item && Array.isArray(item.categories) ? item.categories : [],
+      countries: item.countries,
+    });
+  }
+  return [...curated, ...open];
 }
 
 async function loadMergedRows(): Promise<Row[]> {

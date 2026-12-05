@@ -13,7 +13,9 @@ import {
   CURATED_STACKS,
   getWebsiteBySlug,
 } from "@/data/webora-data";
+import { PROFESSIONS } from "@/data/professions";
 import { WebsiteDetailActions } from "@/components/WebsiteDetailActions";
+import { ProfessionIcon } from "@/components/ProfessionIcon";
 import { ToolLogo } from "@/components/ToolLogo";
 import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
 
@@ -69,6 +71,12 @@ export default async function WebsiteDetailPage({
 
   const featuredCollections = CURATED_STACKS.filter((st) =>
     site.collections.includes(st.slug)
+  );
+
+  const matchingProfessions = PROFESSIONS.filter(
+    (p) =>
+      site.professions?.includes(p.slug) ||
+      p.subcategories.some((s) => s.toolSlugs.includes(site.slug))
   );
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -201,8 +209,19 @@ export default async function WebsiteDetailPage({
           </div>
         </dl>
 
-        {site.tags.length > 0 && (
-          <div className="flex flex-wrap gap-1.5 pt-5 mt-5 border-t border-black/[0.05]">
+        {(site.tags.length > 0 || matchingProfessions.length > 0) && (
+          <div className="flex flex-wrap items-center gap-1.5 pt-4 mt-4 border-t border-black/[0.05]">
+            {matchingProfessions.map((prof) => (
+              <Link
+                key={prof.slug}
+                href={`/professions/${prof.slug}`}
+                data-sound="key"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F0FDFA] border border-[#0D9488]/20 text-[11.5px] font-semibold text-[#0F766E] hover:bg-[#CCFBF1] transition-colors"
+              >
+                <ProfessionIcon slug={prof.slug} className="w-3.5 h-3.5" />
+                {prof.shortTitle} Toolkit
+              </Link>
+            ))}
             {site.tags.map((tag) => (
               <Link
                 key={tag}

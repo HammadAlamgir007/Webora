@@ -76,17 +76,17 @@ export function CategoryView({
   }, [tools, selectedSub, category.subcategories, license, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-6 sm:py-8">
-      <header className="pb-6 border-b border-black/[0.06]">
-        <h1 className="text-display-hero text-[#1D1D1F] mb-3">{category.name}</h1>
-        <p className="text-body-lg text-[#414753] max-w-2xl">{category.shortDesc}</p>
+    <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6">
+      <header className="pb-4 border-b border-black/[0.06]">
+        <h1 className="text-display-hero text-[#1D1D1F] mb-1.5">{category.name}</h1>
+        <p className="text-[14px] text-[#414753] max-w-2xl">{category.shortDesc}</p>
       </header>
 
       {tools.length > 0 && (
         <>
           {/* Subcategory & License Filter Bar */}
-          <div className="py-5 space-y-4">
-        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 pb-1 sm:pb-0">
+          <div className="py-3.5 space-y-2.5">
+        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 pb-1 sm:pb-0">
           {category.subcategories.map((sub) => {
             const active = selectedSub === sub;
             return (
@@ -167,13 +167,13 @@ export function CategoryView({
       </div>
 
       {/* Evaluated Directory Grid */}
-      <section className="py-8">
+      <section className="py-4">
         {filteredTools.length === 0 ? (
-          <div className="rounded-[22px] border border-[#E5E5EA] bg-white p-10 text-center">
-            <p className="text-headline-md text-[#1D1D1F] mb-2">
+          <div className="rounded-2xl border border-[#E5E5EA] bg-white p-6 text-center">
+            <p className="text-headline-md text-[#1D1D1F] mb-1.5">
               No tools match this filter
             </p>
-            <p className="text-body-sm text-[#414753] mb-5">
+            <p className="text-body-sm text-[#414753] mb-4">
               Try switching the license model or resetting the subcategory filter.
             </p>
             <button
@@ -191,37 +191,41 @@ export function CategoryView({
           <div
             className={
               viewMode === "grid"
-                ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-                : "flex flex-col gap-4"
+                ? "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-3"
+                : "flex flex-col gap-2.5"
             }
           >
             {filteredTools.map((tool) => (
               <Link
                 key={tool.slug}
                 href={`/website/${tool.slug}`}
-                className="apple-card-hover bg-white rounded-[22px] p-5 border border-[#E5E5EA] flex flex-col justify-between shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
+                className="apple-card-hover bg-white rounded-2xl p-3 sm:p-3.5 border border-[#E5E5EA] flex flex-col justify-between gap-2 shadow-[0_2px_6px_rgba(0,0,0,0.02)]"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-3 mb-3">
-                    <ToolLogo site={tool} size="sm" verified={tool.isVerified} />
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[11px] font-medium text-[#0F766E]">
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <ToolLogo site={tool} size="sm" verified={tool.isVerified} />
+                      <div className="min-w-0">
+                        <h3 className="text-[14.5px] font-semibold leading-snug text-[#1D1D1F] truncate">
+                          {tool.name}
+                        </h3>
+                        <p className="text-[10.5px] uppercase tracking-wider text-neutral-400 truncate">
+                          {tool.subcategory}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[10.5px] font-medium text-[#0F766E] shrink-0">
                       {tool.pricingBadge}
                     </span>
                   </div>
-                  <h3 className="text-headline-sm text-[#1D1D1F] mb-0.5">
-                    {tool.name}
-                  </h3>
-                  <p className="text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
-                    {tool.subcategory}
-                  </p>
-                  <p className="text-body-sm text-[#414753] leading-relaxed line-clamp-3 mb-4">
+                  <p className="text-[12px] text-[#414753] leading-snug line-clamp-2">
                     {tool.tagline}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-label-md">
-                  <span className="text-[#71717a] truncate">{tool.domain}</span>
-                  <span className="text-[#0D9488] font-medium shrink-0">View details →</span>
+                <div className="pt-2 border-t border-black/[0.05] flex items-center justify-between text-[11.5px]">
+                  <span className="text-[#71717a] truncate font-mono">{tool.domain}</span>
+                  <span className="text-[#0D9488] font-medium shrink-0">Details →</span>
                 </div>
               </Link>
             ))}

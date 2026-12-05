@@ -80,39 +80,39 @@ export default function SavedPage() {
             </Link>
           </div>
         ) : (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             {savedTools.map((tool, idx) => (
               <li
                 key={tool.slug}
-                style={{ "--enter-delay": `${Math.min(idx, 8) * 35}ms` } as React.CSSProperties}
-                className="animate-card-enter flex flex-col justify-between rounded-[20px] sm:rounded-[22px] border border-black/[0.07] bg-white p-4 sm:p-5 hover-lift"
+                style={{ "--enter-delay": `${Math.min(idx, 8) * 30}ms` } as React.CSSProperties}
+                className="animate-card-enter flex flex-col justify-between gap-2 rounded-2xl border border-black/[0.07] bg-white p-3 sm:p-3.5 hover-lift"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-3 mb-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
                     <Link
                       href={`/website/${tool.slug}`}
-                      className="flex items-center gap-3 min-w-0 group"
+                      className="flex items-center gap-2.5 min-w-0 group"
                     >
-                      <ToolLogo site={tool} size="md" verified={tool.isVerified} />
+                      <ToolLogo site={tool} size="sm" verified={tool.isVerified} />
                       <div className="min-w-0">
-                        <h3 className="text-[16px] font-semibold text-[#141416] group-hover:text-[#0D9488] truncate">
+                        <h3 className="text-[14.5px] font-semibold leading-snug text-[#141416] group-hover:text-[#0D9488] truncate">
                           {tool.name}
                         </h3>
-                        <p className="text-[11px] font-mono text-[#71717a] truncate">
+                        <p className="text-[10.5px] font-mono text-[#71717a] truncate">
                           {tool.domain}
                         </p>
                       </div>
                     </Link>
                     <BookmarkButton slug={tool.slug} name={tool.name} />
                   </div>
-                  <p className="text-[13px] text-[#42424a] line-clamp-2 mb-4">
+                  <p className="text-[12px] leading-snug text-[#42424a] line-clamp-2">
                     {tool.tagline}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-black/[0.05] flex items-center justify-between text-[12px]">
-                  <span className="text-[#55555e]">{tool.categoryName}</span>
-                  <div className="flex items-center gap-3">
+                <div className="pt-2 border-t border-black/[0.05] flex items-center justify-between text-[11.5px]">
+                  <span className="text-[#55555e] truncate">{tool.categoryName}</span>
+                  <div className="flex items-center gap-2.5">
                     <Link
                       href={`/website/${tool.slug}`}
                       className="font-semibold text-[#0D9488] hover:underline"

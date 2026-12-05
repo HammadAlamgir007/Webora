@@ -1,5 +1,7 @@
 import { AI_CATALOG_WEBSITES } from "./ai-tools-catalog";
 import { EXPANSION_WEBSITES } from "./webora-expansion";
+import { QUICK_CATALOG_WEBSITES } from "./quick-catalog";
+import { PRO_CATALOG_WEBSITES } from "./pro-catalog";
 
 export type PricingModel =
   | "Free"
@@ -75,6 +77,16 @@ export interface WebsiteItem {
   pricingTiers: PricingTier[];
   alternatives: string[];
   collections: string[];
+  professions?: string[];
+  useCases?: string[];
+  pricingVerifiedAt?: string;
+  featuresVerifiedAt?: string;
+  websiteStatus?: "active" | "candidate" | "verified" | "unverified";
+  sourceType?: string;
+  sourceUrl?: string;
+  verificationMethod?: string;
+  confidenceScore?: number;
+  editorialNotes?: string;
   indexMetadata: {
     firstIndexed: string;
     primaryTech: string;
@@ -100,7 +112,8 @@ export interface CategoryItem {
     | "shield"
     | "wrench"
     | "shopping"
-    | "newspaper";
+    | "newspaper"
+    | "download";
   accentBg: string;
   accentText: string;
   volumeLabel: string;
@@ -223,6 +236,38 @@ export const CATEGORIES: CategoryItem[] = [
         title: "2. Open Standards",
         description:
           "Preference for tools that support Git, SQL, and standard portable formats.",
+      },
+    ],
+    faqs: [],
+  },
+  {
+    slug: "software-downloads",
+    name: "Software & Downloads",
+    shortDesc:
+      "Official Android APK repositories, desktop app hubs, Linux stores, and package directories.",
+    longDesc:
+      "Clean official portals to download signed Android APKs, open-source desktop software, batch Windows installers, and package repositories.",
+    toolCount: 240,
+    icon: "download",
+    accentBg: "bg-teal-50",
+    accentText: "text-[#0F766E]",
+    volumeLabel: "INDEX REPOSITORY • VOL. 14",
+    benchmarkPassRate: "95.0%",
+    benchmarkDelta: "+3.1% this quarter",
+    updatedAgo: "Updated recently",
+    curator: "Siftly Editors",
+    subcategories: [
+      "All Downloads",
+      "Android & APK Stores",
+      "Desktop Installers",
+      "Linux & Open Source",
+      "Software Discovery",
+    ],
+    evaluationCriteria: [
+      {
+        title: "1. Official & Signed Builds",
+        description:
+          "Lists clean official repositories and cryptographically verified APK archives without malware bundles.",
       },
     ],
     faqs: [],
@@ -2437,6 +2482,8 @@ export const WEBSITES: WebsiteItem[] = [
   ...CORE_WEBSITES,
   ...AI_CATALOG_WEBSITES,
   ...EXPANSION_WEBSITES,
+  ...QUICK_CATALOG_WEBSITES,
+  ...PRO_CATALOG_WEBSITES,
 ];
 
 export const CURATED_STACKS: StackItem[] = [
@@ -2720,10 +2767,33 @@ export function getWebsitesByCategory(categorySlug: string): WebsiteItem[] {
   return WEBSITES.filter((w) => w.categorySlug === categorySlug);
 }
 
+const TASK_SYNONYMS: Record<string, string[]> = {
+  keywords: ["keyword", "search volume", "ahrefs", "semrush", "answerthepublic"],
+  backlinks: ["backlink", "link", "ahrefs", "semrush", "moz", "bing webmaster"],
+  audit: ["audit", "crawl", "screaming frog", "sitebulb", "pagespeed", "500 urls"],
+  rankings: ["rank", "serp", "se ranking", "accuranker", "search console"],
+  subtitles: ["subtitle", "transcription", "captions", "descript", "kapwing", "veed", "capcut"],
+  background: ["background removal", "cutout", "photopea", "pixlr"],
+  radiology: ["radiopaedia", "imaging", "xray", "mri", "ct"],
+  clinical: ["uptodate", "merck", "medscape", "mdcalc", "cochrane", "bmj", "clinicaltrials"],
+  samples: ["splice", "landr", "royalty-free"],
+  distribute: ["distrokid", "tunecore", "spotify for artists", "soundcloud"],
+  security: ["portswigger", "tryhackme", "hack the box", "shodan", "urlscan", "haveibeenpwned"],
+};
+
+const QUERY_FILLER = new Set(
+  "i want need to find check my for a an the online website websites tools tool".split(" ")
+);
+
 export function searchWebsites(query: string): WebsiteItem[] {
   const q = query.trim().toLowerCase();
   if (!q) return WEBSITES;
-  const terms = q.split(/\s+/);
+  const rawTerms = q.replace(/[^a-z0-9+.\s-]/g, " ").split(/\s+/).filter(Boolean);
+  const terms = rawTerms.filter((t) => t.length > 1 && !QUERY_FILLER.has(t));
+  const activeTerms = terms.length > 0 ? terms : rawTerms;
+
+  const expandedSynonyms = activeTerms.flatMap((t) => TASK_SYNONYMS[t] ?? []);
+
   return WEBSITES.filter((w) => {
     const haystack = [
       w.name,
@@ -2733,11 +2803,21 @@ export function searchWebsites(query: string): WebsiteItem[] {
       w.categoryName,
       w.subcategory,
       w.pricingModel,
+      ...(w.professions ?? []),
+      ...(w.useCases ?? []),
+      ...w.whyItMatters,
       ...w.tags,
       ...w.platforms,
     ]
       .join(" ")
       .toLowerCase();
-    return terms.every((t) => haystack.includes(t));
+    if (activeTerms.every((t) => haystack.includes(t))) return true;
+    if (
+      expandedSynonyms.length > 0 &&
+      expandedSynonyms.some((syn) => haystack.includes(syn))
+    ) {
+      return activeTerms.some((t) => haystack.includes(t) || Boolean(TASK_SYNONYMS[t]));
+    }
+    return false;
   });
 }
