@@ -29,7 +29,7 @@ const CATEGORY_DEFAULT_ACTIVITIES = {
   "news-games-sports": ["fun"],
 };
 
-export function publishSeed({ rankLimit = 500_000, maxPerCategory = 160 } = {}) {
+export function publishSeed({ rankLimit = 500_000, maxPerCategory = 220 } = {}) {
   if (!existsSync(CANDIDATES_PATH)) {
     throw new Error(`Missing ${CANDIDATES_PATH}. Run "npm run data:ingest" first.`);
   }

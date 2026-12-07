@@ -57,10 +57,10 @@ export default async function CategoryDetailPage({
   const categoryTools = getWebsitesByCategory(slug);
   const placeActs = FALLBACK_PLACE_ACTIVITIES[slug] ?? [];
   const curatedPlaces =
-    categoryTools.length === 0 && placeActs.length > 0
+    placeActs.length > 0
       ? (await curatedListings()).filter((p) =>
-          p.activities.some((a) => placeActs.includes(a))
-        )
+        p.activities.some((a) => placeActs.includes(a))
+      )
       : [];
 
   const openCat = await openListings({ category: slug });
@@ -84,17 +84,17 @@ export default async function CategoryDetailPage({
       itemListElement:
         categoryTools.length > 0
           ? categoryTools.map((tool, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: tool.name,
-              url: absoluteUrl(`/website/${tool.slug}`),
-            }))
+            "@type": "ListItem",
+            position: index + 1,
+            name: tool.name,
+            url: absoluteUrl(`/website/${tool.slug}`),
+          }))
           : curatedPlaces.slice(0, 20).map((place, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: place.name,
-              url: place.url,
-            })),
+            "@type": "ListItem",
+            position: index + 1,
+            name: place.name,
+            url: place.url,
+          })),
     },
   };
 

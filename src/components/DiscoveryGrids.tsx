@@ -18,22 +18,22 @@ export async function ActivityGrid() {
         >
           <Link
             href={`/do/${activity.slug}`}
-            className="group relative isolate flex h-full min-h-[120px] sm:min-h-[132px] flex-col justify-between overflow-hidden rounded-2xl border border-black/[0.07] p-3 sm:p-3.5 hover-lift"
+            className="group relative isolate flex h-full min-h-[128px] sm:min-h-[140px] flex-col justify-between overflow-hidden rounded-[20px] border border-black/[0.08] p-4 hover-lift"
           >
             <Backdrop name={activity.backdrop} />
             <div className="flex items-center justify-between gap-2">
               <span className="w-8 h-8 rounded-xl bg-white inline-flex items-center justify-center text-[#0D9488] shadow-sm transition-transform duration-300 group-hover:scale-105">
                 <ActivityIcon slug={activity.slug} />
               </span>
-              <span className="px-2 py-0.5 rounded-full bg-white/85 text-[10.5px] font-medium text-[#42424a]">
+              <span className="px-2.5 py-0.5 rounded-full bg-white/85 text-[12px] font-medium text-[#42424a]">
                 {byActivity[activity.slug] ?? 0} sites
               </span>
             </div>
             <div className="mt-2.5">
-              <h3 className="text-[14.5px] font-semibold tracking-[-0.015em] text-[#141416]">
+              <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-[#141416]">
                 {activity.title}
               </h3>
-              <p className="mt-0.5 text-[11.5px] leading-snug text-[#42424a] line-clamp-2">
+              <p className="mt-1 text-[13.5px] leading-snug text-[#42424a] line-clamp-2">
                 {activity.summary}
               </p>
             </div>
@@ -56,7 +56,7 @@ export async function CountryGrid() {
         >
           <Link
             href={`/countries/${country.code}`}
-            className="group flex h-full items-center gap-2.5 rounded-2xl border border-black/[0.07] bg-white p-2.5 sm:p-3 hover-lift"
+            className="group flex h-full items-center gap-3 rounded-[20px] border border-black/[0.08] bg-white p-3 sm:p-3.5 hover-lift"
           >
             <span
               aria-hidden="true"
@@ -65,10 +65,10 @@ export async function CountryGrid() {
               <CountryFlag code={country.code} size="sm" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[13.5px] font-semibold text-[#141416] truncate">
+              <span className="block text-[15px] font-semibold text-[#141416] truncate">
                 {country.name}
               </span>
-              <span className="block text-[11px] text-[#71717a] truncate">
+              <span className="block text-[12.5px] text-[#71717a] truncate">
                 {byCountry[country.code] ?? 0} local sites
               </span>
             </span>

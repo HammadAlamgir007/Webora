@@ -53,23 +53,23 @@ export default function SourcesPage() {
         website.
       </p>
 
-      <ul className="space-y-3">
+      <ul className="space-y-3.5">
         {SOURCES.map((source) => (
-          <li key={source.name} className="rounded-[20px] border border-black/[0.07] bg-white p-5">
-            <h2 className="text-headline-md text-[#141416] mb-1">
+          <li key={source.name} className="ds-card p-5 sm:p-6">
+            <h2 className="text-headline-md text-[#171717] mb-1.5">
               {source.href ? (
-                <a href={source.href} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                <a href={source.href} target="_blank" rel="noopener noreferrer" className="hover:text-[#0D9488] hover:underline transition-colors">
                   {source.name}
                 </a>
               ) : (
                 source.name
               )}
             </h2>
-            <p className="text-body-sm text-[#42424a]">{source.use}</p>
+            <p className="text-body-sm text-[#404040]">{source.use}</p>
             {source.licence && (
-              <p className="text-body-sm text-[#71717a] mt-1">
+              <p className="text-body-sm text-[#737373] mt-1.5">
                 Licence:{" "}
-                <a href={source.licence.href} target="_blank" rel="noopener noreferrer" className="underline">
+                <a href={source.licence.href} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#171717]">
                   {source.licence.name}
                 </a>
               </p>

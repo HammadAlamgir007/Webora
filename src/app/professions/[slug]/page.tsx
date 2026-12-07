@@ -127,6 +127,22 @@ export default async function ProfessionDetailPage({
         <p className="text-[14px] text-[#42424a] max-w-3xl leading-snug">
           {prof.description}
         </p>
+        {prof.slug === "developers" && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Link
+              href="/dev"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1D1D1F] text-white text-[12px] font-semibold hover:bg-black transition-colors"
+            >
+              Open 15-category Development &amp; Engineering Hub (240+ tools) →
+            </Link>
+            <Link
+              href="/utilities"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F0FDFA] border border-[#0D9488]/30 text-[12px] font-semibold text-[#0F766E] hover:bg-[#CCFBF1] transition-colors"
+            >
+              Launch local dev utilities (JSON, JWT, Regex, cURL) →
+            </Link>
+          </div>
+        )}
       </header>
 
       <Suspense fallback={<div className="h-48 animate-pulse rounded-2xl bg-[#faf9f7]" />}>

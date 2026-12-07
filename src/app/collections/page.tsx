@@ -65,7 +65,7 @@ export default function CollectionsPage() {
   }, [activeFilter]);
 
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-2 text-label-md text-neutral-500 mb-3">
@@ -110,7 +110,7 @@ export default function CollectionsPage() {
       </div>
 
       {/* Featured Stack Hero: Sovereign Developer Toolkit */}
-      <section className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E5E5EA] shadow-[0_2px_12px_rgba(0,0,0,0.03)] mb-6">
+      <section className="ds-panel p-5 sm:p-7 mb-6">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-4">
           <div className="max-w-2xl">
             <div className="flex flex-wrap items-center gap-2.5 mb-3">

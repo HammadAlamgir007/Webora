@@ -23,6 +23,10 @@ export const WIKIDATA_TYPES = {
   Q193424: { label: "word processor", activity: "documents" },
   Q80006: { label: "spreadsheet", activity: "documents" },
   Q752783: { label: "online game", activity: "games" },
+  Q17232649: { label: "news website", activity: "fun" },
+  Q11032: { label: "daily newspaper", activity: "fun" },
+  Q1762059: { label: "web search engine", activity: "privacy" },
+  Q13433827: { label: "online encyclopedia", activity: "learning" },
 };
 
 const buildSparql = (type, limit = 450) => `

@@ -46,8 +46,8 @@ export default function PhasesPage() {
               <span className="text-neutral-300">/</span>
               <span className="text-[#0F766E] font-semibold">Phase Ledger</span>
             </nav>
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-label-caps uppercase tracking-wider text-[#414753] shadow-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-label-caps uppercase tracking-wider text-[#404040] shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
               {liveCount} of {PHASES.length} phases live
             </span>
           </div>
@@ -62,22 +62,22 @@ export default function PhasesPage() {
               expansion into comparison, learning, and zero-upload utilities.
               Every phase is live and linked below.
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/search"
-                className="apple-press inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-label-md font-medium hover:bg-black shadow-sm"
+                className="ds-btn-primary px-5 py-2.5 text-[14px]"
               >
-                Explore the index <ArrowRight className="w-4 h-4" />
+                Explore the index <ArrowRight className="w-4 h-4 arrow-slide" />
               </Link>
               <Link
                 href="/compare"
-                className="apple-press inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-black/[0.08] text-[#1D1D1F] text-label-md font-medium hover:bg-[#F5F5F7]"
+                className="ds-btn-secondary px-5 py-2.5 text-[14px]"
               >
                 Compare tools
               </Link>
               <Link
                 href="/submit"
-                className="apple-press inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-black/[0.08] text-[#1D1D1F] text-label-md font-medium hover:bg-[#F5F5F7]"
+                className="ds-btn-secondary px-5 py-2.5 text-[14px]"
               >
                 Nominate an entry
               </Link>

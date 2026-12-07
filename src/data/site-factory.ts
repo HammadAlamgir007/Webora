@@ -4,6 +4,7 @@ export interface MinimalSiteInput {
   url: string;
   name?: string;
   slug?: string;
+  domain?: string;
   categorySlug: string;
   categoryName: string;
   subcategory: string;
@@ -21,6 +22,18 @@ export interface MinimalSiteInput {
   recentlyAdded?: string;
   alternatives?: string[];
   collections?: string[];
+  extraCategorySlugs?: string[];
+  devCategories?: string[];
+  devSubcategories?: Record<string, string[]>;
+  languages?: string[];
+  frameworks?: string[];
+  hostingMode?: WebsiteItem["hostingMode"];
+  experienceLevel?: WebsiteItem["experienceLevel"];
+  docsUrl?: string;
+  repoUrl?: string;
+  packageRegistry?: string;
+  isOpenSource?: boolean;
+  isRecentlyUpdated?: boolean;
   professions?: string[];
   useCases?: string[];
   pricingVerifiedAt?: string;
@@ -32,6 +45,32 @@ export interface MinimalSiteInput {
   confidenceScore?: number;
   editorialNotes?: string;
 }
+
+const CANONICAL_CATEGORY_NAMES: Record<string, string> = {
+  "ai-machine-intelligence": "AI Tools",
+  "developer-tooling": "Developer Tools",
+  "software-downloads": "Software & Downloads",
+  "design-typography": "Design & Creative",
+  "productivity-focus": "Productivity & Work",
+  "documents-knowledge": "Documents & PDF",
+  "everyday-micro-utilities": "Online Utilities",
+  "media-video-production": "Media & Streaming",
+  "education-learning": "Education & Books",
+  "business-ledger": "Business & Finance",
+  "privacy-encryption": "Privacy & Security",
+  "shopping-commerce": "Shopping & Stores",
+  "news-games-sports": "News, Games & Sports",
+};
+
+const TRACKING_PARAMS = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "fbclid",
+  "gclid",
+];
 
 const DEFAULT_BG_PALETTE = [
   "bg-[#0F766E]",
@@ -67,21 +106,34 @@ export function makeMinimalSite(input: MinimalSiteInput, index = 0): WebsiteItem
     ? input.url.trim()
     : `https://${input.url.trim()}`;
   const parsed = new URL(normalizedUrl);
-  const domain = parsed.hostname.toLowerCase().replace(/^www\./, "");
-  const name = input.name?.trim() || nameFromDomain(domain);
-  const slug = input.slug?.trim() || slugFromDomain(name) || slugFromDomain(domain);
+  for (const param of TRACKING_PARAMS) parsed.searchParams.delete(param);
+  const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+  const cleanPath = parsed.pathname.replace(/\/+$/, "");
+  const domain =
+    input.domain?.trim() ||
+    (cleanPath && cleanPath !== "" ? `${host}${cleanPath}` : host);
+  const name = input.name?.trim() || nameFromDomain(host);
+  const slug = input.slug?.trim() || slugFromDomain(name) || slugFromDomain(host);
+  const categoryName =
+    CANONICAL_CATEGORY_NAMES[input.categorySlug] ?? input.categoryName;
   const tagline =
     input.tagline?.trim() ||
-    `Official ${name} website in ${input.categoryName} (${domain}).`;
+    `Official ${name} website in ${categoryName} (${domain}).`;
   const description = input.description?.trim() || tagline;
-  const pricingModel = input.pricingModel ?? "Freemium";
+  const pricingModel = input.pricingModel ?? "Verify";
   const pricingBadge =
     input.pricingBadge?.trim() ||
     (pricingModel === "Free"
       ? "Free"
       : pricingModel === "Open Source"
         ? "Open Source"
-        : "Free / Web");
+        : pricingModel === "Freemium"
+          ? "Free + Paid"
+          : pricingModel === "Commercial"
+            ? "Paid"
+            : pricingModel === "One-time Buy"
+              ? "One-time Buy"
+              : "Verify on official site");
   const iconText =
     name
       .split(/\s+/)
@@ -98,11 +150,11 @@ export function makeMinimalSite(input: MinimalSiteInput, index = 0): WebsiteItem
     description,
     whyItMatters: [description],
     categorySlug: input.categorySlug,
-    categoryName: input.categoryName,
+    categoryName,
     subcategory: input.subcategory,
     pricingModel,
     pricingBadge,
-    platforms: input.platforms ?? ["Web"],
+    platforms: input.platforms ?? ["Unknown"],
     curatorScore: 8.8,
     isVerified: input.isVerified ?? true,
     isTrending: input.isTrending ?? false,
@@ -125,6 +177,18 @@ export function makeMinimalSite(input: MinimalSiteInput, index = 0): WebsiteItem
     pricingTiers: [],
     alternatives: input.alternatives ?? [],
     collections: input.collections ?? [],
+    extraCategorySlugs: input.extraCategorySlugs,
+    devCategories: input.devCategories,
+    devSubcategories: input.devSubcategories,
+    languages: input.languages,
+    frameworks: input.frameworks,
+    hostingMode: input.hostingMode,
+    experienceLevel: input.experienceLevel,
+    docsUrl: input.docsUrl,
+    repoUrl: input.repoUrl,
+    packageRegistry: input.packageRegistry,
+    isOpenSource: input.isOpenSource ?? pricingModel === "Open Source",
+    isRecentlyUpdated: input.isRecentlyUpdated,
     professions: input.professions,
     useCases: input.useCases,
     pricingVerifiedAt: input.pricingVerifiedAt,

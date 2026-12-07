@@ -2,13 +2,17 @@ import { AI_CATALOG_WEBSITES } from "./ai-tools-catalog";
 import { EXPANSION_WEBSITES } from "./webora-expansion";
 import { QUICK_CATALOG_WEBSITES } from "./quick-catalog";
 import { PRO_CATALOG_WEBSITES } from "./pro-catalog";
+import { DEV_CATALOG_WEBSITES } from "./dev-catalog";
+import { DEEP_CATEGORY_WEBSITES } from "./categories-deep-catalog";
+import { EXISTING_DEV_TOOL_OVERRIDES } from "./dev-toolkits";
 
 export type PricingModel =
   | "Free"
   | "Freemium"
   | "Open Source"
   | "One-time Buy"
-  | "Commercial";
+  | "Commercial"
+  | "Verify";
 
 export interface PricingTier {
   name: string;
@@ -77,6 +81,18 @@ export interface WebsiteItem {
   pricingTiers: PricingTier[];
   alternatives: string[];
   collections: string[];
+  extraCategorySlugs?: string[];
+  devCategories?: string[];
+  devSubcategories?: Record<string, string[]>;
+  languages?: string[];
+  frameworks?: string[];
+  hostingMode?: "Cloud" | "Self-hosted" | "Local" | "Cloud & Self-hosted" | "Hybrid";
+  experienceLevel?: "Beginner" | "Intermediate" | "Advanced" | "All Levels";
+  docsUrl?: string;
+  repoUrl?: string;
+  packageRegistry?: string;
+  isOpenSource?: boolean;
+  isRecentlyUpdated?: boolean;
   professions?: string[];
   useCases?: string[];
   pricingVerifiedAt?: string;
@@ -221,10 +237,20 @@ export const CATEGORIES: CategoryItem[] = [
       "All Dev Tools",
       "Code Editors & IDEs",
       "UI & Frontend Kits",
+      "Backend Frameworks",
       "API Clients",
-      "Project & Issue Tracking",
       "Databases & Auth",
+      "Developer Utilities",
+      "Site Diagnostics & Health",
+      "Testing & QA",
+      "DevOps & Cloud",
+      "SDKs & Registries",
+      "Project & Issue Tracking",
       "Terminals & CLI",
+      "Technical SEO",
+      "Search Performance",
+      "SEO Audits",
+      "Schema & Structured Data",
     ],
     evaluationCriteria: [
       {
@@ -2478,13 +2504,43 @@ const CORE_WEBSITES: WebsiteItem[] = [
   },
 ];
 
+function enrichWebsiteItem(item: WebsiteItem): WebsiteItem {
+  const override = EXISTING_DEV_TOOL_OVERRIDES[item.slug];
+  const isOpenSource = item.isOpenSource ?? item.pricingModel === "Open Source";
+  if (!override) {
+    return item.isOpenSource === undefined ? { ...item, isOpenSource } : item;
+  }
+  return {
+    ...item,
+    isOpenSource,
+    devCategories: item.devCategories ?? override.devCategories,
+    devSubcategories: item.devSubcategories ?? override.devSubcategories,
+    languages: item.languages ?? override.languages,
+    frameworks: item.frameworks ?? override.frameworks,
+    hostingMode: item.hostingMode ?? override.hostingMode,
+    experienceLevel: item.experienceLevel ?? override.experienceLevel,
+    docsUrl: item.docsUrl ?? override.docsUrl,
+    repoUrl: item.repoUrl ?? override.repoUrl,
+    packageRegistry: item.packageRegistry ?? override.packageRegistry,
+    sourceUrl: item.sourceUrl ?? override.sourceUrl,
+    pricingVerifiedAt: item.pricingVerifiedAt ?? override.pricingVerifiedAt,
+    featuresVerifiedAt: item.featuresVerifiedAt ?? override.featuresVerifiedAt,
+    useCases: override.useCases
+      ? Array.from(new Set([...(item.useCases ?? []), ...override.useCases]))
+      : item.useCases,
+    isRecentlyUpdated: item.isRecentlyUpdated ?? override.isRecentlyUpdated,
+  };
+}
+
 export const WEBSITES: WebsiteItem[] = [
   ...CORE_WEBSITES,
   ...AI_CATALOG_WEBSITES,
   ...EXPANSION_WEBSITES,
   ...QUICK_CATALOG_WEBSITES,
   ...PRO_CATALOG_WEBSITES,
-];
+  ...DEV_CATALOG_WEBSITES,
+  ...DEEP_CATEGORY_WEBSITES,
+].map(enrichWebsiteItem);
 
 export const CURATED_STACKS: StackItem[] = [
   {
@@ -2764,7 +2820,9 @@ export function getCategoryBySlug(slug: string): CategoryItem | undefined {
 }
 
 export function getWebsitesByCategory(categorySlug: string): WebsiteItem[] {
-  return WEBSITES.filter((w) => w.categorySlug === categorySlug);
+  return WEBSITES.filter(
+    (w) => w.categorySlug === categorySlug || w.extraCategorySlugs?.includes(categorySlug)
+  );
 }
 
 const TASK_SYNONYMS: Record<string, string[]> = {
@@ -2778,11 +2836,23 @@ const TASK_SYNONYMS: Record<string, string[]> = {
   clinical: ["uptodate", "merck", "medscape", "mdcalc", "cochrane", "bmj", "clinicaltrials"],
   samples: ["splice", "landr", "royalty-free"],
   distribute: ["distrokid", "tunecore", "spotify for artists", "soundcloud"],
-  security: ["portswigger", "tryhackme", "hack the box", "shodan", "urlscan", "haveibeenpwned"],
+  security: ["portswigger", "tryhackme", "hack the box", "shodan", "urlscan", "haveibeenpwned", "trivy", "snyk", "owasp"],
+  rest: ["postman", "bruno", "insomnia", "hoppscotch", "swagger", "openapi"],
+  api: ["postman", "bruno", "insomnia", "hoppscotch", "swagger", "k6", "mockoon"],
+  ssl: ["ssl labs", "crt.sh", "security headers", "tls", "https", "certificate"],
+  dns: ["dns checker", "mxtoolbox", "what's my dns", "nameserver", "spf", "dmarc"],
+  uptime: ["uptimerobot", "better stack", "httpstatus.io", "monitoring", "downtime"],
+  headers: ["security headers", "mozilla observatory", "csp", "hsts"],
+  exceptions: ["sentry", "bugsnag", "opentelemetry", "datadog", "error"],
+  sql: ["postgresql", "mysql", "dbeaver", "datagrip", "pgadmin", "db fiddle", "sqlformat"],
+  database: ["postgresql", "mongodb", "supabase", "neon", "dbeaver", "redis", "dbdiagram"],
+  jwt: ["jwt", "jwt.io", "auth0", "keycloak", "clerk"],
+  regex: ["regex101", "regular expression"],
+  curl: ["curlconverter", "postman", "bruno", "hoppscotch"],
 };
 
 const QUERY_FILLER = new Set(
-  "i want need to find check my for a an the online website websites tools tool".split(" ")
+  "i want need to find check my is are how do for a an the online website websites tools tool configured valid responding".split(" ")
 );
 
 export function searchWebsites(query: string): WebsiteItem[] {
@@ -2803,6 +2873,9 @@ export function searchWebsites(query: string): WebsiteItem[] {
       w.categoryName,
       w.subcategory,
       w.pricingModel,
+      ...(w.devCategories ?? []),
+      ...(w.languages ?? []),
+      ...(w.frameworks ?? []),
       ...(w.professions ?? []),
       ...(w.useCases ?? []),
       ...w.whyItMatters,

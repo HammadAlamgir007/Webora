@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ToolLogo } from "./ToolLogo";
+import { WebsiteCard } from "./WebsiteCard";
 import {
   ArrowUpRight,
   LayoutGrid,
@@ -101,8 +102,8 @@ export function DirectoryView() {
       </section>
 
       {/* Controls */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 pb-4">
-        <div className="bg-white rounded-[22px] border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-3 flex flex-col gap-3">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-5">
+        <div className="ds-panel p-4 flex flex-col gap-3.5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
               <button
@@ -132,13 +133,13 @@ export function DirectoryView() {
 
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 flex-shrink-0">
               <div className="relative w-full sm:w-auto sm:flex-1 lg:flex-none">
-                <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Filter the directory..."
-                  className="w-full lg:w-56 pl-9 pr-3 py-1.5 rounded-full bg-[#F9F9FB] border border-black/[0.05] text-body-sm text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white"
+                  className="ds-input w-full lg:w-60 pl-10 pr-3 py-2 text-[14.5px] placeholder:text-neutral-400"
                 />
               </div>
 
@@ -146,7 +147,7 @@ export function DirectoryView() {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortMode)}
-                  className="appearance-none pl-3 pr-8 py-1.5 rounded-full bg-[#F9F9FB] border border-black/[0.05] text-label-md text-[#1D1D1F] focus:outline-none cursor-pointer"
+                  className="ds-input appearance-none pl-3.5 pr-8 py-2 text-[14px] font-medium cursor-pointer"
                 >
                   <option value="name">A → Z</option>
                   <option value="score">Highest score</option>
@@ -183,11 +184,12 @@ export function DirectoryView() {
           </div>
 
           {/* Alphabet */}
-          <div className="flex flex-wrap items-center gap-1 pt-2 border-t border-black/[0.05]">
+          <div className="flex flex-wrap items-center gap-1 pt-3 border-t border-black/[0.06]">
             <button
               type="button"
+              data-sound="key"
               onClick={() => setLetter("All")}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold ${letter === "All"
+              className={`px-3 py-1.5 rounded-xl text-[12.5px] font-semibold cursor-pointer ${letter === "All"
                 ? "bg-[#0D9488] text-white"
                 : "text-neutral-500 hover:bg-[#F5F5F7]"
                 }`}
@@ -200,12 +202,13 @@ export function DirectoryView() {
                 <button
                   key={char}
                   type="button"
+                  data-sound="key"
                   disabled={!enabled}
                   onClick={() => setLetter(char)}
-                  className={`w-7 h-7 rounded-lg text-[11px] font-semibold transition-colors ${letter === char
-                    ? "bg-[#1D1D1F] text-white"
+                  className={`w-8 h-8 rounded-xl text-[12.5px] font-semibold transition-colors ${letter === char
+                    ? "bg-[#171717] text-white"
                     : enabled
-                      ? "text-[#414753] hover:bg-[#F5F5F7]"
+                      ? "text-[#404040] hover:bg-[#F5F5F7] cursor-pointer"
                       : "text-neutral-300 cursor-not-allowed"
                     }`}
                 >
@@ -216,16 +219,17 @@ export function DirectoryView() {
             {lettersWithEntries.has("#") && (
               <button
                 type="button"
+                data-sound="key"
                 onClick={() => setLetter("#")}
-                className={`w-7 h-7 rounded-lg text-[11px] font-semibold ${letter === "#"
-                  ? "bg-[#1D1D1F] text-white"
-                  : "text-[#414753] hover:bg-[#F5F5F7]"
+                className={`w-8 h-8 rounded-xl text-[12.5px] font-semibold cursor-pointer ${letter === "#"
+                  ? "bg-[#171717] text-white"
+                  : "text-[#404040] hover:bg-[#F5F5F7]"
                   }`}
               >
                 #
               </button>
             )}
-            <span className="ml-auto font-mono text-[10px] text-neutral-400">
+            <span className="ml-auto font-mono text-[12px] text-neutral-500">
               {filtered.length} shown
             </span>
           </div>
@@ -233,11 +237,11 @@ export function DirectoryView() {
       </section>
 
       {/* Entries */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 pb-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         {filtered.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#E5E5EA] p-6 text-center">
-            <Search className="w-5 h-5 text-neutral-300 mx-auto mb-2" />
-            <p className="text-body-md font-medium text-[#1D1D1F]">
+          <div className="ds-card p-8 text-center">
+            <Search className="w-6 h-6 text-neutral-300 mx-auto mb-2.5" />
+            <p className="text-body-md font-medium text-[#171717]">
               No entries match this combination
             </p>
             <p className="text-body-sm text-neutral-500 mt-1">
@@ -245,46 +249,46 @@ export function DirectoryView() {
             </p>
           </div>
         ) : view === "list" ? (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-5">
             {grouped.map(([groupLetter, sites]) => (
               <div key={groupLetter}>
-                <div className="flex items-center gap-2 mb-1.5">
-                  <span className="w-6 h-6 rounded-lg bg-[#1D1D1F] text-white text-[10.5px] font-semibold flex items-center justify-center">
+                <div className="flex items-center gap-2.5 mb-2">
+                  <span className="w-7 h-7 rounded-xl bg-[#171717] text-white text-[12px] font-semibold flex items-center justify-center">
                     {groupLetter}
                   </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">
+                  <span className="font-mono text-[12px] uppercase tracking-wider text-neutral-500">
                     {sites.length} {sites.length === 1 ? "entry" : "entries"}
                   </span>
                   <span className="flex-1 h-px bg-black/[0.06]" />
                 </div>
-                <div className="bg-white rounded-2xl border border-[#E5E5EA] overflow-hidden divide-y divide-black/[0.04]">
+                <div className="bg-white rounded-[20px] border border-black/[0.08] shadow-[var(--shadow-subtle)] overflow-hidden divide-y divide-black/[0.05]">
                   {sites.map((site) => (
                     <Link
                       key={site.slug}
                       href={`/website/${site.slug}`}
-                      className="flex items-center gap-2.5 px-3 py-2 hover:bg-[#F9F9FB] transition-colors group"
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-[#FAFAF9] transition-colors group"
                     >
                       <ToolLogo site={site} size="xs" verified={site.isVerified} />
                       <span className="min-w-0 flex-1">
-                        <span className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-[13px] font-semibold text-[#1D1D1F] group-hover:text-[#0D9488] transition-colors">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <span className="text-[15px] font-semibold text-[#171717] group-hover:text-[#0D9488] transition-colors">
                             {site.name}
                           </span>
-                          <span className="font-mono text-[10px] text-neutral-400">
+                          <span className="font-mono text-[12px] text-neutral-400">
                             {site.domain}
                           </span>
                         </span>
-                        <span className="block text-[10.5px] text-neutral-500 truncate">
+                        <span className="block text-[13px] text-neutral-500 truncate">
                           {site.subcategory} · {site.categoryName}
                         </span>
                       </span>
-                      <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-[#F5F5F7] text-[10px] font-medium text-[#414753] flex-shrink-0">
+                      <span className="hidden sm:inline-flex px-2.5 py-0.5 rounded-full bg-[#F5F5F7] text-[12px] font-medium text-[#404040] flex-shrink-0">
                         {site.pricingBadge}
                       </span>
-                      <span className="font-mono text-[11px] font-semibold text-[#1D1D1F] w-7 text-right flex-shrink-0">
+                      <span className="font-mono text-[13px] font-semibold text-[#171717] w-8 text-right flex-shrink-0">
                         {site.curatorScore.toFixed(1)}
                       </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-neutral-300 group-hover:text-[#0D9488] flex-shrink-0" />
+                      <ArrowUpRight className="w-4 h-4 text-neutral-300 group-hover:text-[#0D9488] flex-shrink-0" />
                     </Link>
                   ))}
                 </div>
@@ -292,43 +296,9 @@ export function DirectoryView() {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
-            {filtered.map((site) => (
-              <Link
-                key={site.slug}
-                href={`/website/${site.slug}`}
-                className="flex flex-col justify-between gap-2 bg-white rounded-2xl border border-[#E5E5EA] p-3 hover:shadow-[0_6px_18px_rgba(0,0,0,0.05)] transition-shadow group"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <ToolLogo site={site} size="sm" verified={site.isVerified} />
-                      <div className="min-w-0">
-                        <h3 className="text-[14px] font-semibold leading-snug text-[#1D1D1F] group-hover:text-[#0D9488] transition-colors truncate">
-                          {site.name}
-                        </h3>
-                        <p className="text-[10.5px] text-neutral-400 font-mono truncate">
-                          {site.domain}
-                        </p>
-                      </div>
-                    </div>
-                    <span className="font-mono text-[11px] font-semibold text-[#0D9488] shrink-0">
-                      {site.curatorScore.toFixed(1)}
-                    </span>
-                  </div>
-                  <p className="text-[12px] text-[#414753] leading-snug line-clamp-2">
-                    {site.tagline}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between pt-1.5 border-t border-black/[0.05]">
-                  <span className="text-[10px] uppercase tracking-wider text-neutral-400 truncate">
-                    {site.subcategory}
-                  </span>
-                  <span className="text-[10px] text-neutral-500 shrink-0">
-                    {site.pricingBadge}
-                  </span>
-                </div>
-              </Link>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-3.5">
+            {filtered.map((site, idx) => (
+              <WebsiteCard key={site.slug} tool={site} index={idx} showScore />
             ))}
           </div>
         )}

@@ -33,7 +33,13 @@ function canWriteLocal(request: NextRequest): boolean {
   return request.headers.get("x-admin-token") === configuredToken;
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  if (!canWriteLocal(request)) {
+    return NextResponse.json(
+      { error: "Admin access requires ADMIN_TOKEN outside local development." },
+      { status: 403 }
+    );
+  }
   const submissions = readJson<LocalSubmission[]>(SUBMISSIONS_PATH, []);
   const moderation = readJson<{ hidden: string[] }>(MODERATION_PATH, { hidden: [] });
   const report = readJson<Record<string, unknown> | null>(REPORT_PATH, null);

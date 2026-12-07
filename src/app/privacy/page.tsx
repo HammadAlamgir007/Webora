@@ -17,19 +17,19 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="max-w-3xl mx-auto px-5 md:px-8 py-14">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
       <p className="text-label-caps uppercase text-[#0F766E] mb-2">
         Siftly Legal &amp; Transparency
       </p>
-      <h1 className="text-display-hero text-[#141416] mb-5">Privacy Policy</h1>
-      <p className="text-body-lg text-[#42424a] mb-8">
+      <h1 className="text-display-hero text-[#171717] mb-4">Privacy Policy</h1>
+      <p className="text-body-lg text-[#52525b] mb-8">
         Effective December 2026. Siftly is designed so you can search, filter,
         compare, and save websites without creating an account.
       </p>
 
-      <div className="space-y-7 text-body-md text-[#42424a]">
+      <div className="ds-panel p-6 sm:p-8 space-y-7 text-body-md text-[#404040]">
         <section>
-          <h2 className="text-headline-md text-[#141416] mb-2">
+          <h2 className="text-headline-md text-[#171717] mb-2">
             1. Local Browser Storage
           </h2>
           <p>
@@ -41,12 +41,12 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-headline-md text-[#141416] mb-2">
+          <h2 className="text-headline-md text-[#171717] mb-2">
             2. Website Submissions
           </h2>
           <p>
             When you submit a website via{" "}
-            <Link href="/submit" className="text-[#0D9488] underline">
+            <Link href="/submit" className="text-[#0D9488] underline font-medium">
               /submit
             </Link>
             , we collect the website name, URL, description, category, and
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-headline-md text-[#141416] mb-2">
+          <h2 className="text-headline-md text-[#171717] mb-2">
             3. External Links &amp; Favicons
           </h2>
           <p>
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-headline-md text-[#141416] mb-2">
+          <h2 className="text-headline-md text-[#171717] mb-2">
             4. Advertising &amp; Sponsored Placements
           </h2>
           <p>

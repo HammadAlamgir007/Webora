@@ -228,6 +228,12 @@ function checkListings(rep) {
   const proCatalog = existsSync("src/data/pro-catalog.ts")
     ? readFileSync("src/data/pro-catalog.ts", "utf8")
     : "";
+  const devCatalog = existsSync("src/data/dev-catalog.ts")
+    ? readFileSync("src/data/dev-catalog.ts", "utf8")
+    : "";
+  const deepCatalog = existsSync("src/data/categories-deep-catalog.ts")
+    ? readFileSync("src/data/categories-deep-catalog.ts", "utf8")
+    : "";
 
   const toolSources = [
     { name: "CORE_WEBSITES", text: coreOnly },
@@ -235,6 +241,8 @@ function checkListings(rep) {
     { name: "EXPANSION_WEBSITES", text: expansion },
     ...(quickCatalog ? [{ name: "QUICK_CATALOG_WEBSITES", text: quickCatalog }] : []),
     ...(proCatalog ? [{ name: "PRO_CATALOG_WEBSITES", text: proCatalog }] : []),
+    ...(devCatalog ? [{ name: "DEV_CATALOG_WEBSITES", text: devCatalog }] : []),
+    ...(deepCatalog ? [{ name: "DEEP_CATEGORY_WEBSITES", text: deepCatalog }] : []),
   ];
 
   const seenSlugs = new Map();

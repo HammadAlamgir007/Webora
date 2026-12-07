@@ -11,6 +11,7 @@ export interface Listing {
   domain: string;
   url: string;
   summary: string;
+  iconUrl?: string;
   cost?: Cost;
   downloads?: Place["downloads"];
   offers: string[];

@@ -20,7 +20,7 @@ export function PlaceCard({
   return (
     <article
       style={{ "--enter-delay": `${Math.min(index, 8) * 25}ms` } as React.CSSProperties}
-      className="animate-card-enter flex h-full flex-col justify-between gap-2 rounded-2xl border border-black/[0.07] bg-white p-3 sm:p-3.5 hover-lift"
+      className="animate-card-enter flex h-full flex-col justify-between gap-2.5 rounded-[20px] border border-black/[0.08] bg-white p-4 hover-lift"
     >
       <div className="space-y-2">
         <div className="flex items-start gap-2.5">
@@ -28,6 +28,7 @@ export function PlaceCard({
             site={{
               name: place.name,
               domain: place.domain,
+              iconUrl: place.iconUrl,
               iconBg: "bg-[#F0FDFA]",
               iconText: place.name.charAt(0).toUpperCase(),
               iconTextColor: "text-[#0F766E]",
@@ -36,28 +37,28 @@ export function PlaceCard({
             verified={place.verified}
           />
           <div className="min-w-0 flex-1">
-            <h3 className="text-[14.5px] font-semibold leading-snug tracking-[-0.015em] text-[#141416] truncate">
+            <h3 className="text-[16px] font-semibold leading-snug tracking-[-0.015em] text-[#141416] truncate">
               {place.name}
             </h3>
-            <p className="text-[11px] font-mono text-[#71717a] truncate">{place.domain}</p>
+            <p className="text-[12.5px] font-mono text-[#71717a] truncate">{place.domain}</p>
           </div>
           {place.cost && (
-            <span className="flex-shrink-0 px-2 py-0.5 rounded-full bg-[#f2f2f4] text-[10.5px] font-medium text-[#42424a]">
+            <span className="flex-shrink-0 px-2.5 py-0.5 rounded-full bg-[#f2f2f4] text-[12px] font-medium text-[#42424a]">
               {place.cost}
             </span>
           )}
         </div>
 
-        <p className="text-[12.5px] leading-snug text-[#42424a] line-clamp-2">
+        <p className="text-[14px] leading-relaxed text-[#42424a] line-clamp-2">
           {place.summary}
         </p>
 
         {visibleOffers.length > 0 && (
-          <ul className="flex flex-wrap gap-1">
+          <ul className="flex flex-wrap gap-1.5">
             {visibleOffers.map((offer) => (
               <li
                 key={offer}
-                className="px-2 py-0.5 rounded-full bg-[#F0FDFA] text-[10.5px] text-[#0F766E]"
+                className="px-2.5 py-0.5 rounded-full bg-[#F0FDFA] text-[12px] text-[#0F766E]"
               >
                 {offer}
               </li>
@@ -66,7 +67,7 @@ export function PlaceCard({
         )}
 
         {hasMetaLine && (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-[#55555e]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12.5px] text-[#55555e]">
             {availability && (
               <span className="inline-flex items-center gap-1">
                 <MapPin className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
@@ -85,11 +86,11 @@ export function PlaceCard({
 
       <div className="pt-2 border-t border-black/[0.05] flex items-center justify-between gap-2">
         {isUnchecked ? (
-          <span className="px-2 py-0.5 rounded-full bg-[#fff1e8] text-[10px] font-medium text-[#9b3f00]">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#fff1e8] text-[11.5px] font-medium text-[#9b3f00]">
             Not yet checked
           </span>
         ) : (
-          <span className="text-[10.5px] font-mono text-[#71717a] truncate">
+          <span className="text-[12px] font-mono text-[#71717a] truncate">
             Official link
           </span>
         )}
@@ -97,7 +98,7 @@ export function PlaceCard({
           href={place.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group apple-press inline-flex items-center gap-1 text-[12px] font-semibold text-[#0D9488] hover:underline shrink-0"
+          className="group apple-press inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#0D9488] hover:underline shrink-0"
         >
           Visit site
           <ArrowUpRight className="w-3.5 h-3.5 arrow-lift" aria-hidden="true" />
@@ -124,7 +125,7 @@ export function PlaceGrid({ places }: { places: Listing[] }) {
 
 export function UncheckedNote() {
   return (
-    <p className="text-[12px] text-[#71717a]">
+    <p className="text-[13.5px] text-[#71717a]">
       First-draft details, not yet checked on each site. Confirm price and
       availability on the official website.
     </p>

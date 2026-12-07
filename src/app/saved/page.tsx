@@ -2,11 +2,11 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Bookmark, Clock } from "lucide-react";
+import { ArrowRight, Bookmark, Clock } from "lucide-react";
 import { getWebsiteBySlug, type WebsiteItem } from "@/data/webora-data";
 import { useRecentSlugs, useSavedSlugs } from "@/lib/engagement";
 import { ToolLogo } from "@/components/ToolLogo";
-import { BookmarkButton } from "@/components/BookmarkButton";
+import { WebsiteCard } from "@/components/WebsiteCard";
 
 function resolveList(slugs: string[]): WebsiteItem[] {
   return slugs
@@ -80,55 +80,10 @@ export default function SavedPage() {
             </Link>
           </div>
         ) : (
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
             {savedTools.map((tool, idx) => (
-              <li
-                key={tool.slug}
-                style={{ "--enter-delay": `${Math.min(idx, 8) * 30}ms` } as React.CSSProperties}
-                className="animate-card-enter flex flex-col justify-between gap-2 rounded-2xl border border-black/[0.07] bg-white p-3 sm:p-3.5 hover-lift"
-              >
-                <div className="space-y-1.5">
-                  <div className="flex items-start justify-between gap-2">
-                    <Link
-                      href={`/website/${tool.slug}`}
-                      className="flex items-center gap-2.5 min-w-0 group"
-                    >
-                      <ToolLogo site={tool} size="sm" verified={tool.isVerified} />
-                      <div className="min-w-0">
-                        <h3 className="text-[14.5px] font-semibold leading-snug text-[#141416] group-hover:text-[#0D9488] truncate">
-                          {tool.name}
-                        </h3>
-                        <p className="text-[10.5px] font-mono text-[#71717a] truncate">
-                          {tool.domain}
-                        </p>
-                      </div>
-                    </Link>
-                    <BookmarkButton slug={tool.slug} name={tool.name} />
-                  </div>
-                  <p className="text-[12px] leading-snug text-[#42424a] line-clamp-2">
-                    {tool.tagline}
-                  </p>
-                </div>
-
-                <div className="pt-2 border-t border-black/[0.05] flex items-center justify-between text-[11.5px]">
-                  <span className="text-[#55555e] truncate">{tool.categoryName}</span>
-                  <div className="flex items-center gap-2.5">
-                    <Link
-                      href={`/website/${tool.slug}`}
-                      className="font-semibold text-[#0D9488] hover:underline"
-                    >
-                      Details
-                    </Link>
-                    <a
-                      href={tool.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5 font-semibold text-[#141416] hover:text-[#0D9488]"
-                    >
-                      Visit <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
+              <li key={tool.slug}>
+                <WebsiteCard tool={tool} index={idx} footerLeft={tool.categoryName} />
               </li>
             ))}
           </ul>

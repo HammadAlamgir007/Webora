@@ -37,34 +37,37 @@ export function WebsiteDetailActions({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2.5">
       <a
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        className="apple-press inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#1D1D1F] text-white text-label-md font-medium hover:bg-black shadow-sm"
+        data-sound="launch"
+        className="ds-btn-primary px-5 py-2.5 text-[14px]"
       >
         <span>Visit Official Website</span>
-        <ArrowUpRight className="w-3.5 h-3.5" />
+        <ArrowUpRight className="w-4 h-4 arrow-lift" />
       </a>
       <button
         type="button"
+        data-sound={saved ? "remove" : "pop"}
         onClick={() => toggleSavedSlug(slug)}
         aria-pressed={saved}
-        className={`apple-press inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border text-label-md font-medium cursor-pointer transition-colors ${
+        className={`apple-press inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-[14px] font-medium cursor-pointer transition-colors ${
           saved
             ? "bg-[#0D9488]/10 border-[#0D9488]/30 text-[#0F766E]"
-            : "bg-white border-black/[0.1] text-[#1D1D1F] hover:bg-[#F5F5F7]"
+            : "bg-white border-black/[0.1] text-[#171717] hover:bg-[#F5F5F7]"
         }`}
       >
-        <Bookmark className="w-3.5 h-3.5" fill={saved ? "currentColor" : "none"} />
+        <Bookmark className="w-4 h-4" fill={saved ? "currentColor" : "none"} />
         <span>{saved ? "Saved" : "Save"}</span>
       </button>
       <button
         type="button"
+        data-sound="copy"
         onClick={handleShare}
         aria-label={`Share ${name}`}
-        className="apple-press p-2.5 rounded-full bg-white border border-black/[0.1] text-[#1D1D1F] hover:bg-[#F5F5F7] cursor-pointer"
+        className="apple-press p-2.5 rounded-xl bg-white border border-black/[0.1] text-[#171717] hover:bg-[#F5F5F7] cursor-pointer"
       >
         {copied ? (
           <Check className="w-4 h-4 text-emerald-600" />

@@ -12,8 +12,8 @@ export const GITHUB_RAW_PATH = "data/raw/github/repos.json";
 export const GITHUB_TOPICS = {
   "developer-tools": { activities: ["coding"], categories: ["developer-tooling"] },
   "online-ide": { activities: ["coding"], categories: ["developer-tooling"] },
-  productivity: { activities: ["documents"], categories: ["time-focus"] },
-  cybersecurity: { activities: ["privacy"], categories: ["security-privacy"] },
+  productivity: { activities: ["documents"], categories: ["productivity-focus"] },
+  cybersecurity: { activities: ["privacy"], categories: ["privacy-encryption"] },
   learning: { activities: ["learning"], categories: ["education-learning"] },
   "design-tools": { activities: [], categories: ["design-typography"] },
   "open-source": { activities: ["coding"], categories: ["developer-tooling"] },

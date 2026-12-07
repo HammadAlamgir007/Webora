@@ -2,6 +2,9 @@
 
 import React, { useState } from "react";
 import { BadgeCheck } from "lucide-react";
+import localIcons from "@/data/local-icons.json";
+
+const LOCAL_ICON_MAP = localIcons as Record<string, string>;
 
 const SIZE_CONFIG = {
   xs: { box: "w-7 h-7 rounded-lg text-[10px]", img: "w-5 h-5", px: 64 },
@@ -24,6 +27,7 @@ export function ToolLogo({
   site: {
     name: string;
     domain?: string;
+    iconUrl?: string;
     iconBg: string;
     iconText: string;
     iconTextColor?: string;
@@ -32,27 +36,40 @@ export function ToolLogo({
   verified?: boolean;
   className?: string;
 }) {
-  const [prevDomain, setPrevDomain] = useState(site.domain);
-  const [stage, setStage] = useState<"google" | "ddg" | "monogram">(
-    site.domain ? "google" : "monogram"
-  );
-  if (prevDomain !== site.domain) {
-    setPrevDomain(site.domain);
-    setStage(site.domain ? "google" : "monogram");
+  const normalizedHost = site.domain
+    ? site.domain
+      .trim()
+      .toLowerCase()
+      .replace(/^https?:\/\//, "")
+      .split("/")[0]
+      .replace(/^www\./, "")
+    : "";
+  const localSrc = site.iconUrl || (normalizedHost ? LOCAL_ICON_MAP[normalizedHost] : undefined);
+  const initialStage = localSrc ? "local" : normalizedHost ? "google" : "monogram";
+
+  const [prevKey, setPrevKey] = useState(`${normalizedHost}:${localSrc ?? ""}`);
+  const [stage, setStage] = useState<"local" | "google" | "ddg" | "monogram">(initialStage);
+  if (prevKey !== `${normalizedHost}:${localSrc ?? ""}`) {
+    setPrevKey(`${normalizedHost}:${localSrc ?? ""}`);
+    setStage(initialStage);
   }
   const { box, img, px } = SIZE_CONFIG[size];
 
   const src =
-    stage === "google" && site.domain
-      ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(site.domain)}&sz=${px}`
-      : stage === "ddg" && site.domain
-        ? `https://icons.duckduckgo.com/ip3/${encodeURIComponent(site.domain)}.ico`
-        : null;
+    stage === "local" && localSrc
+      ? localSrc
+      : stage === "google" && normalizedHost
+        ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(normalizedHost)}&sz=${px}`
+        : stage === "ddg" && normalizedHost
+          ? `https://icons.duckduckgo.com/ip3/${encodeURIComponent(normalizedHost)}.ico`
+          : null;
 
   const advanceFallback = () => {
-    setStage((current) =>
-      current === "google" ? "ddg" : "monogram"
-    );
+    setStage((current) => {
+      if (current === "local") return normalizedHost ? "google" : "monogram";
+      if (current === "google") return "ddg";
+      return "monogram";
+    });
   };
 
   return (
@@ -68,8 +85,8 @@ export function ToolLogo({
             alt=""
             width={px}
             height={px}
-            loading="lazy"
-            decoding="async"
+            loading="eager"
+            decoding={stage === "local" ? "sync" : "async"}
             onError={advanceFallback}
             onLoad={(e) => {
               // Google S2 serves a 16x16 generic globe when no favicon exists.

@@ -225,7 +225,7 @@ const AI_SEEDS: AiToolSeed[] = [
   {
     slug: "github-copilot",
     name: "GitHub Copilot",
-    domain: "github.com",
+    domain: "github.com/features/copilot",
     url: "https://github.com/features/copilot",
     subcategory: "AI Coding & Agents",
     tagline:

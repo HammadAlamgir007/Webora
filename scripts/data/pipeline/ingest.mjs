@@ -23,6 +23,7 @@ import { collectCloudflareRadar } from "../sources/cloudflare-radar.mjs";
 import { collectOpenLibrary } from "../sources/open-library.mjs";
 import { collectOpenAlex } from "../sources/openalex.mjs";
 import { collectNcbi } from "../sources/ncbi.mjs";
+import { collectDevRegistries } from "../sources/dev-registries.mjs";
 import { loadMajesticRanks } from "../sources/majestic.mjs";
 import { isCommerciallyCleared } from "../sources/license-registry.mjs";
 import { mergeCandidates, normalizeSourceRecord } from "../normalize/normalize-listing.mjs";
@@ -40,6 +41,8 @@ function loadCuratedAndHidden() {
     "src/data/ai-tools-catalog.ts",
     "src/data/quick-catalog.ts",
     "src/data/pro-catalog.ts",
+    "src/data/dev-catalog.ts",
+    "src/data/categories-deep-catalog.ts",
   ]) {
     if (!existsSync(dataPath)) continue;
     const text = readFileSync(dataPath, "utf8");
@@ -108,6 +111,7 @@ export async function runIngestion({ fetchRemote = false } = {}) {
     ["open_library", () => collectOpenLibrary()],
     ["openalex", () => collectOpenAlex({ fetchRemote })],
     ["ncbi", () => collectNcbi({ fetchRemote })],
+    ["dev_registries", () => collectDevRegistries({ fetchRemote })],
   ];
 
   const adapterSummaries = [];

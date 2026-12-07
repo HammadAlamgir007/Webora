@@ -168,3 +168,19 @@ test("Schema.org JSON-LD extraction and profession assignment enrich candidates 
   });
   assert.ok(medTool.professions.includes("doctors-healthcare"));
 });
+
+test("Developer SDLC classification and package registry license review gating", () => {
+  const apiAndHealth = classifyCandidate({
+    name: "Postman & SSL Checker",
+    description: "REST API client with Spring Boot mock server, PostgreSQL migrations, and SSL certificate checks.",
+    tags: ["api-testing"],
+    activities: [],
+    categories: [],
+    sources: [{ name: "npm_registry", commercialUseAllowed: null, licenseReviewStatus: "pending" }],
+  });
+  assert.ok(apiAndHealth.devCategories.includes("api-development"));
+  assert.ok(apiAndHealth.devCategories.includes("backend-development"));
+  assert.ok(apiAndHealth.devCategories.includes("databases-data"));
+  assert.ok(apiAndHealth.devCategories.includes("website-health-diagnostics"));
+  assert.equal(isCommerciallyCleared(apiAndHealth.sources), false);
+});

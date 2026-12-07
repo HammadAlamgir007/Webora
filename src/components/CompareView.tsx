@@ -92,9 +92,10 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
             </div>
             <button
               type="button"
+              data-sound="copy"
               onClick={copyShareLink}
               disabled={selected.length === 0}
-              className="apple-press inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-black/[0.08] text-[#1D1D1F] text-label-md font-medium hover:bg-[#F5F5F7] disabled:opacity-40 disabled:cursor-not-allowed self-start"
+              className="ds-btn-secondary px-4 py-2.5 text-[14px] disabled:opacity-40 disabled:cursor-not-allowed self-start cursor-pointer"
             >
               {copied ? (
                 <>
@@ -111,8 +112,8 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
       </section>
 
       {/* Picker */}
-      <section className="max-w-7xl mx-auto px-5 md:px-8 pb-6">
-        <div className="bg-white rounded-[24px] border border-[#E5E5EA] shadow-[0_2px_8px_rgba(0,0,0,0.03)] p-4 md:p-5">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <div className="ds-panel p-5 md:p-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-label-caps uppercase tracking-wider text-neutral-400 mr-1">
@@ -129,6 +130,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                   </span>
                   <button
                     type="button"
+                    data-sound="remove"
                     onClick={() => toggle(site.slug)}
                     aria-label={`Remove ${site.name}`}
                     className="p-0.5 rounded-full text-neutral-400 hover:text-red-600 hover:bg-white"
@@ -154,7 +156,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search entries to add..."
-                className="w-full pl-9 pr-3 py-2 rounded-full bg-[#F9F9FB] border border-black/[0.05] text-body-sm text-[#1D1D1F] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/25 focus:bg-white"
+                className="ds-input w-full pl-9 pr-3 py-2 text-[14.5px] placeholder:text-neutral-400"
               />
             </div>
           </div>
@@ -174,6 +176,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                   <button
                     key={site.slug}
                     type="button"
+                    data-sound="pop"
                     onClick={() => toggle(site.slug)}
                     className="flex items-center gap-2.5 p-2 rounded-xl bg-[#F9F9FB] hover:bg-[#F5F5F7] border border-black/[0.03] text-left transition-colors group"
                   >
@@ -246,6 +249,7 @@ export function CompareView({ initialSlugs }: { initialSlugs: string[] }) {
                           </div>
                           <button
                             type="button"
+                            data-sound="remove"
                             onClick={() => toggle(site.slug)}
                             aria-label={`Remove ${site.name}`}
                             className="p-1 rounded-full text-neutral-300 hover:text-red-600 hover:bg-red-50"

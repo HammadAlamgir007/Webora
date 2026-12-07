@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   Bookmark,
+  ChevronDown,
   Menu,
   Plus,
   Search,
@@ -34,6 +35,19 @@ import {
 
 const NAV_LINKS = [
   {
+    href: "/categories",
+    label: "Categories",
+    match: (p: string) =>
+      p === "/categories" ||
+      (p.startsWith("/categories/") &&
+        !p.startsWith("/categories/ai-machine-intelligence")),
+  },
+  {
+    href: "/dev",
+    label: "Dev Toolkit",
+    match: (p: string) => p.startsWith("/dev"),
+  },
+  {
     href: "/professions",
     label: "Professions",
     match: (p: string) => p.startsWith("/professions"),
@@ -44,32 +58,84 @@ const NAV_LINKS = [
     match: (p: string) => p.startsWith("/categories/ai-machine-intelligence"),
   },
   {
+    href: "/utilities",
+    label: "Utilities",
+    match: (p: string) => p.startsWith("/utilities"),
+  },
+];
+
+const MORE_NAV_LINKS = [
+  {
     href: "/do",
     label: "Activities",
+    hint: "Browse by task & everyday workflows",
     match: (p: string) => p === "/do" || p.startsWith("/do/"),
   },
   {
     href: "/countries",
     label: "Countries",
+    hint: "Regional stores, media & catalogs",
     match: (p: string) => p.startsWith("/countries"),
   },
   {
     href: "/collections",
     label: "Collections",
+    hint: "Curated multi-tool editor stacks",
     match: (p: string) => p.startsWith("/collections"),
+  },
+  {
+    href: "/compare",
+    label: "Compare",
+    hint: "Side-by-side feature matrix",
+    match: (p: string) => p.startsWith("/compare"),
+  },
+  {
+    href: "/directory",
+    label: "A–Z Directory",
+    hint: "Browse all curated & open sites",
+    match: (p: string) => p.startsWith("/directory"),
   },
 ];
 
-/** Pages reached from the footer only, so nothing in the header repeats here. */
-const FOOTER_LINKS = [
-  { href: "/categories", label: "Categories" },
-  { href: "/directory", label: "A–Z Directory" },
-  { href: "/compare", label: "Compare" },
-  { href: "/utilities", label: "Quick utilities" },
-  { href: "/about", label: "About" },
-  { href: "/sources", label: "Data sources" },
+/** Multi-column footer directory structure. */
+const FOOTER_COLUMNS = [
+  {
+    heading: "Discover",
+    links: [
+      { href: "/categories", label: "Categories" },
+      { href: "/dev", label: "Dev Toolkit" },
+      { href: "/professions", label: "Professions" },
+      { href: "/categories/ai-machine-intelligence", label: "AI Tools" },
+      { href: "/utilities", label: "Local Utilities" },
+    ],
+  },
+  {
+    heading: "Explore",
+    links: [
+      { href: "/do", label: "Activities" },
+      { href: "/countries", label: "Countries" },
+      { href: "/collections", label: "Collections" },
+      { href: "/compare", label: "Compare Tools" },
+      { href: "/directory", label: "A–Z Directory" },
+    ],
+  },
+  {
+    heading: "Resources",
+    links: [
+      { href: "/submit", label: "Submit a Website" },
+      { href: "/saved", label: "Saved Bookmarks" },
+      { href: "/about", label: "About Siftly" },
+      { href: "/sources", label: "Data Sources" },
+      { href: "/phases", label: "Roadmap" },
+    ],
+  },
+];
+
+const FOOTER_LEGAL_LINKS = [
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
+  { href: "/sources", label: "Sources" },
+  { href: "/phases", label: "Roadmap" },
 ];
 
 export function WeboraShell({ children }: { children: React.ReactNode }) {
@@ -77,7 +143,17 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [commandOpen, setCommandOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const soundMuted = useSyncExternalStore(
     subscribeSoundState,
     isSoundMuted,
@@ -86,14 +162,46 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
   const savedCount = useSavedSlugs().length;
 
   useEffect(() => {
+    const VALID_VOICES = new Set<ClickSoundVoice>([
+      "tap",
+      "key",
+      "pop",
+      "remove",
+      "copy",
+      "launch",
+      "success",
+      "error",
+    ]);
+
     const resolveVoice = (el: Element): ClickSoundVoice | "none" => {
       const explicit = el.getAttribute("data-sound");
-      if (explicit === "none" || explicit === "tap" || explicit === "key" || explicit === "pop") {
-        return explicit;
+      if (explicit === "none") return "none";
+      if (explicit && VALID_VOICES.has(explicit as ClickSoundVoice)) {
+        return explicit as ClickSoundVoice;
       }
+
+      if (el.tagName === "A") {
+        const targetAttr = el.getAttribute("target");
+        const href = el.getAttribute("href") ?? "";
+        if (targetAttr === "_blank" || /^https?:\/\//i.test(href)) {
+          return "launch";
+        }
+      }
+
+      const ariaPressed = el.getAttribute("aria-pressed");
+      if (ariaPressed === "true") return "remove";
+      if (ariaPressed === "false") return "pop";
+
+      const ariaExpanded = el.getAttribute("aria-expanded");
+      if (ariaExpanded === "true") return "remove";
+
+      if (el.matches("input[type='checkbox'], input[type='radio']")) {
+        return (el as HTMLInputElement).checked ? "remove" : "pop";
+      }
+
       if (
         el.matches(
-          "input, select, label, [role='tab'], [role='option'], [role='switch']"
+          "header nav a, input, select, label, [role='tab'], [role='option'], [role='menuitem'], [role='switch']"
         )
       ) {
         return "key";
@@ -210,23 +318,27 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setCommandOpen((prev) => {
-          playToggleSound(!prev);
-          return !prev;
-        });
+        const nextOpen = !commandOpen;
+        playToggleSound(nextOpen);
+        setCommandOpen(nextOpen);
       } else if (e.key === "Escape") {
+        if (commandOpen || mobileMenuOpen || moreOpen) {
+          playToggleSound(false);
+        }
         setCommandOpen(false);
         setMobileMenuOpen(false);
+        setMoreOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [commandOpen, mobileMenuOpen, moreOpen]);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       setMobileMenuOpen(false);
       setCommandOpen(false);
+      setMoreOpen(false);
     });
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
@@ -261,48 +373,126 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
 
-      <header className="fixed top-0 inset-x-0 z-50 glass-strong border-b border-black/[0.06]">
-        <div className="h-16 sm:h-20 max-w-7xl mx-auto px-4 sm:px-5 md:px-8 flex items-center justify-between gap-2 sm:gap-4">
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${scrolled
+            ? "bg-white/92 backdrop-blur-xl border-b border-black/[0.08] shadow-[0_10px_30px_-16px_rgba(23,23,23,0.12)]"
+            : "bg-[#FAFAF9]/82 backdrop-blur-md border-b border-black/[0.045]"
+          }`}
+      >
+        <div className="h-16 sm:h-[74px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
           <Link
             href="/"
-            className="group flex items-center rounded-2xl focus-visible:outline-offset-4 shrink-0"
+            className="group flex items-center rounded-xl focus-visible:outline-offset-4 shrink-0"
             aria-label="Siftly home"
           >
             <WeboraLogo size="lg" />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+          <nav
+            className="hidden md:flex items-center gap-0.5 rounded-2xl bg-black/[0.035] border border-black/[0.055] p-1"
+            aria-label="Primary"
+          >
             {NAV_LINKS.map((item) => {
               const active = item.match(pathname);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-3.5 py-2 rounded-full text-[14px] font-medium transition-colors duration-300 ${
-                    active
-                      ? "text-[#141416] bg-black/[0.045]"
-                      : "text-[#55555e] hover:text-[#141416] hover:bg-black/[0.035]"
-                  }`}
+                  className={`relative whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl text-[14px] font-medium transition-all duration-200 ${active
+                      ? "text-[#171717] bg-white shadow-[0_1px_3px_rgba(23,23,23,0.08)]"
+                      : "text-[#52525b] hover:text-[#171717] hover:bg-white/65"
+                    }`}
                 >
                   {item.label}
-                  {active && (
-                    <span className="absolute left-1/2 -translate-x-1/2 -bottom-1.5 w-1 h-1 rounded-full bg-[#0D9488]" />
-                  )}
                 </Link>
               );
             })}
+
+            <div className="relative">
+              <button
+                type="button"
+                data-sound="key"
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl text-[14px] font-medium transition-all duration-200 cursor-pointer ${MORE_NAV_LINKS.some((m) => m.match(pathname)) || moreOpen
+                    ? "text-[#171717] bg-white shadow-[0_1px_3px_rgba(23,23,23,0.08)]"
+                    : "text-[#52525b] hover:text-[#171717] hover:bg-white/65"
+                  }`}
+              >
+                <span>Explore</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${moreOpen ? "rotate-180" : ""
+                    }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {moreOpen && (
+                <>
+                  <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => setMoreOpen(false)}
+                    aria-hidden="true"
+                  />
+                  <div
+                    role="menu"
+                    className="absolute right-0 mt-2.5 w-64 rounded-2xl bg-white/95 backdrop-blur-xl border border-black/[0.08] shadow-[0_16px_44px_rgba(0,0,0,0.12)] p-1.5 z-50 animate-dropdown-in"
+                  >
+                    {MORE_NAV_LINKS.map((sub) => {
+                      const subActive = sub.match(pathname);
+                      return (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          role="menuitem"
+                          onClick={() => setMoreOpen(false)}
+                          className={`flex items-start justify-between gap-2 px-3 py-2 rounded-xl transition-colors ${subActive
+                              ? "bg-[#F0FDFA] text-[#0F766E]"
+                              : "hover:bg-[#F5F5F7] text-[#141416]"
+                            }`}
+                        >
+                          <div className="min-w-0">
+                            <span className="block text-[14.5px] font-semibold">
+                              {sub.label}
+                            </span>
+                            <span className="block text-[12.5px] text-[#71717a] leading-snug">
+                              {sub.hint}
+                            </span>
+                          </div>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-[#71717a] shrink-0 mt-0.5" aria-hidden="true" />
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+            </div>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              data-sound="key"
+              onClick={() => setCommandOpen(true)}
+              aria-label="Search websites and tools (Ctrl+K)"
+              title="Search (Ctrl+K)"
+              className="apple-press hidden sm:inline-flex items-center gap-2 h-9.5 px-3 lg:px-3.5 rounded-xl border border-black/[0.09] bg-white text-[#52525b] hover:text-[#171717] hover:border-[#0D9488]/35 transition-colors cursor-pointer shadow-[0_1px_2px_rgba(23,23,23,0.04)]"
+            >
+              <Search className="w-4 h-4 text-[#0D9488]" aria-hidden="true" />
+              <span className="hidden lg:inline text-[13.5px] font-medium">Search</span>
+              <kbd className="hidden lg:inline px-1.5 py-0.5 rounded-md bg-black/[0.045] text-[11px] font-mono text-[#737373]">
+                ⌘K
+              </kbd>
+            </button>
             <Link
               href="/saved"
               aria-label={`Saved bookmarks (${savedCount})`}
               title="Saved bookmarks & history"
-              className={`apple-press relative inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border transition-colors ${
-                pathname === "/saved"
+              className={`apple-press relative inline-flex items-center justify-center w-10 h-10 sm:w-9.5 sm:h-9.5 rounded-xl border transition-colors ${pathname === "/saved"
                   ? "border-[#0D9488]/35 bg-[#F0FDFA] text-[#0F766E]"
-                  : "border-black/[0.08] bg-white text-[#42424a] hover:text-[#0F766E] hover:border-[#0D9488]/30"
-              }`}
+                  : "border-black/[0.09] bg-white text-[#52525b] hover:text-[#0F766E] hover:border-[#0D9488]/35"
+                }`}
             >
               <Bookmark className="w-4 h-4" aria-hidden="true" />
               {savedCount > 0 && (
@@ -319,11 +509,10 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
               aria-label={soundMuted ? "Unmute UI sounds" : "Mute UI sounds"}
               aria-pressed={soundMuted}
               title={soundMuted ? "Sounds muted — click to unmute" : "Sounds on — click to mute"}
-              className={`apple-press inline-flex items-center justify-center w-10 h-10 sm:w-9 sm:h-9 rounded-full border transition-colors cursor-pointer ${
-                soundMuted
-                  ? "border-black/[0.08] bg-white text-[#71717a] hover:text-[#141416]"
-                  : "border-[#0D9488]/25 bg-[#F0FDFA] text-[#0F766E] hover:bg-[#CCFBF1] animate-soft-glow"
-              }`}
+              className={`apple-press inline-flex items-center justify-center w-10 h-10 sm:w-9.5 sm:h-9.5 rounded-xl border transition-colors cursor-pointer ${soundMuted
+                  ? "border-black/[0.09] bg-white text-[#737373] hover:text-[#171717]"
+                  : "border-[#0D9488]/25 bg-[#F0FDFA] text-[#0F766E] hover:bg-[#CCFBF1]"
+                }`}
             >
               {soundMuted ? (
                 <VolumeX key="muted" className="w-4 h-4 animate-scale-pop" aria-hidden="true" />
@@ -334,7 +523,7 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
 
             <Link
               href="/submit"
-              className="apple-press hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[12px] font-semibold tracking-tight hover:from-[#115E59] hover:to-[#0F766E] shadow-[0_2px_10px_rgba(13,148,136,0.22)]"
+              className="ds-btn-primary hidden sm:inline-flex h-9.5 px-4 text-[13.5px] tracking-tight"
             >
               <Plus className="w-3.5 h-3.5" strokeWidth={2.4} />
               <span>Submit</span>
@@ -342,7 +531,11 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
 
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
+              data-sound="none"
+              onClick={() => {
+                playToggleSound(!mobileMenuOpen);
+                setMobileMenuOpen((v) => !v);
+              }}
               className="md:hidden p-2.5 rounded-full hover:bg-black/5 text-[#141416] transition-colors"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
@@ -365,7 +558,7 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                 setMobileMenuOpen(false);
                 setCommandOpen(true);
               }}
-              className="apple-press flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-black/[0.07] text-left text-[14px] text-[#71717a]"
+              className="apple-press flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-black/[0.07] text-left text-[15px] text-[#71717a]"
             >
               <Search className="w-4 h-4 text-[#0D9488]" /> Search websites &amp; tools…
             </button>
@@ -374,23 +567,21 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 href={item.href}
                 style={{ "--enter-delay": `${(idx + 1) * 35}ms` } as React.CSSProperties}
-                className="animate-card-enter apple-press flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[14px] font-medium text-[#141416]"
+                className="animate-card-enter apple-press flex items-center justify-between px-4 py-3 rounded-2xl bg-white border border-black/[0.06] text-[15.5px] font-medium text-[#141416]"
               >
                 <span>{item.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#71717a]" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 text-[#71717a]" aria-hidden="true" />
               </Link>
             ))}
             <div className="grid grid-cols-2 gap-2 pt-1">
               {[
-                { href: "/categories", label: "Categories" },
-                { href: "/directory", label: "A–Z Directory" },
-                { href: "/compare", label: "Compare" },
+                ...MORE_NAV_LINKS.map((m) => ({ href: m.href, label: m.label })),
                 { href: "/saved", label: `Saved (${savedCount})` },
               ].map((sub) => (
                 <Link
                   key={sub.href}
                   href={sub.href}
-                  className="apple-press px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/[0.06] text-[13px] font-medium text-[#42424a]"
+                  className="apple-press px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/[0.06] text-[14.5px] font-medium text-[#42424a]"
                 >
                   {sub.label}
                 </Link>
@@ -398,7 +589,7 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
             </div>
             <Link
               href="/submit"
-              className="apple-press mt-1 flex items-center justify-center gap-2 py-3.5 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[14px] font-semibold shadow-sm"
+              className="apple-press mt-1 flex items-center justify-center gap-2 py-3.5 rounded-full bg-gradient-to-r from-[#0F766E] to-[#0D9488] text-white text-[15px] font-semibold shadow-sm"
             >
               <Plus className="w-4 h-4" /> Submit a website
             </Link>
@@ -406,7 +597,7 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main id="main-content" className="relative isolate w-full pt-16 sm:pt-20 flex-1 bg-white">
+      <main id="main-content" className="relative isolate w-full pt-16 sm:pt-[74px] flex-1 bg-[#FAFAF9]">
         <Backdrop
           name={backdropForPath(pathname)}
           className="inset-x-0 top-0 h-[640px] bg-top backdrop-fade"
@@ -414,19 +605,94 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
         <PageTransition>{children}</PageTransition>
       </main>
 
-      <footer className="w-full bg-white border-t border-black/[0.07] py-6 px-3 sm:px-5 lg:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <Link href="/" className="inline-flex items-center group" aria-label="Siftly home">
-            <WeboraLogo size="md" />
-          </Link>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] text-[#55555e]">
-            {FOOTER_LINKS.map((item) => (
-              <Link key={item.href} href={item.href} className="hover:text-[#141416]">
-                {item.label}
+      <footer className="w-full bg-white border-t border-black/[0.08]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
+            {/* Brand summary & primary CTA */}
+            <div className="md:col-span-5 space-y-4">
+              <Link
+                href="/"
+                className="inline-flex items-center group"
+                aria-label="Siftly home"
+              >
+                <WeboraLogo size="md" />
               </Link>
-            ))}
-          </nav>
-          <p className="text-[11.5px] text-[#71717a]">© 2026 Siftly · The Internet, Curated.</p>
+              <p className="text-[15px] leading-relaxed text-[#52525b] max-w-sm">
+                Curated directory of useful websites, developer toolkits, AI
+                tools, and private browser utilities — direct official links
+                without paid rankings or ad-farm clutter.
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <Link
+                  href="/submit"
+                  className="ds-btn-primary px-4 py-2 text-[13.5px]"
+                >
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Submit a website</span>
+                </Link>
+                <Link
+                  href="/directory"
+                  className="ds-btn-secondary px-4 py-2 text-[13.5px]"
+                >
+                  Browse A–Z index
+                </Link>
+              </div>
+            </div>
+
+            {/* 3 Standard Navigation Columns */}
+            <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+              {FOOTER_COLUMNS.map((col) => (
+                <div key={col.heading}>
+                  <h2 className="text-[12.5px] font-semibold uppercase tracking-wider text-[#71717a] mb-3.5">
+                    {col.heading}
+                  </h2>
+                  <ul className="space-y-2.5">
+                    {col.links.map((item) => (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className="text-[14.5px] font-medium text-[#42424a] hover:text-[#0F766E] transition-colors"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="mt-10 pt-6 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-[13.5px] text-[#55555e]">
+              © 2026 Siftly · The Internet, Curated.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-[#55555e]">
+              {FOOTER_LEGAL_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="hover:text-[#141416] transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <button
+                type="button"
+                data-sound="none"
+                onClick={() => toggleSoundMuted()}
+                className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[#42424a] hover:text-[#0F766E] transition-colors cursor-pointer"
+              >
+                {soundMuted ? (
+                  <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />
+                ) : (
+                  <Volume2 className="w-3.5 h-3.5 text-[#0D9488]" aria-hidden="true" />
+                )}
+                <span>{soundMuted ? "Sounds: Muted" : "Sounds: On"}</span>
+              </button>
+            </div>
+          </div>
         </div>
       </footer>
 
@@ -434,7 +700,10 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
       {commandOpen && (
         <div
           className="fixed inset-0 z-[100] bg-black/25 backdrop-blur-md flex items-start justify-center pt-[6vh] sm:pt-[10vh] px-3 sm:px-4"
-          onClick={() => setCommandOpen(false)}
+          onClick={() => {
+            playToggleSound(false);
+            setCommandOpen(false);
+          }}
           role="dialog"
           aria-modal="true"
           aria-label="Search Siftly"
@@ -454,12 +723,16 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by task, name, or category…"
-                className="w-full bg-transparent text-[#141416] text-[15px] placeholder:text-[#a1a1aa] focus:outline-none"
+                className="w-full bg-transparent text-[#141416] text-[16px] placeholder:text-[#a1a1aa] focus:outline-none"
               />
               <button
                 type="button"
-                onClick={() => setCommandOpen(false)}
-                className="px-2 py-1 rounded-md bg-black/[0.05] text-[10px] font-mono text-[#71717a] hover:bg-black/[0.08]"
+                data-sound="none"
+                onClick={() => {
+                  playToggleSound(false);
+                  setCommandOpen(false);
+                }}
+                className="px-2.5 py-1 rounded-md bg-black/[0.05] text-[11.5px] font-mono text-[#71717a] hover:bg-black/[0.08] cursor-pointer"
               >
                 ESC
               </button>
@@ -472,8 +745,9 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={slug}
                       href={`/do/${slug}`}
+                      data-sound="pop"
                       onClick={() => setCommandOpen(false)}
-                      className="px-3 py-1.5 rounded-full bg-[#F0FDFA] text-[12px] font-semibold text-[#0F766E] hover:underline"
+                      className="px-3 py-1.5 rounded-full bg-[#F0FDFA] text-[13px] font-semibold text-[#0F766E] hover:underline"
                     >
                       {getActivity(slug)?.title} websites →
                     </Link>
@@ -489,6 +763,7 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                     <Link
                       key={site.slug}
                       href={`/website/${site.slug}`}
+                      data-sound="pop"
                       onClick={() => setCommandOpen(false)}
                       className="flex items-center justify-between px-3 py-2.5 rounded-2xl hover:bg-black/[0.04] transition-colors group"
                     >
@@ -496,25 +771,25 @@ export function WeboraShell({ children }: { children: React.ReactNode }) {
                         <ToolLogo site={site} size="sm" />
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-[13px] text-[#141416] truncate">
+                            <span className="font-medium text-[15px] text-[#141416] truncate">
                               {site.name}
                             </span>
-                            <span className="text-[10px] text-[#a1a1aa] font-mono">
+                            <span className="text-[12px] text-[#a1a1aa] font-mono">
                               {site.domain}
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#71717a] truncate">
+                          <p className="text-[13px] text-[#71717a] truncate">
                             {site.categoryName} · {site.pricingBadge}
                           </p>
                         </div>
                       </div>
-                      <span className="text-[11px] font-medium text-[#0D9488] opacity-70 group-hover:opacity-100 flex items-center gap-1 flex-shrink-0 ml-2">
-                        Open <ArrowUpRight className="w-3 h-3" />
+                      <span className="text-[13px] font-medium text-[#0D9488] opacity-70 group-hover:opacity-100 flex items-center gap-1 flex-shrink-0 ml-2">
+                        Open <ArrowUpRight className="w-3.5 h-3.5" />
                       </span>
                     </Link>
                   ))}
                   {results.length === 0 && (
-                    <p className="px-3 py-5 text-[13px] text-[#71717a]">
+                    <p className="px-3 py-5 text-[14.5px] text-[#71717a]">
                       No exact matches. Press Enter to search the full index.
                     </p>
                   )}

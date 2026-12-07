@@ -4,12 +4,12 @@ import type React from "react";
 export const metadata: Metadata = {
   title: "Submit a website",
   description:
-    "Submit a useful website, AI tool, or online resource to Siftly for human review and indexing.",
+    "Suggest a useful website, developer tool, or online resource to Siftly with a quick, free submission form.",
   alternates: { canonical: "/submit" },
   openGraph: {
     title: "Submit a website · Siftly",
     description:
-      "Submit a useful website or online tool to Siftly's editorial review queue.",
+      "Suggest a useful website or online tool to Siftly in under 30 seconds.",
     url: "/submit",
   },
 };

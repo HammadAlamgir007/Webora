@@ -9,29 +9,39 @@ export async function LandingHero() {
   const { total } = await listingStats();
 
   return (
-    // The negative margin lets the calm canvas run underneath the navigation.
-    <section className="relative isolate -mt-16 sm:-mt-20 flex min-h-[46svh] sm:min-h-[52svh] flex-col items-center justify-center bg-[#f6f5f2] px-3 sm:px-5 pb-7 sm:pb-9 pt-20 sm:pt-24 text-center border-b border-black/[0.05]">
-      <RotatingHeadline />
-      <p
-        className="animate-apple-fade-up mt-3 sm:mt-4 text-[14.5px] md:text-[15.5px] text-[#55555e] max-w-2xl"
-        style={{ animationDelay: "70ms" }}
-      >
-        Discover vetted websites, software, and research portals organized by
-        category, profession, and task — built for SEO specialists, doctors,
-        musicians, editors, and creators.
-      </p>
+    // Negative top margin extends the soft hero surface cleanly behind the translucent header.
+    <section className="relative isolate overflow-hidden hero-surface -mt-16 sm:-mt-[74px] flex min-h-[50svh] sm:min-h-[56svh] flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pb-14 sm:pb-18 pt-24 sm:pt-30 text-center">
+      {/* Subtle architectural curved glow & divider into the #FAFAF9 canvas */}
       <div
-        className="animate-apple-fade-up relative z-10 mt-4 sm:mt-5 w-full"
-        style={{ animationDelay: "130ms" }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 sm:h-12 overflow-hidden"
       >
+        <svg
+          viewBox="0 0 1440 56"
+          preserveAspectRatio="none"
+          className="w-full h-full fill-[#FAFAF9]"
+        >
+          <path d="M0,28 C360,56 1080,56 1440,28 L1440,56 L0,56 Z" />
+        </svg>
+      </div>
+
+      <div className="animate-apple-fade-up inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white/80 backdrop-blur-sm px-3.5 py-1 text-[13px] font-medium text-[#404040] mb-4 shadow-[0_1px_2px_rgba(23,23,23,0.04)]">
+        <span className="w-2 h-2 rounded-full bg-[#0D9488]" aria-hidden="true" />
+        <span>The Internet, Curated · Zero paid rankings</span>
+      </div>
+
+      <RotatingHeadline />
+      <p className="mt-3.5 sm:mt-4 text-[16.5px] md:text-[18px] leading-relaxed text-[#52525b] max-w-2xl">
+        Discover vetted websites, software, and research portals organized by
+        category, profession, and task — built for developers, SEO specialists,
+        doctors, creators, and everyday tasks.
+      </p>
+      <div className="relative z-10 mt-5 sm:mt-6 w-full">
         <HeroSearch />
       </div>
-      <p
-        className="animate-apple-fade-up mt-5 sm:mt-6 text-[12px] text-[#71717a]"
-        style={{ animationDelay: "190ms" }}
-      >
+      <p className="mt-5 sm:mt-6 text-[13.5px] font-medium text-[#737373]">
         {total} websites · {PROFESSIONS.length} professions · {ACTIVITIES.length}{" "}
-        activities · {COUNTRIES.length} countries · No paid rankings
+        activities · {COUNTRIES.length} countries
       </p>
     </section>
   );

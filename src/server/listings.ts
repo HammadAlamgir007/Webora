@@ -14,7 +14,10 @@ import { WEBSITES } from "@/data/webora-data";
 import { findPlaces, parseIntent } from "@/lib/intent";
 import moderation from "../../data/moderation.json";
 import openSeed from "../../data/seed/open-listings.json";
+import localIcons from "../data/local-icons.json";
 import { supabaseConfig, supabaseRequest } from "./supabase";
+
+const LOCAL_ICONS_BY_DOMAIN = localIcons as Record<string, string>;
 
 export const OPEN_PAGE_SIZE = 24;
 const FETCH_SIZE = 1000;
@@ -39,9 +42,11 @@ const LOCAL_CATEGORIES_BY_DOMAIN = new Map<string, string[]>(
   ])
 );
 
-function toListing({ cost, downloads, countries = [], status, ...row }: Row): Listing {
+function toListing({ cost, downloads, countries = [], status, iconUrl, ...row }: Row): Listing {
+  const cleanDomain = row.domain.replace(/^www\./, "").toLowerCase();
   return {
     ...row,
+    iconUrl: iconUrl ?? LOCAL_ICONS_BY_DOMAIN[cleanDomain],
     cost: cost ?? undefined,
     downloads: downloads ?? undefined,
     verified: status === "verified",
@@ -99,6 +104,7 @@ function fromFiles(): Row[] {
       domain: item.domain,
       url: item.url,
       summary: item.summary,
+      iconUrl: LOCAL_ICONS_BY_DOMAIN[dom],
       offers: [],
       activities: item.activities as ActivitySlug[],
       categories: "categories" in item && Array.isArray(item.categories) ? item.categories : [],

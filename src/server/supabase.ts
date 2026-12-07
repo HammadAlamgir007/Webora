@@ -18,13 +18,32 @@ export function supabaseConfig() {
   return { url, key };
 }
 
-export async function supabaseRequest(path: string, init: RequestInit = {}) {
+let lastReadFailureAt = 0;
+const READ_COOLDOWN_MS = 30_000;
+
+export async function supabaseRequest(
+  path: string,
+  init: RequestInit = {},
+  { timeoutMs }: { timeoutMs?: number } = {}
+) {
   const config = supabaseConfig();
   if (!config) throw new Error("Supabase is not configured");
-  return fetch(`${config.url}/rest/v1/${path}`, {
-    ...init,
-    // Publishable keys go in the apikey header only.
-    headers: { ...init.headers, apikey: config.key },
-    signal: AbortSignal.timeout(5_000),
-  });
+  const isRead = !init.method || init.method.toUpperCase() === "GET";
+  if (isRead && Date.now() - lastReadFailureAt < READ_COOLDOWN_MS) {
+    throw new Error("Supabase cooldown active (serving local data)");
+  }
+  const effectiveTimeout = timeoutMs ?? (isRead ? 1_500 : 5_000);
+  try {
+    const response = await fetch(`${config.url}/rest/v1/${path}`, {
+      ...init,
+      // Publishable keys go in the apikey header only.
+      headers: { ...init.headers, apikey: config.key },
+      signal: AbortSignal.timeout(effectiveTimeout),
+    });
+    if (isRead && response.ok) lastReadFailureAt = 0;
+    return response;
+  } catch (err) {
+    if (isRead) lastReadFailureAt = Date.now();
+    throw err;
+  }
 }

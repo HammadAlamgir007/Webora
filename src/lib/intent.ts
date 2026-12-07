@@ -21,7 +21,7 @@ export interface PlaceResults {
   skipped: string[];
 }
 
-const SHORT_TERMS = new Set(["ai", "tv", "ui", "os", "3d", "js", "go"]);
+const SHORT_TERMS = new Set(["ai", "tv", "ui", "os", "3d", "js", "go", "db", "qa", "sql", "css", "xml", "api"]);
 
 const FILLER = new Set(
   ("i am me my we want need to a an the some any find show for in on of and or with without " +

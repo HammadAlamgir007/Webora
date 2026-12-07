@@ -1,40 +1,64 @@
 @import "tailwindcss";
 
 :root {
+  /* Motion curves & durations */
   --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --apple-ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --background: #ffffff;
-  --foreground: #141416;
-  --ink: #141416;
-  --ink-soft: #42424a;
-  --muted: #71717a;
-  --hairline: rgba(20, 20, 22, 0.08);
-  --surface: #f6f6f7;
-  --surface-strong: #f0f0f2;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+
+  /* Core warm surface & ink tokens */
+  --background: #fafaf9;
+  --foreground: #171717;
+  --ink: #171717;
+  --ink-soft: #404040;
+  --muted: #737373;
+  --hairline: rgba(23, 23, 23, 0.08);
+  --border-subtle: rgba(23, 23, 23, 0.075);
+  --border-hover: rgba(13, 148, 136, 0.28);
+  --surface: #ffffff;
+  --surface-secondary: #f5f5f7;
+  --surface-warm: #f5f4f1;
+  --surface-strong: #ececef;
+
+  /* Brand accents (Webora identity preserved) */
   --brand: #0d9488;
   --brand-deep: #0f766e;
+  --brand-emerald: #064e3b;
   --brand-blue: #2563eb;
   --brand-orange: #f97316;
+
+  /* Radii & soft layered shadows */
+  --radius-input: 0.875rem;
+  --radius-button: 0.875rem;
+  --radius-card: 1.25rem;
+  --radius-panel: 1.625rem;
+  --shadow-subtle: 0 1px 2px rgba(23, 23, 23, 0.04), 0 4px 12px -4px rgba(23, 23, 23, 0.04);
+  --shadow-card: 0 1px 3px rgba(23, 23, 23, 0.04), 0 10px 26px -12px rgba(23, 23, 23, 0.07);
+  --shadow-card-hover: 0 18px 36px -16px rgba(23, 23, 23, 0.14), 0 6px 16px -6px rgba(13, 148, 136, 0.1);
+  --shadow-float: 0 24px 56px -14px rgba(23, 23, 23, 0.16), 0 4px 16px -4px rgba(23, 23, 23, 0.06);
+  --ring-brand: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
 @theme inline {
-  --color-background: #ffffff;
-  --color-foreground: #141416;
-  --color-surface: #f6f6f7;
-  --color-surface-dim: #d9dadc;
+  --color-background: #fafaf9;
+  --color-foreground: #171717;
+  --color-surface: #ffffff;
+  --color-surface-dim: #e5e5e7;
   --color-surface-bright: #ffffff;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f7f7f8;
-  --color-surface-container: #f2f2f4;
-  --color-surface-container-high: #ebebee;
-  --color-surface-container-highest: #e5e5e8;
+  --color-surface-container-low: #fafaf9;
+  --color-surface-container: #f5f5f7;
+  --color-surface-container-high: #ededf0;
+  --color-surface-container-highest: #e4e4e8;
   --color-surface-variant: #e5e5e8;
-  --color-on-surface: #141416;
-  --color-on-surface-variant: #42424a;
-  --color-inverse-surface: #1c1c1f;
-  --color-inverse-on-surface: #f7f7f8;
-  --color-outline: #71717a;
-  --color-outline-variant: #d7d7dc;
+  --color-on-surface: #171717;
+  --color-on-surface-variant: #404040;
+  --color-inverse-surface: #171717;
+  --color-inverse-on-surface: #fafaf9;
+  --color-outline: #737373;
+  --color-outline-variant: #d4d4d8;
   --color-surface-tint: #0d9488;
   --color-primary: #0f766e;
   --color-on-primary: #ffffff;
@@ -45,14 +69,14 @@
   --color-primary-fixed-dim: #99f6e4;
   --color-on-primary-fixed: #042f2e;
   --color-on-primary-fixed-variant: #115e59;
-  --color-secondary: #5e5e63;
+  --color-secondary: #52525b;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #ececee;
-  --color-on-secondary-container: #42424a;
+  --color-secondary-container: #f5f5f7;
+  --color-on-secondary-container: #404040;
   --color-secondary-fixed: #ececee;
-  --color-secondary-fixed-dim: #d7d7dc;
-  --color-on-secondary-fixed: #141416;
-  --color-on-secondary-fixed-variant: #42424a;
+  --color-secondary-fixed-dim: #d4d4d8;
+  --color-on-secondary-fixed: #171717;
+  --color-on-secondary-fixed-variant: #404040;
   --color-tertiary: #ea580c;
   --color-on-tertiary: #ffffff;
   --color-tertiary-container: #f97316;
@@ -82,6 +106,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--background);
   }
 
   html,
@@ -89,7 +114,7 @@
     margin: 0;
     padding: 0;
     overflow-x: clip;
-    background-color: #ffffff;
+    background-color: var(--background);
     color: var(--ink);
     font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
       "Segoe UI", sans-serif;
@@ -99,6 +124,8 @@
   body {
     overscroll-behavior: none;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
@@ -138,18 +165,18 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(20, 20, 22, 0.16);
+    background: rgba(23, 23, 23, 0.16);
     border-radius: 999px;
-    border: 3px solid #ffffff;
+    border: 3px solid var(--background);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(20, 20, 22, 0.28);
+    background: rgba(23, 23, 23, 0.28);
   }
 }
 
 /* ------------------------------------------------------------------ */
-/* Inter typography system                                             */
+/* Inter typography scale                                              */
 /* ------------------------------------------------------------------ */
 .font-display {
   font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
@@ -158,37 +185,37 @@
   letter-spacing: -0.025em;
 }
 
-/* Hero H1: 64px desktop, 40px mobile. */
+/* Hero H1 */
 .text-hero-title {
   font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.045em;
-}
-
-/* Page H1: 48px desktop, 34px mobile. */
-.text-display-hero {
-  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-  font-size: clamp(2.125rem, 3.75vw, 3rem);
-  font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.05;
   letter-spacing: -0.04em;
 }
 
-/* Section H2: 36px desktop, 28px mobile. */
+/* Page H1 */
+.text-display-hero {
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-size: clamp(2.125rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.038em;
+}
+
+/* Section H2 */
 .text-display-section {
   font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.625rem, 2.35vw, 2.125rem);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.035em;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
 }
 
-/* H3: 24px desktop, 21px mobile. */
+/* H3 */
 .text-headline-lg {
   font-size: clamp(1.3125rem, 1.67vw, 1.5rem);
   font-weight: 600;
@@ -196,73 +223,73 @@
   letter-spacing: -0.025em;
 }
 
-/* Card title: 18px desktop, 17px mobile. */
+/* Card title: 18px-20px. */
 .text-headline-md {
-  font-size: clamp(1.0625rem, 1.25vw, 1.125rem);
+  font-size: clamp(1.125rem, 1.35vw, 1.25rem);
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.02em;
 }
 
 .text-headline-sm {
-  font-size: clamp(1.0625rem, 1.2vw, 1.125rem);
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
 }
 
-/* Body: 16px desktop, 15px mobile. */
+/* Body: 16px mobile, 17px desktop. */
 .text-body-lg,
 .text-body-md {
-  font-size: clamp(0.9375rem, 1.12vw, 1rem);
+  font-size: clamp(1rem, 1.15vw, 1.0625rem);
   font-weight: 400;
   line-height: 1.65;
   letter-spacing: -0.006em;
 }
 
-/* Secondary text: 14px desktop, 13px mobile. */
+/* Secondary text: 15px-15.5px. */
 .text-body-sm {
-  font-size: clamp(0.8125rem, 0.98vw, 0.875rem);
+  font-size: clamp(0.9375rem, 1.02vw, 0.96875rem);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.58;
   letter-spacing: 0;
 }
 
-/* Small labels: 12px. */
+/* Small labels: 14px. */
 .text-label-md {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.25rem;
+  line-height: 1.375rem;
   letter-spacing: 0;
 }
 
 .text-label-caps {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1rem;
-  letter-spacing: 0.075em;
+  line-height: 1.125rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
 /* ------------------------------------------------------------------ */
-/* Surfaces                                                            */
+/* Reusable Surface, Card & Control Primitives                         */
 /* ------------------------------------------------------------------ */
 .glass {
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  backdrop-filter: blur(26px) saturate(180%);
-  border: 1px solid rgba(20, 20, 22, 0.06);
+  background: rgba(250, 250, 249, 0.78);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(23, 23, 23, 0.06);
 }
 
 .glass-strong {
-  background: rgba(255, 255, 255, 0.88);
-  -webkit-backdrop-filter: blur(34px) saturate(190%);
-  backdrop-filter: blur(34px) saturate(190%);
-  border: 1px solid rgba(20, 20, 22, 0.07);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(23, 23, 23, 0.07);
 }
 
 .surface-soft {
-  background: var(--surface);
+  background: var(--surface-secondary);
 }
 
 .hairline {
@@ -270,67 +297,167 @@
 }
 
 .ring-hairline {
-  box-shadow: inset 0 0 0 1px rgba(20, 20, 22, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(23, 23, 23, 0.06);
 }
 
-/* Fades a background image into the white page below it. */
+.ds-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-subtle);
+}
+
+.ds-inset {
+  background: var(--surface-secondary);
+  border: 1px solid rgba(23, 23, 23, 0.055);
+  border-radius: var(--radius-card);
+}
+
+.ds-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.ds-input {
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: var(--radius-input);
+  color: var(--ink);
+  transition:
+    border-color var(--duration-base) var(--apple-ease),
+    box-shadow var(--duration-base) var(--apple-ease),
+    background-color var(--duration-base) var(--apple-ease);
+}
+
+.ds-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: var(--ring-brand);
+}
+
+.ds-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-button);
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 10px -2px rgba(13, 148, 136, 0.28);
+  transition:
+    transform var(--duration-fast) var(--apple-ease),
+    box-shadow var(--duration-base) var(--apple-ease),
+    filter var(--duration-base) var(--apple-ease);
+}
+
+.ds-btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 8px 20px -6px rgba(13, 148, 136, 0.36);
+}
+
+.ds-btn-primary:active {
+  transform: scale(0.975);
+}
+
+.ds-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--radius-button);
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  color: var(--ink);
+  font-weight: 500;
+  transition:
+    transform var(--duration-fast) var(--apple-ease),
+    background-color var(--duration-base) var(--apple-ease),
+    border-color var(--duration-base) var(--apple-ease);
+}
+
+.ds-btn-secondary:hover {
+  background: var(--surface-secondary);
+  border-color: rgba(23, 23, 23, 0.16);
+}
+
+.ds-btn-secondary:active {
+  transform: scale(0.975);
+}
+
+.ds-skeleton {
+  background: linear-gradient(90deg,
+      rgba(23, 23, 23, 0.05) 25%,
+      rgba(23, 23, 23, 0.09) 37%,
+      rgba(23, 23, 23, 0.05) 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Fades a background image into the page below it. */
 .backdrop-fade {
   -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent);
   mask-image: linear-gradient(to bottom, #000 50%, transparent);
 }
 
+/* Soft ambient hero gradient surface */
+.hero-surface {
+  background-color: #f6f5f2;
+  background-image:
+    radial-gradient(ellipse 68% 58% at 50% -10%, rgba(13, 148, 136, 0.11), transparent 72%),
+    radial-gradient(ellipse 46% 42% at 88% 18%, rgba(249, 115, 22, 0.07), transparent 70%),
+    radial-gradient(ellipse 42% 40% at 12% 24%, rgba(37, 99, 235, 0.05), transparent 70%);
+}
+
 /* ------------------------------------------------------------------ */
 /* Landing hero                                                        */
 /* ------------------------------------------------------------------ */
-/* The one large size in the hero; everything else there is 16px. */
 .text-hero-wonder {
-  font-size: clamp(2rem, 4vw + 1.25rem, 5.25rem);
+  font-size: clamp(2.125rem, 4vw + 1.15rem, 4.9rem);
   font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.045em;
 }
 
 .line-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(20, 20, 22, 0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(to bottom, rgba(20, 20, 22, 0.05) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, rgba(23, 23, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 23, 23, 0.04) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 
 /* ------------------------------------------------------------------ */
-/* Motion                                                              */
+/* Purposeful Motion & Restrained Micro-Interactions                   */
 /* ------------------------------------------------------------------ */
 .apple-card-hover {
+  box-shadow: var(--shadow-card);
   transition:
-    transform 0.4s var(--apple-ease),
-    box-shadow 0.4s var(--apple-ease),
-    border-color 0.35s var(--apple-ease),
-    background-color 0.35s var(--apple-ease);
-  will-change: transform;
+    transform var(--duration-slow) var(--apple-ease),
+    box-shadow var(--duration-slow) var(--apple-ease),
+    border-color var(--duration-base) var(--apple-ease),
+    background-color var(--duration-base) var(--apple-ease);
 }
 
 .apple-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(13, 148, 136, 0.22);
-  box-shadow:
-    0 24px 48px -20px rgba(20, 20, 22, 0.16),
-    0 6px 16px -8px rgba(13, 148, 136, 0.1);
+  transform: translateY(-3.5px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .hover-lift {
+  box-shadow: var(--shadow-subtle);
   transition:
-    transform 0.38s var(--apple-ease),
-    box-shadow 0.38s var(--apple-ease),
-    border-color 0.3s var(--apple-ease);
+    transform var(--duration-slow) var(--apple-ease),
+    box-shadow var(--duration-slow) var(--apple-ease),
+    border-color var(--duration-base) var(--apple-ease);
 }
 
 .hover-lift:hover {
   transform: translateY(-3px);
-  border-color: rgba(13, 148, 136, 0.2);
-  box-shadow: 0 20px 40px -24px rgba(20, 20, 22, 0.22);
+  border-color: rgba(13, 148, 136, 0.24);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .hover-lift:active,
@@ -340,12 +467,12 @@
 
 .apple-press {
   transition:
-    transform 0.18s var(--apple-ease),
-    background-color 0.2s var(--apple-ease),
-    border-color 0.2s var(--apple-ease),
-    color 0.2s var(--apple-ease),
-    opacity 0.2s var(--apple-ease),
-    box-shadow 0.2s var(--apple-ease);
+    transform var(--duration-fast) var(--apple-ease),
+    background-color var(--duration-base) var(--apple-ease),
+    border-color var(--duration-base) var(--apple-ease),
+    color var(--duration-base) var(--apple-ease),
+    opacity var(--duration-base) var(--apple-ease),
+    box-shadow var(--duration-base) var(--apple-ease);
 }
 
 .apple-press:active {
@@ -356,42 +483,42 @@
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.9s var(--apple-ease),
-    transform 0.9s var(--apple-ease);
+    opacity 0.65s var(--apple-ease),
+    transform 0.65s var(--apple-ease);
 }
 
 .js-enabled .reveal:not(.is-visible) {
   opacity: 0;
-  transform: translateY(22px);
-  will-change: opacity, transform;
+  transform: translateY(12px);
 }
 
 .js-enabled .reveal.is-visible {
   opacity: 1;
   transform: none;
-  will-change: auto;
 }
 
 .page-enter {
-  animation: pageEnter 0.55s var(--apple-ease) both;
+  animation: pageFadeUp 0.28s var(--apple-ease) both;
 }
 
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+@keyframes pageFadeUp {
+  0% {
+    opacity: 0.92;
+    transform: translateY(8px);
   }
-  to {
+
+  100% {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
   }
 }
 
 @keyframes appleFadeUp {
   0% {
-    opacity: 0;
-    transform: translateY(18px);
+    opacity: 0.9;
+    transform: translateY(8px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -399,36 +526,23 @@
 }
 
 .animate-apple-fade-up {
-  animation: appleFadeUp 0.75s var(--apple-ease) forwards;
-}
-
-@keyframes softFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
-.animate-soft-float {
-  animation: softFloat 7s ease-in-out infinite;
+  animation: appleFadeUp 0.34s var(--apple-ease) both;
 }
 
 @keyframes cardEnter {
   0% {
-    opacity: 0;
-    transform: translateY(10px) scale(0.988);
+    opacity: 0.92;
+    transform: translateY(6px);
   }
+
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .animate-card-enter {
-  animation: cardEnter 0.38s var(--apple-ease) both;
+  animation: cardEnter 0.28s var(--apple-ease) both;
   animation-delay: var(--enter-delay, 0ms);
 }
 
@@ -437,6 +551,7 @@
     opacity: 0;
     transform: translateY(-6px) scale(0.985);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -444,14 +559,15 @@
 }
 
 .animate-dropdown-in {
-  animation: dropdownIn 0.22s var(--apple-ease) both;
+  animation: dropdownIn 0.2s var(--apple-ease) both;
 }
 
 @keyframes scalePop {
   0% {
-    opacity: 0.5;
-    transform: scale(0.84);
+    opacity: 0.65;
+    transform: scale(0.88);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -459,21 +575,7 @@
 }
 
 .animate-scale-pop {
-  animation: scalePop 0.24s var(--apple-ease) both;
-}
-
-@keyframes softGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.18);
-  }
-  50% {
-    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0);
-  }
-}
-
-.animate-soft-glow {
-  animation: softGlow 2.8s ease-in-out infinite;
+  animation: scalePop 0.2s var(--apple-ease) both;
 }
 
 .no-scrollbar {
@@ -503,17 +605,18 @@
 
 @keyframes shimmer {
   0% {
-    background-position: -200% 0;
+    background-position: 100% 0;
   }
+
   100% {
-    background-position: 200% 0;
+    background-position: -100% 0;
   }
 }
 
 .search-spotlight-active {
   box-shadow:
     0 0 0 2px #0d9488,
-    0 20px 48px -8px rgba(13, 148, 136, 0.24) !important;
+    0 20px 44px -10px rgba(13, 148, 136, 0.2) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -534,5 +637,4 @@
     opacity: 1;
     transform: none;
   }
-
 }

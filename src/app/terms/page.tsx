@@ -17,19 +17,19 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="max-w-3xl mx-auto px-5 md:px-8 py-14">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
       <p className="text-label-caps uppercase text-[#0F766E] mb-2">
         Siftly Legal &amp; Transparency
       </p>
-      <h1 className="text-display-hero text-[#141416] mb-5">Terms of Use</h1>
-      <p className="text-body-lg text-[#42424a] mb-8">
+      <h1 className="text-display-hero text-[#171717] mb-4">Terms of Use</h1>
+      <p className="text-body-lg text-[#52525b] mb-8">
         Effective December 2026. By browsing or submitting websites to Siftly,
         you agree to the following terms.
       </p>
 
-      <div className="space-y-7 text-body-md text-[#42424a]">
+      <div className="ds-panel p-6 sm:p-8 space-y-7 text-body-md text-[#404040]">
         <section>
-          <h2 className="text-headline-md text-[#141416] mb-2">
+          <h2 className="text-headline-md text-[#171717] mb-2">
             1. Directory Nature &amp; Third-Party Sites
           </h2>
           <p>
@@ -42,7 +42,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-headline-md text-[#141416] mb-2">
+          <h2 className="text-headline-md text-[#171717] mb-2">
             2. Submissions &amp; Moderation
           </h2>
           <p>
@@ -53,13 +53,13 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-headline-md text-[#141416] mb-2">
+          <h2 className="text-headline-md text-[#171717] mb-2">
             3. Open Data Attribution
           </h2>
           <p>
             Imported datasets retain their respective open licenses and
             attributions, detailed on our{" "}
-            <Link href="/sources" className="text-[#0D9488] underline">
+            <Link href="/sources" className="text-[#0D9488] underline font-medium">
               Data sources
             </Link>{" "}
             page.

@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Search } from "lucide-react";
-import { playTransitionSound } from "@/lib/sound";
+import { playClickSound } from "@/lib/sound";
 
 const PLACEHOLDERS = [
   "find keywords for my website",
@@ -97,7 +97,7 @@ export function HeroSearch() {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    playTransitionSound();
+    playClickSound("launch");
     router.push(query.trim() ? searchHref(query.trim()) : "/search");
   };
 
@@ -112,9 +112,13 @@ export function HeroSearch() {
       >
         <form
           onSubmit={handleSearch}
-          className="flex items-center gap-2 sm:gap-2.5 rounded-2xl border border-black/[0.12] bg-white p-1.5 pl-3 sm:p-2 sm:pl-4 shadow-[0_2px_10px_rgba(20,20,22,0.04)] transition-all duration-200 focus-within:border-[#064E3B]/45 focus-within:shadow-[0_0_0_3px_rgba(6,78,59,0.12),0_16px_40px_-18px_rgba(6,78,59,0.28)]"
+          className={`flex items-center gap-2 sm:gap-2.5 rounded-2xl border bg-white p-1.5 pl-3.5 sm:p-2 sm:pl-4 shadow-[0_6px_24px_-8px_rgba(23,23,23,0.1)] transition-all duration-200 ${
+            open
+              ? "border-[#0D9488] search-spotlight-active"
+              : "border-black/[0.11] focus-within:border-[#0D9488] focus-within:search-spotlight-active"
+          }`}
         >
-          <Search className="h-4 w-4 flex-shrink-0 text-[#55555e]" aria-hidden="true" />
+          <Search className="h-4.5 w-4.5 flex-shrink-0 text-[#0D9488]" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
@@ -123,17 +127,17 @@ export function HeroSearch() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={PLACEHOLDERS[example]}
             aria-label="Say what you want to do"
-            className="w-full min-w-0 bg-transparent py-2 text-[14px] sm:text-[15px] text-[#141416] placeholder:text-[#71717a] focus:outline-none"
+            className="w-full min-w-0 bg-transparent py-2 text-[15.5px] sm:text-[16.5px] text-[#171717] placeholder:text-[#737373] focus:outline-none"
           />
           <kbd
             aria-hidden="true"
-            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-black/[0.1] bg-[#f8f7f4] px-2.5 py-1 text-[12px] font-mono text-[#71717a] select-none"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-black/[0.09] bg-[#FAFAF9] px-2.5 py-1 text-[12px] font-mono text-[#737373] select-none"
           >
             /
           </kbd>
           <button
             type="submit"
-            className="apple-press flex-shrink-0 cursor-pointer rounded-xl bg-[#064E3B] px-4 py-2 sm:px-5 sm:py-2.5 text-[13px] sm:text-[14px] font-semibold text-white hover:bg-[#065F46] transition-colors"
+            className="ds-btn-primary flex-shrink-0 cursor-pointer px-4.5 py-2.5 sm:px-5 sm:py-2.5 text-[14.5px]"
           >
             Search
           </button>
@@ -201,16 +205,15 @@ export function HeroSearch() {
       </div>
 
       <div className="mt-4 sm:mt-5 mx-auto max-w-2xl flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-[#71717a] mr-1">
+        <span className="text-[12.5px] font-mono uppercase tracking-wider text-[#71717a] mr-1">
           Try:
         </span>
-        {CHIPS.map((chip, idx) => (
+        {CHIPS.map((chip) => (
           <Link
             key={chip}
             href={searchHref(chip)}
             data-sound="key"
-            style={{ "--enter-delay": `${idx * 25}ms` } as React.CSSProperties}
-            className="animate-card-enter apple-press rounded-lg border border-black/[0.1] bg-white px-3 py-1 sm:px-3.5 sm:py-1.5 text-[12px] sm:text-[13px] font-medium text-[#141416] hover:border-[#064E3B]/40 hover:text-[#064E3B] hover:-translate-y-0.5 transition-all"
+            className="apple-press rounded-xl border border-black/[0.09] bg-white/90 px-3.5 py-1.5 text-[13.5px] sm:text-[14px] font-medium text-[#171717] hover:border-[#0D9488]/45 hover:text-[#0F766E] hover:-translate-y-0.5 shadow-[0_1px_2px_rgba(23,23,23,0.03)] transition-all"
           >
             {chip}
           </Link>

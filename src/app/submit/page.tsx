@@ -3,763 +3,539 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  Globe,
-  Sparkles,
-  CheckCircle2,
-  XCircle,
-  ShieldCheck,
   ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Lock,
 } from "lucide-react";
 import { CATEGORIES } from "@/data/webora-data";
-
-const PLATFORMS = [
-  "Web Browser",
-  "macOS",
-  "Linux",
-  "Windows",
-  "Self-Hosted Docker",
-  "Wasm / Client-Only",
-];
+import { playErrorSound, playSuccessSound } from "@/lib/sound";
 
 const PRICING_OPTIONS = [
-  { id: "Free", title: "100% Free", sub: "No monetization" },
-  { id: "Freemium", title: "Freemium", sub: "Generous base tier" },
-  { id: "Open Source", title: "Open Source", sub: "MIT, GPL, Apache" },
-  { id: "One-time Buy", title: "One-time Buy", sub: "Pay once, own it" },
-  { id: "Commercial", title: "Commercial", sub: "Free trial available" },
+  "Free",
+  "Freemium",
+  "Open Source",
+  "One-time Buy",
+  "Commercial",
+  "Verify",
 ] as const;
 
+const PLATFORMS = [
+  "Web",
+  "macOS",
+  "Windows",
+  "Linux",
+  "iOS",
+  "Android",
+  "Self-Hosted",
+] as const;
+
+function normalizeUrlInput(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed)) {
+    return `https://${trimmed}`;
+  }
+  return trimmed;
+}
+
 export default function SubmitPage() {
-  const [tier, setTier] = useState<"standard" | "fast-track" | "sponsored">("standard");
   const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [tagline, setTagline] = useState("");
-  const [category, setCategory] = useState(CATEGORIES[0].slug);
-  const [subcategory, setSubcategory] = useState("");
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([
-    "Web Browser",
-  ]);
-  const [telemetry, setTelemetry] = useState({
-    clientSide: false,
-    zeroTrackers: true,
-    explicitPricing: true,
-    openSource: false,
-  });
+  const [category, setCategory] = useState(CATEGORIES[0]?.slug ?? "developer-tools");
   const [pricingModel, setPricingModel] = useState<string>("Freemium");
-  const [makerName, setMakerName] = useState("");
   const [email, setEmail] = useState("");
+
+  // Optional fields collapsed by default to keep submission fast
+  const [showOptional, setShowOptional] = useState(false);
+  const [subcategory, setSubcategory] = useState("");
+  const [makerName, setMakerName] = useState("");
   const [handle, setHandle] = useState("");
-  const [draftSaved, setDraftSaved] = useState(false);
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(["Web"]);
+
+  // Anti-spam honeypot field
+  const [websiteHoneypot, setWebsiteHoneypot] = useState("");
+
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [submittedId, setSubmittedId] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState<{
+    id: string;
+    name: string;
+    url: string;
+    categoryName: string;
+  } | null>(null);
 
-  const togglePlatform = (p: string) => {
+  function togglePlatform(platform: string) {
     setSelectedPlatforms((prev) =>
-      prev.includes(p) ? prev.filter((item) => item !== p) : [...prev, p]
+      prev.includes(platform)
+        ? prev.filter((item) => item !== platform)
+        : prev.length < 10
+          ? [...prev, platform]
+          : prev
     );
-  };
+  }
 
-  const handleSaveDraft = () => {
-    try {
-      localStorage.setItem(
-        "webora_submission_draft",
-        JSON.stringify({
-          tier,
-          name,
-          url,
-          tagline,
-          category,
-          subcategory,
-          selectedPlatforms,
-          telemetry,
-          pricingModel,
-          makerName,
-          email,
-          handle,
-        })
-      );
-    } catch {
-      // ignore storage errors
-    }
-    setDraftSaved(true);
-    setTimeout(() => setDraftSaved(false), 2500);
-  };
+  function resetForm() {
+    setName("");
+    setUrl("");
+    setTagline("");
+    setCategory(CATEGORIES[0]?.slug ?? "developer-tools");
+    setPricingModel("Freemium");
+    setEmail("");
+    setSubcategory("");
+    setMakerName("");
+    setHandle("");
+    setSelectedPlatforms(["Web"]);
+    setShowOptional(false);
+    setSubmitError(null);
+    setSubmitted(null);
+  }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitting(true);
     setSubmitError(null);
 
-    const disclosures = Object.entries(telemetry)
-      .filter(([, enabled]) => enabled)
-      .map(([key]) => key);
+    const cleanName = name.trim();
+    const normalizedUrl = normalizeUrlInput(url);
+    const cleanTagline = tagline.trim();
+    const cleanEmail = email.trim();
 
+    if (cleanName.length < 2 || cleanName.length > 100) {
+      playErrorSound();
+      setSubmitError("Website name must be between 2 and 100 characters.");
+      return;
+    }
+
+    if (!/^https:\/\/[^/\s]+\.[^/\s]+/i.test(normalizedUrl)) {
+      playErrorSound();
+      setSubmitError("Please enter a valid public https:// website URL.");
+      return;
+    }
+
+    if (cleanTagline.length < 5 || cleanTagline.length > 120) {
+      playErrorSound();
+      setSubmitError("Description must be between 5 and 120 characters.");
+      return;
+    }
+
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleanEmail)) {
+      playErrorSound();
+      setSubmitError("Please enter a valid contact email address.");
+      return;
+    }
+
+    setSubmitting(true);
     try {
       const response = await fetch("/api/submissions", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          url,
-          tagline,
+          website: websiteHoneypot,
+          name: cleanName,
+          url: normalizedUrl,
+          tagline: cleanTagline,
           category,
-          subcategory,
-          maker: makerName,
-          email,
-          handle,
-          platforms: selectedPlatforms,
+          email: cleanEmail,
           pricing: pricingModel,
-          track: tier,
-          disclosures,
+          track: "standard",
+          subcategory: subcategory.trim() || undefined,
+          maker: makerName.trim() || undefined,
+          handle: handle.trim() || undefined,
+          platforms: selectedPlatforms,
         }),
       });
+
       const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setSubmitError(data.error ?? "Could not save submission. Check your entries.");
-        return;
+        throw new Error(
+          typeof data?.error === "string"
+            ? data.error
+            : "Submission failed. Please check your details and try again."
+        );
       }
-      const randomId = `SUB-${Math.floor(9432 + Math.random() * 500)}`;
-      setSubmittedId(randomId);
-    } catch {
-      setSubmitError("Could not reach the server. Please try again.");
+
+      const categoryName =
+        CATEGORIES.find((c) => c.slug === category)?.name ?? category;
+      const receiptId =
+        typeof data?.submission?.id === "string"
+          ? data.submission.id
+          : typeof data?.id === "string"
+            ? data.id
+            : "received";
+
+      playSuccessSound();
+      setSubmitted({
+        id: receiptId,
+        name: cleanName,
+        url: normalizedUrl,
+        categoryName,
+      });
+    } catch (err) {
+      playErrorSound();
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
+      );
     } finally {
       setSubmitting(false);
     }
-  };
+  }
 
   return (
-    <div className="max-w-7xl mx-auto px-5 md:px-8 py-8">
-      {/* Top breadcrumb */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div className="flex items-center gap-2 text-label-md text-neutral-500">
-          <Link href="/" className="hover:text-[#1D1D1F]">
-            Siftly Platform
-          </Link>
-          <span>›</span>
-          <span>Submit &amp; Verify</span>
-          <span>›</span>
-          <span className="text-[#1D1D1F] font-medium">Portal</span>
-        </div>
-        <span className="px-3 py-1 rounded-full bg-[#CCFBF1]/60 text-[#0F766E] text-[11px] font-medium">
-          • Phase 1 Discovery • Verified Ecosystem
-        </span>
-      </div>
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-20">
+      {/* Breadcrumb */}
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-1.5 text-[13.5px] text-neutral-500 mb-6"
+      >
+        <Link href="/" className="hover:text-[#1D1D1F] transition-colors">
+          Home
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <span className="text-[#1D1D1F] font-medium">Submit Website</span>
+      </nav>
 
-      <div className="max-w-3xl mb-8">
-        <h1 className="text-display-hero text-[#1D1D1F] mb-3">
-          Submit an exceptional website to the Siftly Index
+      {/* Simple Header */}
+      <header className="mb-7">
+        <h1 className="text-display-lg text-[#1D1D1F] mb-2">
+          Submit a website
         </h1>
-        <p className="text-body-lg text-[#414753]">
-          Join over 4,800 human-audited web utilities and sovereign software
-          projects. Every entry undergoes strict privacy telemetry, UX
-          inspection, and editorial verification.
+        <p className="text-body-md text-[#414753]">
+          Suggest a useful website or online tool for review. Free, direct, and
+          takes under 30 seconds.
         </p>
-      </div>
+      </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Main Form Column */}
-        <div className="lg:col-span-8 space-y-6">
-          {/* Tier Selector */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {submitted ? (
+        <div className="ds-panel p-6 sm:p-8">
+          <div className="w-11 h-11 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+            <CheckCircle2 className="w-6 h-6" />
+          </div>
+          <h2 className="text-headline-md text-[#171717] mb-2">
+            Submission received
+          </h2>
+          <p className="text-body-sm text-[#404040] mb-5">
+            Thanks for suggesting{" "}
+            <strong className="text-[#171717]">{submitted.name}</strong> (
+            <span className="font-mono text-[13px]">{submitted.url}</span>) under{" "}
+            <strong className="text-[#171717]">{submitted.categoryName}</strong>.
+            We will review it before listing.
+          </p>
+          <p className="text-[12.5px] font-mono text-neutral-500 mb-6">
+            Reference: {submitted.id}
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => setTier("standard")}
-              className={`text-left p-5 rounded-[24px] border transition-all cursor-pointer ${
-                tier === "standard"
-                  ? "bg-white border-[#0D9488] shadow-[0_4px_16px_rgba(13,148,136,0.08)]"
-                  : "bg-white/70 border-[#E5E5EA]"
-              }`}
+              data-sound="key"
+              onClick={resetForm}
+              className="ds-btn-primary px-5 py-2.5 text-[14px] cursor-pointer"
             >
-              <div className="flex items-center justify-between mb-2">
-                <span className="inline-flex items-center gap-1.5 text-body-md font-semibold text-[#1D1D1F]">
-                  <Globe className="w-4 h-4 text-neutral-600" /> Standard
-                </span>
-                <span
-                  className={`w-4 h-4 rounded-full border-2 ${
-                    tier === "standard"
-                      ? "border-[#0D9488] bg-[#0D9488]"
-                      : "border-neutral-300"
-                  }`}
-                />
-              </div>
-              <p className="text-headline-md text-[#1D1D1F] mb-2">
-                Free{" "}
-                <span className="text-body-sm font-normal text-neutral-400">
-                  / permanent
-                </span>
-              </p>
-              <p className="text-body-sm text-[#414753] leading-relaxed">
-                Human curation queue within 72 hours. Standard category
-                taxonomy, independent algorithmic ranking, and zero affiliate
-                injections.
-              </p>
+              Submit another
             </button>
-
-            <button
-              type="button"
-              onClick={() => setTier("fast-track")}
-              className={`text-left p-5 rounded-[24px] border transition-all cursor-pointer ${
-                tier === "fast-track"
-                  ? "bg-[#F2F7FF] border-[#0D9488] shadow-[0_4px_16px_rgba(13,148,136,0.1)]"
-                  : "bg-white border-[#E5E5EA]"
-              }`}
+            <Link
+              href="/categories"
+              className="ds-btn-secondary px-5 py-2.5 text-[14px]"
             >
-              <div className="flex items-center justify-between mb-2">
-                <span className="inline-flex items-center gap-1.5 text-body-md font-semibold text-[#0F766E]">
-                  <Sparkles className="w-4 h-4 text-[#0D9488]" /> Fast-Track
-                </span>
-                <span
-                  className={`w-4 h-4 rounded-full border-2 ${
-                    tier === "fast-track"
-                      ? "border-[#0D9488] bg-[#0D9488]"
-                      : "border-neutral-300"
-                  }`}
-                />
-              </div>
-              <p className="text-headline-md text-[#0D9488] mb-2">
-                $49{" "}
-                <span className="text-body-sm font-normal text-neutral-500">
-                  one-time review
-                </span>
-              </p>
-              <p className="text-body-sm text-[#414753] leading-relaxed">
-                Guaranteed 24-hr deep UX/code review, official Verified
-                Sovereign badge, category spotlight, and direct reviewer notes.
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setTier("sponsored")}
-              className={`text-left p-5 rounded-[24px] border transition-all cursor-pointer ${
-                tier === "sponsored"
-                  ? "bg-[#FFF7ED] border-[#F97316] shadow-[0_4px_16px_rgba(249,115,22,0.12)]"
-                  : "bg-white border-[#E5E5EA]"
-              }`}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="inline-flex items-center gap-1.5 text-body-md font-semibold text-[#EA580C]">
-                  <Sparkles className="w-4 h-4 text-[#F97316]" /> Sponsored
-                </span>
-                <span
-                  className={`w-4 h-4 rounded-full border-2 ${
-                    tier === "sponsored"
-                      ? "border-[#F97316] bg-[#F97316]"
-                      : "border-neutral-300"
-                  }`}
-                />
-              </div>
-              <p className="text-headline-md text-[#EA580C] mb-2">
-                Promote a Tool
-              </p>
-              <p className="text-body-sm text-[#414753] leading-relaxed">
-                Always labeled Sponsored placement in category &amp; discovery
-                feeds. Never alters organic Curator Scores.
-              </p>
-            </button>
+              Browse categories
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="ds-panel p-6 sm:p-8 space-y-5"
+        >
+          {/* Hidden anti-spam honeypot */}
+          <div className="hidden" aria-hidden="true">
+            <label htmlFor="submit-website-hp">Leave blank</label>
+            <input
+              id="submit-website-hp"
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              value={websiteHoneypot}
+              onChange={(e) => setWebsiteHoneypot(e.target.value)}
+            />
           </div>
 
-          {submittedId ? (
-            <div className="bg-white rounded-[28px] p-8 border border-emerald-200 shadow-sm text-center">
-              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <h2 className="text-headline-md text-[#1D1D1F] mb-2">
-                Submission Received — {submittedId}
-              </h2>
-              <p className="text-body-md text-[#414753] max-w-md mx-auto mb-6">
-                <strong>{name || "Your website"}</strong> has been queued for
-                human editorial review under the{" "}
-                <span className="capitalize font-medium">{tier}</span> track.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/admin"
-                  className="apple-press px-5 py-2.5 rounded-full bg-[#0D9488] text-white text-label-md font-medium hover:bg-[#005bb5]"
-                >
-                  Inspect in Curator Queue →
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setSubmittedId(null)}
-                  className="px-5 py-2.5 rounded-full border border-black/[0.1] text-label-md font-medium text-[#1D1D1F] cursor-pointer"
-                >
-                  Submit Another
-                </button>
-              </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="submit-name"
+                className="block text-label-md font-medium text-[#1D1D1F] mb-1.5"
+              >
+                Website name <span className="text-[#0D9488]">*</span>
+              </label>
+              <input
+                id="submit-name"
+                required
+                type="text"
+                maxLength={100}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Ghostty, Linear, Hoppscotch"
+                className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] text-body-sm placeholder:text-neutral-400 focus:bg-white"
+              />
             </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="bg-white rounded-[28px] p-6 md:p-8 border border-[#E5E5EA] space-y-8 shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
-            >
-              {/* 01 Website Basics */}
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-headline-sm text-[#1D1D1F]">
-                    <span className="font-mono text-neutral-400 mr-2">01</span>
-                    Website Basics
-                  </h2>
-                  <span className="text-label-caps uppercase text-neutral-400">
-                    Identity &amp; URL
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label
+                htmlFor="submit-url"
+                className="block text-label-md font-medium text-[#171717] mb-1.5"
+              >
+                Official URL <span className="text-[#0D9488]">*</span>
+              </label>
+              <input
+                id="submit-url"
+                required
+                type="text"
+                inputMode="url"
+                maxLength={300}
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                placeholder="https://example.com"
+                className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] text-body-sm placeholder:text-neutral-400 focus:bg-white"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label
+                htmlFor="submit-category"
+                className="block text-label-md font-medium text-[#171717] mb-1.5"
+              >
+                Category <span className="text-[#0D9488]">*</span>
+              </label>
+              <select
+                id="submit-category"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] text-body-sm focus:bg-white cursor-pointer"
+              >
+                {CATEGORIES.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="submit-pricing"
+                className="block text-label-md font-medium text-[#171717] mb-1.5"
+              >
+                Pricing
+              </label>
+              <select
+                id="submit-pricing"
+                value={pricingModel}
+                onChange={(e) => setPricingModel(e.target.value)}
+                className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] text-body-sm focus:bg-white cursor-pointer"
+              >
+                {PRICING_OPTIONS.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between mb-1.5">
+              <label
+                htmlFor="submit-tagline"
+                className="text-label-md font-medium text-[#1D1D1F]"
+              >
+                Short description <span className="text-[#0D9488]">*</span>
+              </label>
+              <span className="font-mono text-[12.5px] text-neutral-500">
+                {tagline.length}/120
+              </span>
+            </div>
+            <input
+              id="submit-tagline"
+              required
+              maxLength={120}
+              type="text"
+              value={tagline}
+              onChange={(e) => setTagline(e.target.value)}
+              placeholder="One plain sentence describing what the site or tool does"
+              className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] text-body-sm placeholder:text-neutral-400 focus:bg-white"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="submit-email"
+              className="block text-label-md font-medium text-[#171717] mb-1.5"
+            >
+              Your email <span className="text-[#0D9488]">*</span>
+            </label>
+            <input
+              id="submit-email"
+              required
+              type="email"
+              maxLength={200}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@domain.com"
+              className="ds-input w-full px-4 py-2.5 bg-[#FAFAF9] text-body-sm placeholder:text-neutral-400 focus:bg-white"
+            />
+            <p className="text-[13px] text-neutral-500 mt-1.5">
+              Kept private and never displayed publicly.
+            </p>
+          </div>
+
+          {/* Collapsible Optional Details */}
+          <div className="pt-2 border-t border-black/[0.06]">
+            <button
+              type="button"
+              data-sound={showOptional ? "remove" : "key"}
+              onClick={() => setShowOptional((prev) => !prev)}
+              aria-expanded={showOptional}
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#414753] hover:text-[#1D1D1F] transition-colors cursor-pointer"
+            >
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${showOptional ? "rotate-180" : ""}`}
+              />
+              <span>
+                {showOptional
+                  ? "Hide optional details"
+                  : "Add optional details (subcategory, platforms, maker)"}
+              </span>
+            </button>
+
+            {showOptional && (
+              <div className="mt-4 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                   <div>
-                    <label className="block text-label-md font-medium text-[#1D1D1F] mb-1.5">
-                      Product or Tool Name
+                    <label
+                      htmlFor="submit-subcategory"
+                      className="block text-[13.5px] font-medium text-[#171717] mb-1"
+                    >
+                      Subcategory
                     </label>
                     <input
-                      required
+                      id="submit-subcategory"
                       type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Ghostty, Raycast, Linear"
-                      className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
+                      maxLength={80}
+                      value={subcategory}
+                      onChange={(e) => setSubcategory(e.target.value)}
+                      placeholder="e.g. API Client"
+                      className="ds-input w-full px-3.5 py-2 bg-[#FAFAF9] text-body-sm placeholder:text-neutral-400 focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-label-md font-medium text-[#1D1D1F] mb-1.5">
-                      Canonical URL
+                    <label
+                      htmlFor="submit-maker"
+                      className="block text-[13.5px] font-medium text-[#171717] mb-1"
+                    >
+                      Maker / Organization
                     </label>
                     <input
-                      required
-                      type="url"
-                      value={url}
-                      onChange={(e) => setUrl(e.target.value)}
-                      placeholder="https://domain.tld"
-                      className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
+                      id="submit-maker"
+                      type="text"
+                      maxLength={100}
+                      value={makerName}
+                      onChange={(e) => setMakerName(e.target.value)}
+                      placeholder="Team or creator name"
+                      className="ds-input w-full px-3.5 py-2 bg-[#FAFAF9] text-body-sm placeholder:text-neutral-400 focus:bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="submit-handle"
+                      className="block text-[13.5px] font-medium text-[#171717] mb-1"
+                    >
+                      GitHub or X handle
+                    </label>
+                    <input
+                      id="submit-handle"
+                      type="text"
+                      maxLength={60}
+                      value={handle}
+                      onChange={(e) => setHandle(e.target.value)}
+                      placeholder="@handle"
+                      className="ds-input w-full px-3.5 py-2 bg-[#FAFAF9] text-body-sm placeholder:text-neutral-400 focus:bg-white"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-label-md font-medium text-[#1D1D1F]">
-                      Tagline / One-liner
-                    </label>
-                    <span className="font-mono text-[11px] text-neutral-400">
-                      {tagline.length} / 120
-                    </span>
-                  </div>
-                  <input
-                    required
-                    maxLength={120}
-                    type="text"
-                    value={tagline}
-                    onChange={(e) => setTagline(e.target.value)}
-                    placeholder="A blazingly fast, sovereign terminal emulator with native GPU rendering..."
-                    className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
-                  />
-                  <p className="text-[11px] text-neutral-400 mt-1.5">
-                    Write a clear, non-hyperbolic proposition. Avoid marketing
-                    buzzwords.
-                  </p>
-                </div>
-              </div>
-
-              {/* 02 Taxonomy & Ecosystem */}
-              <div className="pt-6 border-t border-black/[0.06]">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-headline-sm text-[#1D1D1F]">
-                    <span className="font-mono text-neutral-400 mr-2">02</span>
-                    Taxonomy &amp; Ecosystem
-                  </h2>
-                  <span className="text-label-caps uppercase text-neutral-400">
-                    Classification
+                  <span className="block text-[13.5px] font-medium text-[#171717] mb-1.5">
+                    Platforms
                   </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <label className="block text-label-md font-medium text-[#1D1D1F] mb-1.5">
-                      Primary Category
-                    </label>
-                    <select
-                      value={category}
-                      onChange={(e) => setCategory(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
-                    >
-                      {CATEGORIES.map((c) => (
-                        <option key={c.slug} value={c.slug}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-label-md font-medium text-[#1D1D1F] mb-1.5">
-                      Subcategory / Domain Focus
-                    </label>
-                    <input
-                      type="text"
-                      value={subcategory}
-                      onChange={(e) => setSubcategory(e.target.value)}
-                      placeholder="e.g. Local LLM Runner, Vector Graphics"
-                      className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
-                    />
-                  </div>
-                </div>
-
-                <p className="text-label-md font-medium text-[#1D1D1F] mb-2">
-                  Supported Platforms (Select all applicable)
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {PLATFORMS.map((p) => {
-                    const active = selectedPlatforms.includes(p);
-                    return (
-                      <button
-                        key={p}
-                        type="button"
-                        onClick={() => togglePlatform(p)}
-                        className={`px-3.5 py-1.5 rounded-full text-label-md border transition-colors cursor-pointer ${
-                          active
-                            ? "bg-[#1D1D1F] text-white border-[#1D1D1F]"
-                            : "bg-[#F9F9FB] text-[#414753] border-black/[0.08]"
-                        }`}
-                      >
-                        {p}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 03 Sovereign Telemetry & Privacy */}
-              <div className="pt-6 border-t border-black/[0.06]">
-                <div className="flex items-center justify-between mb-2">
-                  <h2 className="text-headline-sm text-[#1D1D1F]">
-                    <span className="font-mono text-neutral-400 mr-2">03</span>
-                    Sovereign Telemetry &amp; Privacy
-                  </h2>
-                  <span className="text-label-caps uppercase text-neutral-400">
-                    Inspection Criteria
-                  </span>
-                </div>
-                <p className="text-body-sm text-neutral-500 mb-4">
-                  Transparency checklist verified during editorial sandbox run.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    {
-                      key: "clientSide" as const,
-                      title: "Client-Side Execution",
-                      desc: "Runs offline, WASM or keeps computations local in-browser.",
-                    },
-                    {
-                      key: "zeroTrackers" as const,
-                      title: "Zero 3rd-Party Trackers",
-                      desc: "No ad-tech surveillance, fingerprinters, or hidden pixels.",
-                    },
-                    {
-                      key: "explicitPricing" as const,
-                      title: "Explicit Pricing Clarity",
-                      desc: "Clear pricing page; no stealth paywalls or bait-and-switch.",
-                    },
-                    {
-                      key: "openSource" as const,
-                      title: "Open Source / Source-Available",
-                      desc: "Public repository inspectable by community developers.",
-                    },
-                  ].map((item) => {
-                    const checked = telemetry[item.key];
-                    return (
-                      <button
-                        key={item.key}
-                        type="button"
-                        onClick={() =>
-                          setTelemetry((prev) => ({
-                            ...prev,
-                            [item.key]: !prev[item.key],
-                          }))
-                        }
-                        className={`text-left p-4 rounded-2xl border transition-colors cursor-pointer ${
-                          checked
-                            ? "bg-[#F2F7FF] border-[#0D9488]/40"
-                            : "bg-[#F9F9FB] border-black/[0.05]"
-                        }`}
-                      >
-                        <div className="flex items-center gap-2 mb-1">
-                          <span
-                            className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] ${
-                              checked
-                                ? "bg-[#0D9488] text-white"
-                                : "border border-neutral-300 bg-white"
-                            }`}
-                          >
-                            {checked ? "✓" : ""}
-                          </span>
-                          <span className="text-body-sm font-semibold text-[#1D1D1F]">
-                            {item.title}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-neutral-500 pl-6">
-                          {item.desc}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 04 Pricing Model & Licensing */}
-              <div className="pt-6 border-t border-black/[0.06]">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-headline-sm text-[#1D1D1F]">
-                    <span className="font-mono text-neutral-400 mr-2">04</span>
-                    Pricing Model &amp; Licensing
-                  </h2>
-                  <span className="text-label-caps uppercase text-neutral-400">
-                    Commercial Transparency
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-                  {PRICING_OPTIONS.map((opt) => {
-                    const active = pricingModel === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setPricingModel(opt.id)}
-                        className={`p-3 rounded-2xl border text-center transition-all cursor-pointer ${
-                          active
-                            ? "bg-[#F2F7FF] border-[#0D9488] text-[#0F766E]"
-                            : "bg-[#F9F9FB] border-black/[0.06] text-[#1D1D1F]"
-                        }`}
-                      >
-                        <p className="text-body-sm font-semibold">{opt.title}</p>
-                        <p className="text-[10px] text-neutral-400 mt-0.5">
-                          {opt.sub}
-                        </p>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 05 Maker & Submitter Credentials */}
-              <div className="pt-6 border-t border-black/[0.06]">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-headline-sm text-[#1D1D1F]">
-                    <span className="font-mono text-neutral-400 mr-2">05</span>
-                    Maker &amp; Submitter Credentials
-                  </h2>
-                  <span className="text-label-caps uppercase text-neutral-400">
-                    Accountability
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                  <div>
-                    <label className="block text-label-md font-medium text-[#1D1D1F] mb-1.5">
-                      Maker / Team Name
-                    </label>
-                    <input
-                      type="text"
-                      value={makerName}
-                      onChange={(e) => setMakerName(e.target.value)}
-                      placeholder="Mitchell Hashimoto"
-                      className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-label-md font-medium text-[#1D1D1F] mb-1.5">
-                      Notification Email
-                    </label>
-                    <input
-                      required
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="maker@domain.tld"
-                      className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-label-md font-medium text-[#1D1D1F] mb-1.5">
-                      GitHub or X Handle
-                    </label>
-                    <input
-                      type="text"
-                      value={handle}
-                      onChange={(e) => setHandle(e.target.value)}
-                      placeholder="@mitchellh"
-                      className="w-full px-4 py-2.5 rounded-full bg-[#F9F9FB] border border-black/[0.08] text-body-sm focus:outline-none focus:border-[#0D9488]"
-                    />
-                  </div>
-                </div>
-
-                {submitError && (
-                  <p
-                    role="alert"
-                    className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-body-sm text-[#93000a]"
-                  >
-                    {submitError}
-                  </p>
-                )}
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-black/[0.05]">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-700">
-                    <Lock className="w-3.5 h-3.5" />
-                    Encrypted submission — No public display of email
-                  </span>
-
-                  <div className="flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={handleSaveDraft}
-                      className="apple-press px-4 py-2.5 rounded-full border border-black/[0.1] text-label-md font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] cursor-pointer"
-                    >
-                      {draftSaved ? "Draft Saved ✓" : "Save Draft"}
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="apple-press inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#0D9488] text-white text-label-md font-medium hover:bg-[#0F766E] shadow-sm cursor-pointer disabled:opacity-50"
-                    >
-                      <span>{submitting ? "Submitting..." : "Submit to Editorial Board"}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                  <div className="flex flex-wrap gap-1.5">
+                    {PLATFORMS.map((platform) => {
+                      const active = selectedPlatforms.includes(platform);
+                      return (
+                        <button
+                          key={platform}
+                          type="button"
+                          data-sound={active ? "remove" : "pop"}
+                          onClick={() => togglePlatform(platform)}
+                          className={`px-3.5 py-1.5 rounded-full text-[13px] border transition-colors cursor-pointer ${
+                            active
+                              ? "bg-[#171717] text-white border-[#171717]"
+                              : "bg-[#FAFAF9] text-[#404040] border-black/[0.08] hover:border-black/20"
+                          }`}
+                        >
+                          {platform}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
-            </form>
+            )}
+          </div>
+
+          {submitError && (
+            <p
+              role="alert"
+              className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-body-sm text-[#93000a]"
+            >
+              {submitError}
+            </p>
           )}
-        </div>
 
-        {/* Right Sidebar */}
-        <aside className="lg:col-span-4 space-y-5">
-          {/* Live Queue Telemetry */}
-          <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA]">
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-label-caps uppercase text-neutral-400">
-                Live Queue Telemetry
-              </span>
-              <span className="text-[11px] font-medium text-emerald-600">
-                • Live Node
-              </span>
-            </div>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+            <span className="inline-flex items-center gap-1.5 text-[13px] text-neutral-500">
+              <Lock className="w-3.5 h-3.5 text-[#0D9488]" />
+              Direct HTTPS destinations only — reviewed before listing
+            </span>
 
-            <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="p-3.5 rounded-2xl bg-[#F9F9FB]">
-                <p className="text-[11px] text-neutral-400">Avg Turnaround</p>
-                <p className="text-headline-md text-[#1D1D1F]">18.4h</p>
-                <p className="text-[11px] text-emerald-600">-4.2h vs standard</p>
-              </div>
-              <div className="p-3.5 rounded-2xl bg-[#F9F9FB]">
-                <p className="text-[11px] text-neutral-400">Acceptance Rate</p>
-                <p className="text-headline-md text-[#1D1D1F]">31.2%</p>
-                <p className="text-[11px] text-neutral-400">
-                  Strict quality gate
-                </p>
-              </div>
-            </div>
-
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 mb-2">
-              Recently Admitted
-            </p>
-            <Link
-              href="/website/ghostty"
-              className="flex items-center justify-between p-3 rounded-2xl bg-[#F9F9FB] hover:bg-[#F1F1F4]"
+            <button
+              type="submit"
+              disabled={submitting}
+              data-sound="none"
+              className="ds-btn-primary px-6 py-2.5 text-[14px] cursor-pointer disabled:opacity-50"
             >
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-[#1D1D1F] text-white flex items-center justify-center text-xs font-bold">
-                  G_
-                </div>
-                <div className="min-w-0">
-                  <p className="text-body-sm font-semibold text-[#1D1D1F]">
-                    Ghostty
-                  </p>
-                  <p className="text-[11px] text-neutral-400 truncate">
-                    Fast native GPU terminal for mac...
-                  </p>
-                </div>
-              </div>
-              <span className="text-[11px] text-neutral-400 flex-shrink-0">
-                14m ago
-              </span>
-            </Link>
+              <span>{submitting ? "Submitting..." : "Submit website"}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
+        </form>
+      )}
 
-          {/* Editorial Standards Charter */}
-          <div className="bg-white rounded-[24px] p-6 border border-[#E5E5EA]">
-            <h3 className="text-label-caps uppercase text-[#1D1D1F] mb-2">
-              Editorial Standards Charter
-            </h3>
-            <p className="text-body-sm text-[#414753] mb-4">
-              Submissions are rejected without refund under these failure
-              conditions:
-            </p>
-            <ul className="space-y-3 text-body-sm text-[#414753] mb-4">
-              {[
-                {
-                  title: "SEO Keyword Farms",
-                  desc: "Content written exclusively for search rankings without unique craft.",
-                },
-                {
-                  title: "Affiliate Link Cloaking",
-                  desc: "Aggregator shells wrapping Amazon or SaaS redirects.",
-                },
-                {
-                  title: "Hostile Cookie Banners",
-                  desc: "Obstructive GDPR dark patterns or impossible opt-out flows.",
-                },
-                {
-                  title: "Unusable Bloatware",
-                  desc: "Pages heavier than 15MB or requiring login just to view basic tools.",
-                },
-              ].map((item) => (
-                <li key={item.title} className="flex items-start gap-2">
-                  <XCircle className="w-4 h-4 text-[#ba1a1a] mt-0.5 flex-shrink-0" />
-                  <span>
-                    <strong className="text-[#1D1D1F]">{item.title}:</strong>{" "}
-                    {item.desc}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <Link
-              href="/about"
-              className="text-label-md font-medium text-[#0D9488] hover:underline"
-            >
-              Read Full Evaluation Guidelines ↗
-            </Link>
-          </div>
-
-          {/* Creator Monetization Model */}
-          <div className="bg-[#F0FDFA] rounded-[24px] p-6 border border-[#0D9488]/15">
-            <h3 className="text-label-caps uppercase text-[#0F766E] flex items-center gap-1.5 mb-2">
-              <ShieldCheck className="w-4 h-4" /> Editorial &amp; Sponsorship Model
-            </h3>
-            <p className="text-body-sm text-[#414753] mb-3">
-              Siftly keeps editorial evaluations independent. Labeled sponsored
-              placements and future display ads never buy higher Curator Scores
-              or override organic search results.
-            </p>
-            <div className="p-3.5 rounded-2xl bg-white/80 text-[11px] text-[#414753] space-y-1.5">
-              <p className="font-semibold text-[#0F766E]">
-                Our 3 Sponsorship Pledges
-              </p>
-              <p>
-                <strong>1. Always Labeled:</strong> Fast-Track and Sponsored
-                slots are visibly tagged.
-              </p>
-              <p>
-                <strong>2. Editorial Immunity:</strong> Payment never forces a
-                passing grade or higher organic score.
-              </p>
-              <p>
-                <strong>3. Direct Value:</strong> Revenue supports human curation,
-                verification, and infrastructure.
-              </p>
-            </div>
-          </div>
-        </aside>
+      {/* Minimal Guideline Strip */}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 px-2 text-[13.5px] text-neutral-500">
+        <span>Official domains only · No affiliate wrappers or spam</span>
+        <Link
+          href="/directory"
+          className="text-[#0D9488] font-medium hover:underline"
+        >
+          Browse A–Z directory ↗
+        </Link>
       </div>
     </div>
   );

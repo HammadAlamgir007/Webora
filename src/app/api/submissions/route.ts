@@ -32,8 +32,37 @@ function saveSubmissionLocally(entry: {
     status: "new",
     created_at: new Date().toISOString(),
   });
-  writeFileSync(LOCAL_SUBMISSIONS_PATH, JSON.stringify(existing, null, 2) + "\n");
-  return "saved" as const;
+  try {
+    writeFileSync(LOCAL_SUBMISSIONS_PATH, JSON.stringify(existing, null, 2) + "\n");
+    return "saved" as const;
+  } catch {
+    return "error" as const;
+  }
+}
+
+function isPublicHttpsUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    if (u.protocol !== "https:") return false;
+    const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+    if (
+      host === "localhost" ||
+      host.endsWith(".localhost") ||
+      host.endsWith(".local") ||
+      host.endsWith(".internal") ||
+      host === "::1" ||
+      host === "127.0.0.1" ||
+      host.startsWith("10.") ||
+      host.startsWith("192.168.") ||
+      host.startsWith("169.254.") ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+    ) {
+      return false;
+    }
+    return host.includes(".");
+  } catch {
+    return false;
+  }
 }
 
 const reply = (status: number, error?: string) =>
@@ -67,8 +96,8 @@ export async function POST(request: NextRequest) {
   const email = text(body?.email, 200);
 
   if (name.length < 2 || name.length > 100) return reply(400, "Enter a name of 2 to 100 characters.");
-  if (!URL.canParse(url) || !url.startsWith("https://") || url.length > 300) {
-    return reply(400, "Enter a full address starting with https://");
+  if (!isPublicHttpsUrl(url) || url.length > 300) {
+    return reply(400, "Enter a full public website address starting with https://");
   }
   if (tagline.length < 5 || tagline.length > 120) return reply(400, "Describe it in 5 to 120 characters.");
   if (!CATEGORIES.some((c) => c.slug === category)) return reply(400, "Choose a category.");
@@ -91,6 +120,7 @@ export async function POST(request: NextRequest) {
   if (!supabaseConfig()) {
     const localResult = saveSubmissionLocally({ name, url, tagline, category, email, details });
     if (localResult === "duplicate") return reply(409, "That address is already waiting for review.");
+    if (localResult === "error") return reply(503, "Submissions require database storage in this environment.");
     return reply(201);
   }
 
@@ -112,6 +142,7 @@ export async function POST(request: NextRequest) {
     console.warn("Supabase unavailable, saving submission locally:", (error as Error).name);
     const localResult = saveSubmissionLocally({ name, url, tagline, category, email, details });
     if (localResult === "duplicate") return reply(409, "That address is already waiting for review.");
+    if (localResult === "error") return reply(503, "Submissions are temporarily unavailable.");
     return reply(201);
   }
   return reply(502, "Your suggestion could not be saved. Please try again.");
